@@ -416,6 +416,14 @@
    "thumb": "gallery/thumbs/artwork-mongpic-1999-dispel-dragon.webp"
   },
   {
+   "id": "artwork-mongpic-1999-dispel-last",
+   "category": "artwork",
+   "group": "Artist: MongPic",
+   "title": "1999_dispel_last",
+   "image": "gallery/artwork/mongpic/1999-dispel-last.jpg",
+   "thumb": "gallery/thumbs/artwork-mongpic-1999-dispel-last.webp"
+  },
+  {
    "id": "artwork-mongpic-1999-dispel-mman",
    "category": "artwork",
    "group": "Artist: MongPic",
@@ -440,6 +448,14 @@
    "thumb": "gallery/thumbs/artwork-mongpic-1999-dispel-poter-ad.webp"
   },
   {
+   "id": "artwork-mongpic-1999-dispel-prolog1",
+   "category": "artwork",
+   "group": "Artist: MongPic",
+   "title": "1999_dispel_prolog1",
+   "image": "gallery/artwork/mongpic/1999-dispel-prolog1.jpg",
+   "thumb": "gallery/thumbs/artwork-mongpic-1999-dispel-prolog1.webp"
+  },
+  {
    "id": "artwork-mongpic-1999-dispel-ruin01",
    "category": "artwork",
    "group": "Artist: MongPic",
@@ -448,12 +464,12 @@
    "thumb": "gallery/thumbs/artwork-mongpic-1999-dispel-ruin01.webp"
   },
   {
-   "id": "artwork-mongpic-untitled",
+   "id": "artwork-mongpic-1999-dispel-wisdom",
    "category": "artwork",
    "group": "Artist: MongPic",
-   "title": "Untitled",
-   "image": "gallery/artwork/mongpic/untitled.jpg",
-   "thumb": "gallery/thumbs/artwork-mongpic-untitled.webp"
+   "title": "1999_dispel_wisdom",
+   "image": "gallery/artwork/mongpic/1999-dispel-wisdom.jpg",
+   "thumb": "gallery/thumbs/artwork-mongpic-1999-dispel-wisdom.webp"
   },
   {
    "id": "ttime-d8",

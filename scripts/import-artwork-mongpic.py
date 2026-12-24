@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Production artwork / Artist: MongPic.
 
-Usage: python3 scripts/import-artwork-mongpic.py [SOURCE_DIR]   (default: ~/Desktop/MongPic)
+Usage: python3 scripts/import-artwork-mongpic.py [SOURCE_DIR]   (default: ~/Desktop/MongPic/wszystkie)
 Copies the images to gallery/artwork/mongpic/, writes thumbnails and rebuilds the folder's items. Safe to re-run.
 """
 import json, re, shutil, sys
@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / 'Desktop' / 'MongPic'
+SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / 'Desktop' / 'MongPic' / 'wszystkie'
 OUT = ROOT / 'gallery' / 'artwork' / 'mongpic'
 THUMBS = ROOT / 'gallery' / 'thumbs'
 JSON = ROOT / 'assets' / 'gallery.json'
@@ -36,7 +36,10 @@ def main():
         items.append({'id': f'{CAT}-{SLUG}-{s}', 'category': CAT, 'group': GROUP, 'title': p.stem,
                       'image': dst.relative_to(ROOT).as_posix(), 'thumb': thumb.relative_to(ROOT).as_posix()})
     data = json.loads(JSON.read_text(encoding='utf-8'))
-    data['items'] = [i for i in data['items'] if not (i['category'] == CAT and i.get('group') == GROUP)] + items
+    ours = [n for n, i in enumerate(data['items']) if i['category'] == CAT and i.get('group') == GROUP]
+    at = ours[0] if ours else len(data['items'])      # the folder keeps its place in the gallery
+    rest = [i for n, i in enumerate(data['items']) if n not in ours]
+    data['items'] = rest[:at] + items + rest[at:]
     JSON.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'{len(items)} images: {[i["title"] for i in items]}')
 
