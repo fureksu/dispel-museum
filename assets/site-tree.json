@@ -1,0 +1,732 @@
+{
+ "prv": {
+  "path": "index.html",
+  "title": "Nieoficjalna strona o grze Dispel",
+  "file": "index.html",
+  "children": [
+   {
+    "path": "solucja.html",
+    "title": "Nieoficjalna strona o grze Dispel",
+    "file": "solucja.html",
+    "children": []
+   },
+   {
+    "path": "mapy.html",
+    "title": "Nieoficjalna strona o grze Dispel",
+    "file": "mapy.html",
+    "children": []
+   },
+   {
+    "path": "czary.html",
+    "title": "Nieoficjalna strona o grze Dispel",
+    "file": "czary.html",
+    "children": [
+     {
+      "path": "magia1.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "magia1.html",
+      "children": []
+     },
+     {
+      "path": "magia2.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "magia2.html",
+      "children": []
+     },
+     {
+      "path": "magia3.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "magia3.html",
+      "children": []
+     },
+     {
+      "path": "magia4.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "magia4.html",
+      "children": []
+     }
+    ]
+   },
+   {
+    "path": "zbrojownia.html",
+    "title": "Nieoficjalna strona o grze Dispel",
+    "file": "zbrojownia.html",
+    "children": [
+     {
+      "path": "helmy.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "helmy.html",
+      "children": []
+     },
+     {
+      "path": "togi.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "togi.html",
+      "children": []
+     },
+     {
+      "path": "zbroje.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "zbroje.html",
+      "children": []
+     },
+     {
+      "path": "dodatki.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "dodatki.html",
+      "children": []
+     },
+     {
+      "path": "spodnie.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "spodnie.html",
+      "children": []
+     },
+     {
+      "path": "buty.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "buty.html",
+      "children": []
+     },
+     {
+      "path": "tarcze.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "tarcze.html",
+      "children": []
+     },
+     {
+      "path": "laski.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "laski.html",
+      "children": []
+     },
+     {
+      "path": "miecze.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "miecze.html",
+      "children": []
+     },
+     {
+      "path": "topory.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "topory.html",
+      "children": []
+     },
+     {
+      "path": "dzidy.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "dzidy.html",
+      "children": []
+     },
+     {
+      "path": "luki.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "luki.html",
+      "children": []
+     }
+    ]
+   },
+   {
+    "path": "bestiariusz.html",
+    "title": "Nieoficjalna strona o grze Dispel",
+    "file": "bestiariusz.html",
+    "children": []
+   },
+   {
+    "path": "screeny.html",
+    "title": "Nieoficjalna strona o grze Dispel",
+    "file": "screeny.html",
+    "children": [
+     {
+      "path": "ani.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "ani.html",
+      "children": []
+     }
+    ]
+   },
+   {
+    "path": "download.html",
+    "title": "Nieoficjalna strona o grze Dispel",
+    "file": "download.html",
+    "children": []
+   },
+   {
+    "path": "kontakt.html",
+    "title": "Nieoficjalna strona o grze Dispel",
+    "file": "kontakt.html",
+    "children": []
+   },
+   {
+    "path": "porady.html",
+    "title": "Nieoficjalna strona o grze Dispel",
+    "file": "porady.html",
+    "children": [
+     {
+      "path": "handel1.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "handel1.html",
+      "children": []
+     },
+     {
+      "path": "handel2.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "handel2.html",
+      "children": []
+     },
+     {
+      "path": "handel3.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "handel3.html",
+      "children": []
+     },
+     {
+      "path": "handel4.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "handel4.html",
+      "children": []
+     },
+     {
+      "path": "handel5.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "handel5.html",
+      "children": []
+     },
+     {
+      "path": "przyjaciele.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "przyjaciele.html",
+      "children": []
+     },
+     {
+      "path": "gospody.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "gospody.html",
+      "children": []
+     },
+     {
+      "path": "porady6.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "porady6.html",
+      "children": []
+     },
+     {
+      "path": "porady1.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "porady1.html",
+      "children": []
+     },
+     {
+      "path": "porady2.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "porady2.html",
+      "children": []
+     },
+     {
+      "path": "porady4.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "porady4.html",
+      "children": []
+     },
+     {
+      "path": "porady5.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "porady5.html",
+      "children": []
+     },
+     {
+      "path": "nukem.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "nukem.html",
+      "children": []
+     },
+     {
+      "path": "porady3.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "porady3.html",
+      "children": []
+     },
+     {
+      "path": "zrodlo1.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "zrodlo1.html",
+      "children": []
+     },
+     {
+      "path": "zrodlo4.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "zrodlo4.html",
+      "children": []
+     },
+     {
+      "path": "zrodlo2.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "zrodlo2.html",
+      "children": []
+     },
+     {
+      "path": "zrodlo3.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "zrodlo3.html",
+      "children": []
+     }
+    ]
+   },
+   {
+    "path": "bannery.html",
+    "title": "Nieoficjalna strona o grze Dispel",
+    "file": "bannery.html",
+    "children": []
+   },
+   {
+    "path": "dispel2.html",
+    "title": "Nieoficjalna strona o grze Dispel",
+    "file": "dispel2.html",
+    "children": []
+   },
+   {
+    "path": null,
+    "title": "",
+    "orphans": true,
+    "children": [
+     {
+      "path": "bogowie.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "bogowie.html",
+      "children": []
+     },
+     {
+      "path": "bogowie2.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "bogowie2.html",
+      "children": []
+     },
+     {
+      "path": "bogowie3.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "bogowie3.html",
+      "children": []
+     },
+     {
+      "path": "dispel.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "dispel.html",
+      "children": []
+     },
+     {
+      "path": "index.htm",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "index.htm",
+      "children": []
+     },
+     {
+      "path": "kauf.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "kauf.html",
+      "children": []
+     },
+     {
+      "path": "magic.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "magic.html",
+      "children": []
+     },
+     {
+      "path": "outro.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "outro.html",
+      "children": []
+     },
+     {
+      "path": "prolog.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "prolog.html",
+      "children": []
+     },
+     {
+      "path": "recenzja.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "recenzja.html",
+      "children": []
+     },
+     {
+      "path": "recenzja2.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "recenzja2.html",
+      "children": []
+     },
+     {
+      "path": "stuff.html",
+      "title": "Nieoficjalna strona o grze Dispel",
+      "file": "stuff.html",
+      "children": []
+     }
+    ]
+   }
+  ]
+ },
+ "abalonet": {
+  "path": null,
+  "title": "Abalon Studio",
+  "file": "",
+  "plain": true,
+  "children": [
+   {
+    "path": "eng/main.htm?page=news.htm",
+    "title": "Abalon",
+    "file": "",
+    "plain": true,
+    "children": [
+     {
+      "path": "eng/main.htm?page=news.htm",
+      "title": "News",
+      "file": "",
+      "plain": true,
+      "children": []
+     },
+     {
+      "path": "eng/main.htm?page=about.htm",
+      "title": "About",
+      "file": "",
+      "plain": true,
+      "children": []
+     },
+     {
+      "path": "eng/main.htm?page=support.htm",
+      "title": "Support",
+      "file": "",
+      "plain": true,
+      "children": []
+     },
+     {
+      "path": "eng/main.htm?page=link0.htm",
+      "title": "Links",
+      "file": "",
+      "plain": true,
+      "children": [
+       {
+        "path": "eng/main.htm?page=link1.htm",
+        "title": "Links 2",
+        "file": "",
+        "plain": true,
+        "children": []
+       },
+       {
+        "path": "eng/main.htm?page=link2.htm",
+        "title": "Links 3",
+        "file": "",
+        "plain": true,
+        "children": []
+       }
+      ]
+     },
+     {
+      "path": "eng/main.htm?page=games.htm",
+      "title": "Games",
+      "file": "",
+      "plain": true,
+      "children": []
+     }
+    ],
+    "open": true
+   },
+   {
+    "path": "eng/main.htm?page=dispel/dispel.htm",
+    "title": "Dispel",
+    "file": "",
+    "plain": true,
+    "children": [
+     {
+      "path": "eng/main.htm?page=dispel/dispel.htm&sub=..%2Fdispel%2Fnews.htm",
+      "title": "News",
+      "file": "",
+      "plain": true,
+      "children": []
+     },
+     {
+      "path": null,
+      "title": "Story",
+      "file": "",
+      "plain": true,
+      "children": [
+       {
+        "path": "eng/main.htm?page=dispel/dispel.htm&sub=..%2Fdispel%2Fdi_story1.htm",
+        "title": "Dawn",
+        "file": "",
+        "plain": true,
+        "children": []
+       },
+       {
+        "path": "eng/main.htm?page=dispel/dispel.htm&sub=..%2Fdispel%2Fdi_story2.htm",
+        "title": "Establishment of the Holy See",
+        "file": "",
+        "plain": true,
+        "children": []
+       },
+       {
+        "path": "eng/main.htm?page=dispel/dispel.htm&sub=..%2Fdispel%2Fdi_story3.htm",
+        "title": "Becoming the Hero's Pope",
+        "file": "",
+        "plain": true,
+        "children": []
+       }
+      ],
+      "open": true
+     },
+     {
+      "path": "eng/main.htm?page=dispel/dispel.htm&sub=..%2Fdispel%2Fdi_features.htm",
+      "title": "Features",
+      "file": "",
+      "plain": true,
+      "children": []
+     },
+     {
+      "path": "eng/main.htm?page=dispel/dispel.htm&sub=..%2Fdispel%2Fdi_character.htm",
+      "title": "Characters",
+      "file": "",
+      "plain": true,
+      "children": []
+     },
+     {
+      "path": "eng/main.htm?page=dispel/dispel.htm&sub=..%2Fdispel%2Fdi_screenshot.htm",
+      "title": "Screenshots",
+      "file": "",
+      "plain": true,
+      "children": [
+       {
+        "path": "eng/main.htm?page=dispel/dispel.htm&sub=..%2Fdispel%2Fimg%2Fscreenshots%2Fscr01.htm",
+        "title": "Screenshot 1",
+        "file": "",
+        "plain": true,
+        "children": []
+       },
+       {
+        "path": "eng/main.htm?page=dispel/dispel.htm&sub=..%2Fdispel%2Fimg%2Fscreenshots%2Fscr02.htm",
+        "title": "Screenshot 2",
+        "file": "",
+        "plain": true,
+        "children": []
+       },
+       {
+        "path": "eng/main.htm?page=dispel/dispel.htm&sub=..%2Fdispel%2Fimg%2Fscreenshots%2Fscr04.htm",
+        "title": "Screenshot 3",
+        "file": "",
+        "plain": true,
+        "children": []
+       },
+       {
+        "path": "eng/main.htm?page=dispel/dispel.htm&sub=..%2Fdispel%2Fimg%2Fscreenshots%2Fscr05.htm",
+        "title": "Screenshot 4",
+        "file": "",
+        "plain": true,
+        "children": []
+       }
+      ]
+     },
+     {
+      "path": "eng/main.htm?page=dispel/dispel.htm&sub=..%2Fdispel%2Fdi_animation.htm",
+      "title": "Animation",
+      "file": "",
+      "plain": true,
+      "children": []
+     },
+     {
+      "path": "eng/main.htm?page=dispel/dispel.htm&sub=..%2Fdispel%2Fdi_faq.htm",
+      "title": "FAQ",
+      "file": "",
+      "plain": true,
+      "children": []
+     }
+    ],
+    "open": true
+   },
+   {
+    "path": "eng/main.htm?page=dispel_multi/dispel_multi.htm",
+    "title": "Colosseum",
+    "file": "",
+    "plain": true,
+    "children": [
+     {
+      "path": "eng/main.htm?page=dispel_multi/dispel_multi.htm&sub=..%2Fdispel_multi%2Fnews.htm",
+      "title": "News",
+      "file": "",
+      "plain": true,
+      "children": []
+     },
+     {
+      "path": "eng/main.htm?page=dispel_multi/dispel_multi.htm&sub=..%2Fdispel%2Fscreenshot_multi.htm",
+      "title": "Screenshots",
+      "file": "",
+      "plain": true,
+      "children": []
+     },
+     {
+      "path": "eng/main.htm?page=dispel_multi/dispel_multi.htm&sub=..%2Fdispel%2Fanimation_multi.htm",
+      "title": "Animation",
+      "file": "",
+      "plain": true,
+      "children": []
+     }
+    ],
+    "open": true
+   }
+  ],
+  "open": true
+ },
+ "ttime": {
+  "path": "english.html",
+  "title": "Dispel",
+  "file": "english.html",
+  "children": [
+   {
+    "path": "index.html",
+    "title": "神鬼戰將",
+    "file": "index.html",
+    "children": []
+   }
+  ]
+ },
+ "english": {
+  "path": "index.htm",
+  "title": "Basic Information - Dispel",
+  "file": "index.htm",
+  "children": [
+   {
+    "path": "Game Feature.htm",
+    "title": "Game Feature",
+    "file": "Game Feature.htm",
+    "children": []
+   },
+   {
+    "path": "Characters.htm",
+    "title": "Characters",
+    "file": "Characters.htm",
+    "children": []
+   },
+   {
+    "path": "Screen Shot.htm",
+    "title": "Screen Shot",
+    "file": "Screen Shot.htm",
+    "children": []
+   },
+   {
+    "path": "Game Story.htm",
+    "title": "Game Story",
+    "file": "Game Story.htm",
+    "children": []
+   }
+  ]
+ },
+ "e2": {
+  "path": "homepage/Homepageofdispel.htm",
+  "title": "Home page of dispel",
+  "file": "Home page of dispel.htm",
+  "children": [
+   {
+    "path": "feature/feature of dispel.htm",
+    "title": "feature of dispel",
+    "file": "feature of dispel.htm",
+    "children": []
+   },
+   {
+    "path": "story of dispel 0/story of dispel.htm",
+    "title": "story of dispel 1",
+    "file": "story of dispel.htm",
+    "children": []
+   },
+   {
+    "path": "story of dispel 1/story of dispel.htm",
+    "title": "story of dispel 2",
+    "file": "story of dispel.htm",
+    "children": []
+   },
+   {
+    "path": "story of dispel 2/story of dispel.htm",
+    "title": "story of dispel 3",
+    "file": "story of dispel.htm",
+    "children": []
+   },
+   {
+    "path": "story of dispel 3/story of dispel.htm",
+    "title": "story of dispel 4",
+    "file": "story of dispel.htm",
+    "children": []
+   },
+   {
+    "path": "char/dispel characters.htm",
+    "title": "dispel characters",
+    "file": "dispel characters.htm",
+    "children": []
+   },
+   {
+    "path": "screenshot/screen shot of dispel.htm",
+    "title": "screen shot of dispel",
+    "file": "screen shot of dispel.htm",
+    "children": []
+   },
+   {
+    "path": "system/system.htm",
+    "title": "system information of dispel",
+    "file": "system.htm",
+    "children": []
+   },
+   {
+    "path": "patch/dispel patch 다운로드.htm",
+    "title": "patch ver 1.31",
+    "file": "dispel patch 다운로드.htm",
+    "children": []
+   }
+  ]
+ },
+ "abalon-old": {
+  "path": null,
+  "title": "Abalon · Early Archive",
+  "file": "",
+  "plain": true,
+  "children": [
+   {
+    "path": "news.htm",
+    "title": "News",
+    "file": "",
+    "plain": true,
+    "children": []
+   },
+   {
+    "path": "intro.htm",
+    "title": "Company",
+    "file": "",
+    "plain": true,
+    "children": []
+   },
+   {
+    "path": "game.htm",
+    "title": "Game info 0",
+    "file": "",
+    "plain": true,
+    "children": []
+   },
+   {
+    "path": "game_sub1.htm",
+    "title": "Game info 1",
+    "file": "",
+    "plain": true,
+    "children": []
+   },
+   {
+    "path": "game_sub2.htm",
+    "title": "Game info 2",
+    "file": "",
+    "plain": true,
+    "children": []
+   },
+   {
+    "path": "game_sub3.htm",
+    "title": "Screenshots",
+    "file": "",
+    "plain": true,
+    "children": []
+   }
+  ],
+  "open": true
+ }
+}

@@ -1,0 +1,292 @@
+{
+ "index.html": {
+  "pl": "Wstęp",
+  "en": "Introduction",
+  "ko": "소개"
+ },
+ "solucja.html": {
+  "pl": "Solucja",
+  "en": "Walkthrough",
+  "ko": "공략"
+ },
+ "mapy.html": {
+  "pl": "Mapy",
+  "en": "Maps",
+  "ko": "지도"
+ },
+ "czary.html": {
+  "pl": "Czary",
+  "en": "Spells",
+  "ko": "마법"
+ },
+ "magia1.html": {
+  "pl": "Magia prosta",
+  "en": "Simple magic",
+  "ko": "기본 마법"
+ },
+ "magia2.html": {
+  "pl": "Magia święta",
+  "en": "Holy magic",
+  "ko": "신성 마법"
+ },
+ "magia3.html": {
+  "pl": "Czarna magia",
+  "en": "Black magic",
+  "ko": "암흑 마법"
+ },
+ "magia4.html": {
+  "pl": "Magia duchów",
+  "en": "Spirit magic",
+  "ko": "정령 마법"
+ },
+ "zbrojownia.html": {
+  "pl": "Zbrojownia",
+  "en": "Armory",
+  "ko": "무기고"
+ },
+ "helmy.html": {
+  "pl": "Hełmy",
+  "en": "Helmets",
+  "ko": "투구"
+ },
+ "togi.html": {
+  "pl": "Togi",
+  "en": "Robes",
+  "ko": "로브"
+ },
+ "zbroje.html": {
+  "pl": "Zbroje",
+  "en": "Armor",
+  "ko": "갑옷"
+ },
+ "dodatki.html": {
+  "pl": "Dodatki do zbroi",
+  "en": "Armor accessories",
+  "ko": "방어구 장신구"
+ },
+ "spodnie.html": {
+  "pl": "Spodnie",
+  "en": "Trousers",
+  "ko": "바지"
+ },
+ "buty.html": {
+  "pl": "Buty",
+  "en": "Boots",
+  "ko": "신발"
+ },
+ "tarcze.html": {
+  "pl": "Tarcze",
+  "en": "Shields",
+  "ko": "방패"
+ },
+ "laski.html": {
+  "pl": "Laski",
+  "en": "Staves",
+  "ko": "지팡이"
+ },
+ "miecze.html": {
+  "pl": "Broń krawędziowa",
+  "en": "Edged weapons",
+  "ko": "날붙이 무기"
+ },
+ "topory.html": {
+  "pl": "Broń obuchowa",
+  "en": "Blunt weapons",
+  "ko": "둔기"
+ },
+ "dzidy.html": {
+  "pl": "Broń drzewcowa",
+  "en": "Polearms",
+  "ko": "장병기"
+ },
+ "luki.html": {
+  "pl": "Łuki",
+  "en": "Bows",
+  "ko": "활"
+ },
+ "bestiariusz.html": {
+  "pl": "Bestiariusz",
+  "en": "Bestiary",
+  "ko": "몬스터 도감"
+ },
+ "screeny.html": {
+  "pl": "Screeny",
+  "en": "Screenshots",
+  "ko": "스크린샷"
+ },
+ "ani.html": {
+  "pl": "Animowane gify",
+  "en": "Animated GIFs",
+  "ko": "애니메이션 GIF"
+ },
+ "download.html": {
+  "pl": "Download",
+  "en": "Downloads",
+  "ko": "다운로드"
+ },
+ "kontakt.html": {
+  "pl": "Kontakt",
+  "en": "Contact",
+  "ko": "연락처"
+ },
+ "porady.html": {
+  "pl": "Porady",
+  "en": "Tips",
+  "ko": "팁"
+ },
+ "handel1.html": {
+  "pl": "Handel: czary",
+  "en": "Trade: spells",
+  "ko": "거래: 마법"
+ },
+ "handel2.html": {
+  "pl": "Handel: broń i zbroje",
+  "en": "Trade: weapons and armor",
+  "ko": "거래: 무기와 방어구"
+ },
+ "handel3.html": {
+  "pl": "Handel: wyposażenie",
+  "en": "Trade: equipment",
+  "ko": "거래: 장비"
+ },
+ "handel4.html": {
+  "pl": "Handel: umiejętności",
+  "en": "Trade: skills",
+  "ko": "거래: 기술"
+ },
+ "handel5.html": {
+  "pl": "Handel: przedmioty",
+  "en": "Trade: items",
+  "ko": "거래: 아이템"
+ },
+ "przyjaciele.html": {
+  "pl": "Przyjaciele",
+  "en": "Friends",
+  "ko": "동료"
+ },
+ "gospody.html": {
+  "pl": "Gospody",
+  "en": "Inns",
+  "ko": "여관"
+ },
+ "porady1.html": {
+  "pl": "Porady dla graczy",
+  "en": "Tips for players",
+  "ko": "플레이어를 위한 팁"
+ },
+ "porady2.html": {
+  "pl": "Wyposażenie",
+  "en": "Equipment",
+  "ko": "장비"
+ },
+ "porady3.html": {
+  "pl": "Jak ręcznie naprawić błąd Góry Kordii?",
+  "en": "How to fix the Mount Kordia bug manually",
+  "ko": "코르디아 산 버그를 수동으로 고치는 방법"
+ },
+ "porady4.html": {
+  "pl": "Kamienie dusz",
+  "en": "Soul stones",
+  "ko": "영혼석"
+ },
+ "porady5.html": {
+  "pl": "Lista błędów i sposoby ich naprawiania",
+  "en": "Bug list and how to fix them",
+  "ko": "버그 목록과 해결 방법"
+ },
+ "porady6.html": {
+  "pl": "DISPEL PL – plik DISPEL-README",
+  "en": "DISPEL PL – the DISPEL-README file",
+  "ko": "DISPEL PL – DISPEL-README 파일"
+ },
+ "nukem.html": {
+  "pl": "Kurs z przykładami",
+  "en": "Tutorial with examples",
+  "ko": "예제로 배우는 강좌"
+ },
+ "zrodlo1.html": {
+  "pl": "Opisy przedmiotów ze źródła gry (1)",
+  "en": "Item descriptions from the game source (1)",
+  "ko": "게임 소스에서 추출한 아이템 설명 (1)"
+ },
+ "zrodlo2.html": {
+  "pl": "Opisy przedmiotów ze źródła gry (2)",
+  "en": "Item descriptions from the game source (2)",
+  "ko": "게임 소스에서 추출한 아이템 설명 (2)"
+ },
+ "zrodlo3.html": {
+  "pl": "Opisy przedmiotów ze źródła gry (3)",
+  "en": "Item descriptions from the game source (3)",
+  "ko": "게임 소스에서 추출한 아이템 설명 (3)"
+ },
+ "zrodlo4.html": {
+  "pl": "Opisy przedmiotów ze źródła gry (4)",
+  "en": "Item descriptions from the game source (4)",
+  "ko": "게임 소스에서 추출한 아이템 설명 (4)"
+ },
+ "bannery.html": {
+  "pl": "Bannery",
+  "en": "Banners",
+  "ko": "배너"
+ },
+ "dispel2.html": {
+  "pl": "Przewodnik po Dman",
+  "en": "Guide to Dman",
+  "ko": "Dman 안내서"
+ },
+ "bogowie.html": {
+  "pl": "Bogowie",
+  "en": "Gods",
+  "ko": "신들"
+ },
+ "bogowie2.html": {
+  "pl": "Klejnoty dusz",
+  "en": "Soul gems",
+  "ko": "영혼의 보석"
+ },
+ "bogowie3.html": {
+  "pl": "Traktat o religii panującej na kontynencie Dman",
+  "en": "Treatise on the religion of the continent of Dman",
+  "ko": "Dman 대륙의 종교에 관한 논문"
+ },
+ "dispel.html": {
+  "pl": "Dispel – „Powrót bogów”",
+  "en": "Dispel – \"Return of the Gods\"",
+  "ko": "Dispel – \"신들의 귀환\""
+ },
+ "kauf.html": {
+  "pl": "Jak nabyć Dispela?",
+  "en": "How to buy Dispel",
+  "ko": "Dispel 구입 방법"
+ },
+ "magic.html": {
+  "pl": "Magia w grze (by Vox)",
+  "en": "Magic in the game (by Vox)",
+  "ko": "게임 속 마법 (by Vox)"
+ },
+ "outro.html": {
+  "pl": "Outro",
+  "en": "Outro",
+  "ko": "엔딩 (Outro)"
+ },
+ "prolog.html": {
+  "pl": "Prolog",
+  "en": "Prologue",
+  "ko": "프롤로그"
+ },
+ "recenzja.html": {
+  "pl": "Recenzja z PC World Komputer",
+  "en": "Review from PC World Komputer",
+  "ko": "PC World Komputer 리뷰"
+ },
+ "recenzja2.html": {
+  "pl": "Recenzja gry (by GhostMan_)",
+  "en": "Game review (by GhostMan_)",
+  "ko": "게임 리뷰 (by GhostMan_)"
+ },
+ "stuff.html": {
+  "pl": "Stuff",
+  "en": "Stuff",
+  "ko": "자료"
+ }
+}

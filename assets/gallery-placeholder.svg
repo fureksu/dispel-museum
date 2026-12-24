@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <rect width="600" height="800" fill="#e8dfc8"/>
+  <rect x="40" y="40" width="520" height="50" fill="#5a4f3a" opacity=".8"/>
+  <rect x="40" y="120" width="520" height="220" fill="#9ab" opacity=".7"/>
+  <g fill="#8a7f66" opacity=".6">
+    <rect x="40" y="370" width="520" height="10"/><rect x="40" y="395" width="520" height="10"/><rect x="40" y="420" width="430" height="10"/>
+    <rect x="40" y="460" width="250" height="10"/><rect x="310" y="460" width="250" height="10"/>
+    <rect x="40" y="485" width="250" height="10"/><rect x="310" y="485" width="250" height="10"/>
+    <rect x="40" y="510" width="250" height="10"/><rect x="310" y="510" width="250" height="10"/>
+    <rect x="40" y="535" width="200" height="10"/><rect x="310" y="535" width="230" height="10"/>
+  </g>
+  <text x="300" y="700" font-family="Arial,sans-serif" font-size="40" font-weight="bold" text-anchor="middle" fill="#5a4f3a" opacity=".6">SAMPLE SCAN</text>
+</svg>

@@ -1,0 +1,4383 @@
+{
+ "categories": [
+  {
+   "id": "magazines",
+   "name": {
+    "pl": "Skany z czasopism",
+    "en": "Magazine scans",
+    "ko": "잡지 스캔"
+   }
+  },
+  {
+   "id": "artwork",
+   "name": {
+    "pl": "Grafiki produkcyjne",
+    "en": "Production artwork",
+    "ko": "제작 아트워크"
+   }
+  },
+  {
+   "id": "promo",
+   "name": {
+    "pl": "Materiały promocyjne",
+    "en": "Promotional materials",
+    "ko": "홍보 자료"
+   }
+  },
+  {
+   "id": "prerelease",
+   "name": {
+    "pl": "Screeny przedpremierowe",
+    "en": "Pre-release screenshots",
+    "ko": "출시 전 스크린샷"
+   }
+  },
+  {
+   "id": "game",
+   "name": {
+    "pl": "Skany z gry",
+    "en": "Game scans",
+    "ko": "게임 스캔"
+   }
+  },
+  {
+   "id": "website",
+   "name": {
+    "pl": "Zawartość stron",
+    "en": "Website contents",
+    "ko": "웹사이트 콘텐츠"
+   }
+  },
+  {
+   "id": "review",
+   "name": {
+    "pl": "Recenzje online",
+    "en": "Online Review",
+    "ko": "온라인 리뷰"
+   }
+  },
+  {
+   "id": "output",
+   "name": {
+    "pl": "Pliki wyjściowe z gry",
+    "en": "Game output",
+    "ko": "게임 출력"
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "anim-bas",
+   "category": "website",
+   "group": "Animated GIFs/Monsters",
+   "title": "Bas",
+   "sources": [
+    "Abalon Studio",
+    "Dispel RPG PRV"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/monster/bas_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/monster/bas_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-be",
+   "category": "website",
+   "group": "Animated GIFs/Monsters",
+   "title": "Be",
+   "sources": [
+    "Abalon Studio",
+    "Dispel RPG PRV"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/monster/be_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/monster/be_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-dem",
+   "category": "website",
+   "group": "Animated GIFs/Monsters",
+   "title": "Dem",
+   "sources": [
+    "Abalon Studio",
+    "Dispel RPG PRV"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/monster/dem_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/monster/dem_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-dk",
+   "category": "website",
+   "group": "Animated GIFs/Monsters",
+   "title": "Dk",
+   "sources": [
+    "Abalon Studio"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/monster/dk_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/monster/dk_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-gago",
+   "category": "website",
+   "group": "Animated GIFs/Monsters",
+   "title": "Gago",
+   "sources": [
+    "Abalon Studio"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/monster/gago_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/monster/gago_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-golem",
+   "category": "website",
+   "group": "Animated GIFs/Monsters",
+   "title": "Golem",
+   "sources": [
+    "Abalon Studio"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/monster/golem_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/monster/golem_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-kenta",
+   "category": "website",
+   "group": "Animated GIFs/Monsters",
+   "title": "Kenta",
+   "sources": [
+    "Abalon Studio",
+    "Dispel RPG PRV"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/monster/kenta_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/monster/kenta_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-mino",
+   "category": "website",
+   "group": "Animated GIFs/Monsters",
+   "title": "Mino",
+   "sources": [
+    "Abalon Studio"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/monster/mino_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/monster/mino_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-orc",
+   "category": "website",
+   "group": "Animated GIFs/Monsters",
+   "title": "Orc",
+   "sources": [
+    "Abalon Studio"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/monster/orc_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/monster/orc_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-rd",
+   "category": "website",
+   "group": "Animated GIFs/Monsters",
+   "title": "Rd",
+   "sources": [
+    "Abalon Studio",
+    "Dispel RPG PRV"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/monster/rd_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/monster/rd_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-skel",
+   "category": "website",
+   "group": "Animated GIFs/Monsters",
+   "title": "Skel",
+   "sources": [
+    "Abalon Studio"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/monster/Skel_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/monster/Skel_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-yeti",
+   "category": "website",
+   "group": "Animated GIFs/Monsters",
+   "title": "Yeti",
+   "sources": [
+    "Abalon Studio",
+    "Dispel RPG PRV"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/monster/Yeti_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/monster/Yeti_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-ban",
+   "category": "website",
+   "group": "Animated GIFs/Party",
+   "title": "Ban",
+   "sources": [
+    "Abalon Studio"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/party/Ban_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/party/Ban_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-hak",
+   "category": "website",
+   "group": "Animated GIFs/Party",
+   "title": "Hak",
+   "sources": [
+    "Abalon Studio"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/party/Hak_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/party/Hak_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-haren",
+   "category": "website",
+   "group": "Animated GIFs/Party",
+   "title": "Haren",
+   "sources": [
+    "Abalon Studio",
+    "Dispel RPG PRV"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/party/Haren_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/party/Haren_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-hera",
+   "category": "website",
+   "group": "Animated GIFs/Party",
+   "title": "Hera",
+   "sources": [
+    "Abalon Studio",
+    "Dispel RPG PRV"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/party/Hera_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/party/Hera_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-jin",
+   "category": "website",
+   "group": "Animated GIFs/Party",
+   "title": "Jin",
+   "sources": [
+    "Abalon Studio",
+    "Dispel RPG PRV"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/party/Jin_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/party/Jin_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-mgm",
+   "category": "website",
+   "group": "Animated GIFs/Party",
+   "title": "Mgm",
+   "sources": [
+    "Abalon Studio"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/party/mgm_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/party/mgm_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-pal",
+   "category": "website",
+   "group": "Animated GIFs/Party",
+   "title": "Pal",
+   "sources": [
+    "Abalon Studio"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/party/Pal_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/party/Pal_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-woman",
+   "category": "website",
+   "group": "Animated GIFs/Party",
+   "title": "Woman",
+   "sources": [
+    "Abalon Studio",
+    "Dispel RPG PRV"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/party/Woman_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/party/Woman_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-anemos",
+   "category": "website",
+   "group": "Animated GIFs/Spirit kings",
+   "title": "Anemos",
+   "sources": [
+    "Abalon Studio"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/sprit_king/anemos_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/sprit_king/anemos_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-ere",
+   "category": "website",
+   "group": "Animated GIFs/Spirit kings",
+   "title": "Ere",
+   "sources": [
+    "Abalon Studio"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/sprit_king/ere_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/sprit_king/ere_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-maim",
+   "category": "website",
+   "group": "Animated GIFs/Spirit kings",
+   "title": "Maim",
+   "sources": [
+    "Abalon Studio"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/sprit_king/maim_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/sprit_king/maim_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "anim-puru",
+   "category": "website",
+   "group": "Animated GIFs/Spirit kings",
+   "title": "Puru",
+   "sources": [
+    "Abalon Studio"
+   ],
+   "image": "archives/abalonet/dispel/img/animation/sprit_king/puru_s.gif",
+   "thumb": "archives/abalonet/dispel/img/animation/sprit_king/puru_s.gif",
+   "pixelated": true
+  },
+  {
+   "id": "abalon-header-dispel-frame",
+   "category": "website",
+   "group": "Abalon Studio/Headers",
+   "title": "dispel_frame",
+   "sources": [
+    "Abalon Studio"
+   ],
+   "image": "archives/abalonet/files/dispel_frame.gif",
+   "thumb": "archives/abalonet/files/dispel_frame.gif",
+   "pixelated": true
+  },
+  {
+   "id": "abalon-header-colosseum-img",
+   "category": "website",
+   "group": "Abalon Studio/Headers",
+   "title": "colosseum_img",
+   "sources": [
+    "Abalon Studio"
+   ],
+   "image": "archives/abalonet/files/colosseum_img.gif",
+   "thumb": "archives/abalonet/files/colosseum_img.gif"
+  },
+  {
+   "id": "abalon-header-multi",
+   "category": "website",
+   "group": "Abalon Studio/Headers",
+   "title": "multi",
+   "sources": [
+    "Abalon Studio"
+   ],
+   "image": "archives/abalonet/files/multi.jpg",
+   "thumb": "archives/abalonet/files/multi.jpg",
+   "pixelated": true
+  },
+  {
+   "id": "artwork-mongpic-1999-dispel-ama",
+   "category": "artwork",
+   "group": "Artist: MongPic",
+   "title": "1999_dispel_ama",
+   "image": "gallery/artwork/mongpic/1999-dispel-ama.jpg",
+   "thumb": "gallery/thumbs/artwork-mongpic-1999-dispel-ama.webp"
+  },
+  {
+   "id": "artwork-mongpic-1999-dispel-dragon",
+   "category": "artwork",
+   "group": "Artist: MongPic",
+   "title": "1999_dispel_dragon",
+   "image": "gallery/artwork/mongpic/1999-dispel-dragon.jpg",
+   "thumb": "gallery/thumbs/artwork-mongpic-1999-dispel-dragon.webp"
+  },
+  {
+   "id": "artwork-mongpic-1999-dispel-mman",
+   "category": "artwork",
+   "group": "Artist: MongPic",
+   "title": "1999_dispel_mman",
+   "image": "gallery/artwork/mongpic/1999-dispel-mman.jpg",
+   "thumb": "gallery/thumbs/artwork-mongpic-1999-dispel-mman.webp"
+  },
+  {
+   "id": "artwork-mongpic-1999-dispel-poster",
+   "category": "artwork",
+   "group": "Artist: MongPic",
+   "title": "1999_dispel_poster",
+   "image": "gallery/artwork/mongpic/1999-dispel-poster.jpg",
+   "thumb": "gallery/thumbs/artwork-mongpic-1999-dispel-poster.webp"
+  },
+  {
+   "id": "artwork-mongpic-1999-dispel-poter-ad",
+   "category": "artwork",
+   "group": "Artist: MongPic",
+   "title": "1999_dispel_poter_ad",
+   "image": "gallery/artwork/mongpic/1999-dispel-poter-ad.jpg",
+   "thumb": "gallery/thumbs/artwork-mongpic-1999-dispel-poter-ad.webp"
+  },
+  {
+   "id": "artwork-mongpic-1999-dispel-ruin01",
+   "category": "artwork",
+   "group": "Artist: MongPic",
+   "title": "1999_dispel_ruin01",
+   "image": "gallery/artwork/mongpic/1999-dispel-ruin01.jpg",
+   "thumb": "gallery/thumbs/artwork-mongpic-1999-dispel-ruin01.webp"
+  },
+  {
+   "id": "artwork-mongpic-untitled",
+   "category": "artwork",
+   "group": "Artist: MongPic",
+   "title": "Untitled",
+   "image": "gallery/artwork/mongpic/untitled.jpg",
+   "thumb": "gallery/thumbs/artwork-mongpic-untitled.webp"
+  },
+  {
+   "id": "ttime-d8",
+   "category": "website",
+   "group": "T-TIME Dispel/Screenshots",
+   "title": "D8",
+   "sources": [
+    "T-TIME"
+   ],
+   "image": "archives/ttime/D8.jpg",
+   "thumb": "gallery/thumbs/website-ttime-d8.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "T-TIME"
+    }
+   ]
+  },
+  {
+   "id": "ttime-d10",
+   "category": "website",
+   "group": "T-TIME Dispel/Screenshots",
+   "title": "D10",
+   "sources": [
+    "T-TIME"
+   ],
+   "image": "archives/ttime/D10.jpg",
+   "thumb": "gallery/thumbs/website-ttime-d10.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "T-TIME"
+    }
+   ]
+  },
+  {
+   "id": "ttime-d11",
+   "category": "website",
+   "group": "T-TIME Dispel/Screenshots",
+   "title": "D11",
+   "sources": [
+    "T-TIME"
+   ],
+   "image": "archives/ttime/D11.jpg",
+   "thumb": "gallery/thumbs/website-ttime-d11.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "T-TIME"
+    }
+   ]
+  },
+  {
+   "id": "ttime-d13",
+   "category": "website",
+   "group": "T-TIME Dispel/Screenshots",
+   "title": "D13",
+   "sources": [
+    "T-TIME"
+   ],
+   "image": "archives/ttime/D13.jpg",
+   "thumb": "gallery/thumbs/website-ttime-d13.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "T-TIME"
+    }
+   ]
+  },
+  {
+   "id": "ttime-d-01-800",
+   "category": "website",
+   "group": "T-TIME Dispel/Wallpapers",
+   "title": "d-01(800)",
+   "sources": [
+    "T-TIME"
+   ],
+   "image": "archives/ttime/d-01(800).bmp",
+   "thumb": "gallery/thumbs/website-ttime-d-01-800.webp"
+  },
+  {
+   "id": "ttime-d-01-1024",
+   "category": "website",
+   "group": "T-TIME Dispel/Wallpapers",
+   "title": "d-01(1024)",
+   "sources": [
+    "T-TIME"
+   ],
+   "image": "archives/ttime/d-01(1024).bmp",
+   "thumb": "gallery/thumbs/website-ttime-d-01-1024.webp"
+  },
+  {
+   "id": "ttime-d-02-800",
+   "category": "website",
+   "group": "T-TIME Dispel/Wallpapers",
+   "title": "d-02(800)",
+   "sources": [
+    "T-TIME"
+   ],
+   "image": "archives/ttime/d-02(800).bmp",
+   "thumb": "gallery/thumbs/website-ttime-d-02-800.webp"
+  },
+  {
+   "id": "ttime-d-02-1024",
+   "category": "website",
+   "group": "T-TIME Dispel/Wallpapers",
+   "title": "d-02(1024)",
+   "sources": [
+    "T-TIME"
+   ],
+   "image": "archives/ttime/d-02(1024).bmp",
+   "thumb": "gallery/thumbs/website-ttime-d-02-1024.webp"
+  },
+  {
+   "id": "artwork-spanish-cd-credits-01",
+   "category": "artwork",
+   "group": "Dispel Spanish CD",
+   "title": "credits_01",
+   "image": "gallery/artwork/dispel-spanish-cd/credits-01.png",
+   "thumb": "gallery/thumbs/artwork-spanish-cd-credits-01.webp",
+   "pixelated": true
+  },
+  {
+   "id": "artwork-spanish-cd-credits-02",
+   "category": "artwork",
+   "group": "Dispel Spanish CD",
+   "title": "credits_02",
+   "image": "gallery/artwork/dispel-spanish-cd/credits-02.png",
+   "thumb": "gallery/thumbs/artwork-spanish-cd-credits-02.webp",
+   "pixelated": true
+  },
+  {
+   "id": "artwork-spanish-cd-credits-03",
+   "category": "artwork",
+   "group": "Dispel Spanish CD",
+   "title": "credits_03",
+   "image": "gallery/artwork/dispel-spanish-cd/credits-03.png",
+   "thumb": "gallery/thumbs/artwork-spanish-cd-credits-03.webp",
+   "pixelated": true
+  },
+  {
+   "id": "game-spanish-full-cover",
+   "category": "game",
+   "group": "Spanish (ZetaGames)",
+   "title": {
+    "pl": "Pełna okładka (tył, grzbiet, przód)",
+    "en": "Full cover (back, spine, front)",
+    "ko": "전체 커버 (뒷면, 책등, 앞면)"
+   },
+   "image": "gallery/game/dispel-spanish-version/full-cover.jpg",
+   "thumb": "gallery/thumbs/game-spanish-full-cover.webp"
+  },
+  {
+   "id": "game-spanish-front-spine",
+   "category": "game",
+   "group": "Spanish (ZetaGames)",
+   "title": {
+    "pl": "Przód okładki z grzbietem",
+    "en": "Front cover with spine",
+    "ko": "앞면 커버와 책등"
+   },
+   "image": "gallery/game/dispel-spanish-version/front-spine.jpg",
+   "thumb": "gallery/thumbs/game-spanish-front-spine.webp"
+  },
+  {
+   "id": "game-spanish-front",
+   "category": "game",
+   "group": "Spanish (ZetaGames)",
+   "title": {
+    "pl": "Przód okładki",
+    "en": "Front cover",
+    "ko": "앞면 커버"
+   },
+   "image": "gallery/game/dispel-spanish-version/front.jpg",
+   "thumb": "gallery/thumbs/game-spanish-front.webp"
+  },
+  {
+   "id": "game-spanish-back",
+   "category": "game",
+   "group": "Spanish (ZetaGames)",
+   "title": {
+    "pl": "Tył okładki",
+    "en": "Back cover",
+    "ko": "뒷면 커버"
+   },
+   "image": "gallery/game/dispel-spanish-version/back.jpg",
+   "thumb": "gallery/thumbs/game-spanish-back.webp"
+  },
+  {
+   "id": "prerelease-e2soft-screenshot-page",
+   "category": "prerelease",
+   "group": "E2 Soft",
+   "title": {
+    "pl": "Strona ze screenami E2 Soft (zapis Wayback, 17 IV 2001)",
+    "en": "E2 Soft screenshot page (Wayback capture, 17 Apr 2001)",
+    "ko": "E2 Soft 스크린샷 페이지 (Wayback 보관본, 2001년 4월 17일)"
+   },
+   "sources": [
+    "E2 Soft",
+    "Wayback Machine"
+   ],
+   "image": "gallery/prerelease/e2soft/screenshot-page.png",
+   "thumb": "gallery/thumbs/prerelease-e2soft-screenshot-page.webp"
+  },
+  {
+   "id": "prerelease-agru-097dc67e32458dd3bcb35167c5474b49",
+   "category": "prerelease",
+   "group": "ag.ru",
+   "title": {
+    "pl": "Obraz 1",
+    "en": "Picture 1",
+    "ko": "이미지 1"
+   },
+   "sources": [
+    "ag.ru"
+   ],
+   "image": "gallery/prerelease/ag-ru/097dc67e32458dd3bcb35167c5474b49.jpg",
+   "thumb": "gallery/thumbs/prerelease-agru-097dc67e32458dd3bcb35167c5474b49.webp"
+  },
+  {
+   "id": "prerelease-agru-0ea7135bab5fdbc503ff265b364a3074",
+   "category": "prerelease",
+   "group": "ag.ru",
+   "title": {
+    "pl": "Obraz 2",
+    "en": "Picture 2",
+    "ko": "이미지 2"
+   },
+   "sources": [
+    "ag.ru"
+   ],
+   "image": "gallery/prerelease/ag-ru/0ea7135bab5fdbc503ff265b364a3074.jpg",
+   "thumb": "gallery/thumbs/prerelease-agru-0ea7135bab5fdbc503ff265b364a3074.webp"
+  },
+  {
+   "id": "prerelease-agru-1e7adae6023850bf90e5d0d0a790d85b",
+   "category": "prerelease",
+   "group": "ag.ru",
+   "title": {
+    "pl": "Obraz 3",
+    "en": "Picture 3",
+    "ko": "이미지 3"
+   },
+   "sources": [
+    "ag.ru"
+   ],
+   "image": "gallery/prerelease/ag-ru/1e7adae6023850bf90e5d0d0a790d85b.jpg",
+   "thumb": "gallery/thumbs/prerelease-agru-1e7adae6023850bf90e5d0d0a790d85b.webp"
+  },
+  {
+   "id": "prerelease-agru-274e1982a1556bf17ce9a507404eb466",
+   "category": "prerelease",
+   "group": "ag.ru",
+   "title": {
+    "pl": "Obraz 4",
+    "en": "Picture 4",
+    "ko": "이미지 4"
+   },
+   "sources": [
+    "ag.ru"
+   ],
+   "image": "gallery/prerelease/ag-ru/274e1982a1556bf17ce9a507404eb466.jpg",
+   "thumb": "gallery/thumbs/prerelease-agru-274e1982a1556bf17ce9a507404eb466.webp"
+  },
+  {
+   "id": "prerelease-agru-279fb10ddf5ee0b10030b7b960d33414",
+   "category": "prerelease",
+   "group": "ag.ru",
+   "title": {
+    "pl": "Obraz 5",
+    "en": "Picture 5",
+    "ko": "이미지 5"
+   },
+   "sources": [
+    "ag.ru"
+   ],
+   "image": "gallery/prerelease/ag-ru/279fb10ddf5ee0b10030b7b960d33414.jpg",
+   "thumb": "gallery/thumbs/prerelease-agru-279fb10ddf5ee0b10030b7b960d33414.webp"
+  },
+  {
+   "id": "prerelease-agru-5a3ef35cd628458329e69451bfd5cc1a",
+   "category": "prerelease",
+   "group": "ag.ru",
+   "title": {
+    "pl": "Obraz 6",
+    "en": "Picture 6",
+    "ko": "이미지 6"
+   },
+   "sources": [
+    "ag.ru"
+   ],
+   "image": "gallery/prerelease/ag-ru/5a3ef35cd628458329e69451bfd5cc1a.jpg",
+   "thumb": "gallery/thumbs/prerelease-agru-5a3ef35cd628458329e69451bfd5cc1a.webp"
+  },
+  {
+   "id": "prerelease-agru-7a2fe02375828773a9659b9992c691e8",
+   "category": "prerelease",
+   "group": "ag.ru",
+   "title": {
+    "pl": "Obraz 7",
+    "en": "Picture 7",
+    "ko": "이미지 7"
+   },
+   "sources": [
+    "ag.ru"
+   ],
+   "image": "gallery/prerelease/ag-ru/7a2fe02375828773a9659b9992c691e8.jpg",
+   "thumb": "gallery/thumbs/prerelease-agru-7a2fe02375828773a9659b9992c691e8.webp"
+  },
+  {
+   "id": "prerelease-agru-7eb8f8b80f39d5ee3a39616ee1d67baa",
+   "category": "prerelease",
+   "group": "ag.ru",
+   "title": {
+    "pl": "Obraz 8",
+    "en": "Picture 8",
+    "ko": "이미지 8"
+   },
+   "sources": [
+    "ag.ru"
+   ],
+   "image": "gallery/prerelease/ag-ru/7eb8f8b80f39d5ee3a39616ee1d67baa.jpg",
+   "thumb": "gallery/thumbs/prerelease-agru-7eb8f8b80f39d5ee3a39616ee1d67baa.webp"
+  },
+  {
+   "id": "prerelease-agru-884e8de7bf5b9cfdc4f1719d81b6f1d5",
+   "category": "prerelease",
+   "group": "ag.ru",
+   "title": {
+    "pl": "Obraz 9",
+    "en": "Picture 9",
+    "ko": "이미지 9"
+   },
+   "sources": [
+    "ag.ru"
+   ],
+   "image": "gallery/prerelease/ag-ru/884e8de7bf5b9cfdc4f1719d81b6f1d5.jpg",
+   "thumb": "gallery/thumbs/prerelease-agru-884e8de7bf5b9cfdc4f1719d81b6f1d5.webp"
+  },
+  {
+   "id": "prerelease-agru-928cc056810e514056a3ac460211ce8a",
+   "category": "prerelease",
+   "group": "ag.ru",
+   "title": {
+    "pl": "Obraz 10",
+    "en": "Picture 10",
+    "ko": "이미지 10"
+   },
+   "sources": [
+    "ag.ru"
+   ],
+   "image": "gallery/prerelease/ag-ru/928cc056810e514056a3ac460211ce8a.jpg",
+   "thumb": "gallery/thumbs/prerelease-agru-928cc056810e514056a3ac460211ce8a.webp"
+  },
+  {
+   "id": "prerelease-agru-9a7458d407e2ca12c6babd1372cc5aa2",
+   "category": "prerelease",
+   "group": "ag.ru",
+   "title": {
+    "pl": "Obraz 11",
+    "en": "Picture 11",
+    "ko": "이미지 11"
+   },
+   "sources": [
+    "ag.ru"
+   ],
+   "image": "gallery/prerelease/ag-ru/9a7458d407e2ca12c6babd1372cc5aa2.jpg",
+   "thumb": "gallery/thumbs/prerelease-agru-9a7458d407e2ca12c6babd1372cc5aa2.webp"
+  },
+  {
+   "id": "prerelease-agru-bcd1ab08191d08ad3407f5be0eaa1794",
+   "category": "prerelease",
+   "group": "ag.ru",
+   "title": {
+    "pl": "Obraz 12",
+    "en": "Picture 12",
+    "ko": "이미지 12"
+   },
+   "sources": [
+    "ag.ru"
+   ],
+   "image": "gallery/prerelease/ag-ru/bcd1ab08191d08ad3407f5be0eaa1794.jpg",
+   "thumb": "gallery/thumbs/prerelease-agru-bcd1ab08191d08ad3407f5be0eaa1794.webp"
+  },
+  {
+   "id": "prerelease-agru-c60cc7a9db03ae74b3c72db046e8db8e",
+   "category": "prerelease",
+   "group": "ag.ru",
+   "title": {
+    "pl": "Obraz 13",
+    "en": "Picture 13",
+    "ko": "이미지 13"
+   },
+   "sources": [
+    "ag.ru"
+   ],
+   "image": "gallery/prerelease/ag-ru/c60cc7a9db03ae74b3c72db046e8db8e.jpg",
+   "thumb": "gallery/thumbs/prerelease-agru-c60cc7a9db03ae74b3c72db046e8db8e.webp"
+  },
+  {
+   "id": "prerelease-agru-d4806b7d29773be4626ba5be28e3167b",
+   "category": "prerelease",
+   "group": "ag.ru",
+   "title": {
+    "pl": "Obraz 14",
+    "en": "Picture 14",
+    "ko": "이미지 14"
+   },
+   "sources": [
+    "ag.ru"
+   ],
+   "image": "gallery/prerelease/ag-ru/d4806b7d29773be4626ba5be28e3167b.jpg",
+   "thumb": "gallery/thumbs/prerelease-agru-d4806b7d29773be4626ba5be28e3167b.webp"
+  },
+  {
+   "id": "prerelease-agru-dbe4b816296db0a7edf69038569f3f69",
+   "category": "prerelease",
+   "group": "ag.ru",
+   "title": {
+    "pl": "Obraz 15",
+    "en": "Picture 15",
+    "ko": "이미지 15"
+   },
+   "sources": [
+    "ag.ru"
+   ],
+   "image": "gallery/prerelease/ag-ru/dbe4b816296db0a7edf69038569f3f69.jpg",
+   "thumb": "gallery/thumbs/prerelease-agru-dbe4b816296db0a7edf69038569f3f69.webp"
+  },
+  {
+   "id": "prerelease-agru-e97a67bf36e8b587a91d98d7ac6d9cfd",
+   "category": "prerelease",
+   "group": "ag.ru",
+   "title": {
+    "pl": "Obraz 16",
+    "en": "Picture 16",
+    "ko": "이미지 16"
+   },
+   "sources": [
+    "ag.ru"
+   ],
+   "image": "gallery/prerelease/ag-ru/e97a67bf36e8b587a91d98d7ac6d9cfd.jpg",
+   "thumb": "gallery/thumbs/prerelease-agru-e97a67bf36e8b587a91d98d7ac6d9cfd.webp"
+  },
+  {
+   "id": "prerelease-agru-eee8b1419b3161adc7dad58a1c89a8c2",
+   "category": "prerelease",
+   "group": "ag.ru",
+   "title": {
+    "pl": "Obraz 17",
+    "en": "Picture 17",
+    "ko": "이미지 17"
+   },
+   "sources": [
+    "ag.ru"
+   ],
+   "image": "gallery/prerelease/ag-ru/eee8b1419b3161adc7dad58a1c89a8c2.jpg",
+   "thumb": "gallery/thumbs/prerelease-agru-eee8b1419b3161adc7dad58a1c89a8c2.webp"
+  },
+  {
+   "id": "game-russian-front-cover",
+   "category": "game",
+   "group": "Russian (Russobit)",
+   "title": {
+    "pl": "Przód okładki",
+    "en": "Front cover",
+    "ko": "앞면 커버"
+   },
+   "image": "gallery/game/russian-russobit/front-cover.jpg",
+   "thumb": "gallery/thumbs/game-russian-front-cover.webp"
+  },
+  {
+   "id": "game-russian-back-cover",
+   "category": "game",
+   "group": "Russian (Russobit)",
+   "title": {
+    "pl": "Tył okładki",
+    "en": "Back cover",
+    "ko": "뒷면 커버"
+   },
+   "image": "gallery/game/russian-russobit/back-cover.jpg",
+   "thumb": "gallery/thumbs/game-russian-back-cover.webp"
+  },
+  {
+   "id": "game-russian-disc",
+   "category": "game",
+   "group": "Russian (Russobit)",
+   "title": {
+    "pl": "Płyta CD",
+    "en": "Disc",
+    "ko": "디스크"
+   },
+   "image": "gallery/game/russian-russobit/disc.jpg",
+   "thumb": "gallery/thumbs/game-russian-disc.webp"
+  },
+  {
+   "id": "game-russian-booklet",
+   "category": "game",
+   "group": "Russian (Russobit)",
+   "title": {
+    "pl": "Książeczka (rozkładówka)",
+    "en": "Booklet (inside spread)",
+    "ko": "설명서 (펼친 면)"
+   },
+   "image": "gallery/game/russian-russobit/booklet.jpg",
+   "thumb": "gallery/thumbs/game-russian-booklet.webp"
+  },
+  {
+   "id": "game-russian-inlay",
+   "category": "game",
+   "group": "Russian (Russobit)",
+   "title": {
+    "pl": "Wkładka (tray card)",
+    "en": "Inlay (tray card)",
+    "ko": "인레이 (트레이 카드)"
+   },
+   "image": "gallery/game/russian-russobit/inlay.jpg",
+   "thumb": "gallery/thumbs/game-russian-inlay.webp"
+  },
+  {
+   "id": "game-russian-front-small",
+   "category": "game",
+   "group": "Russian (Russobit)",
+   "title": {
+    "pl": "Przód okładki (mała wersja)",
+    "en": "Front cover (small version)",
+    "ko": "앞면 커버 (소형)"
+   },
+   "image": "gallery/game/russian-russobit/front-small.jpg",
+   "thumb": "gallery/thumbs/game-russian-front-small.webp",
+   "pixelated": true
+  },
+  {
+   "id": "pcwk-2001-01-161",
+   "category": "magazines",
+   "group": "PC World Komputer/2001-01",
+   "magazine": "PC World Komputer",
+   "year": 2001,
+   "month": 1,
+   "issue": 1,
+   "pageNo": 161,
+   "title": {
+    "pl": "s. 161",
+    "en": "p. 161",
+    "ko": "161쪽"
+   },
+   "image": "gallery/magazines/pcwk/2001-01/161.jpg",
+   "thumb": "gallery/thumbs/pcwk-2001-01-161.webp"
+  },
+  {
+   "id": "pcwk-2001-01-162",
+   "category": "magazines",
+   "group": "PC World Komputer/2001-01",
+   "magazine": "PC World Komputer",
+   "year": 2001,
+   "month": 1,
+   "issue": 1,
+   "pageNo": 162,
+   "title": {
+    "pl": "s. 162",
+    "en": "p. 162",
+    "ko": "162쪽"
+   },
+   "image": "gallery/magazines/pcwk/2001-01/162.jpg",
+   "thumb": "gallery/thumbs/pcwk-2001-01-162.webp"
+  },
+  {
+   "id": "pcwk-2001-01-163",
+   "category": "magazines",
+   "group": "PC World Komputer/2001-01",
+   "magazine": "PC World Komputer",
+   "year": 2001,
+   "month": 1,
+   "issue": 1,
+   "pageNo": 163,
+   "title": {
+    "pl": "s. 163",
+    "en": "p. 163",
+    "ko": "163쪽"
+   },
+   "image": "gallery/magazines/pcwk/2001-01/163.jpg",
+   "thumb": "gallery/thumbs/pcwk-2001-01-163.webp"
+  },
+  {
+   "id": "pcwk-2001-01-164",
+   "category": "magazines",
+   "group": "PC World Komputer/2001-01",
+   "magazine": "PC World Komputer",
+   "year": 2001,
+   "month": 1,
+   "issue": 1,
+   "pageNo": 164,
+   "title": {
+    "pl": "s. 164",
+    "en": "p. 164",
+    "ko": "164쪽"
+   },
+   "image": "gallery/magazines/pcwk/2001-01/164.jpg",
+   "thumb": "gallery/thumbs/pcwk-2001-01-164.webp"
+  },
+  {
+   "id": "pcwk-2001-01-165",
+   "category": "magazines",
+   "group": "PC World Komputer/2001-01",
+   "magazine": "PC World Komputer",
+   "year": 2001,
+   "month": 1,
+   "issue": 1,
+   "pageNo": 165,
+   "title": {
+    "pl": "s. 165",
+    "en": "p. 165",
+    "ko": "165쪽"
+   },
+   "image": "gallery/magazines/pcwk/2001-01/165.jpg",
+   "thumb": "gallery/thumbs/pcwk-2001-01-165.webp"
+  },
+  {
+   "id": "pcwk-2001-01-166",
+   "category": "magazines",
+   "group": "PC World Komputer/2001-01",
+   "magazine": "PC World Komputer",
+   "year": 2001,
+   "month": 1,
+   "issue": 1,
+   "pageNo": 166,
+   "title": {
+    "pl": "s. 166",
+    "en": "p. 166",
+    "ko": "166쪽"
+   },
+   "image": "gallery/magazines/pcwk/2001-01/166.jpg",
+   "thumb": "gallery/thumbs/pcwk-2001-01-166.webp"
+  },
+  {
+   "id": "pcwk-2001-01-167",
+   "category": "magazines",
+   "group": "PC World Komputer/2001-01",
+   "magazine": "PC World Komputer",
+   "year": 2001,
+   "month": 1,
+   "issue": 1,
+   "pageNo": 167,
+   "title": {
+    "pl": "s. 167",
+    "en": "p. 167",
+    "ko": "167쪽"
+   },
+   "image": "gallery/magazines/pcwk/2001-01/167.jpg",
+   "thumb": "gallery/thumbs/pcwk-2001-01-167.webp"
+  },
+  {
+   "id": "pcwk-2001-01-168",
+   "category": "magazines",
+   "group": "PC World Komputer/2001-01",
+   "magazine": "PC World Komputer",
+   "year": 2001,
+   "month": 1,
+   "issue": 1,
+   "pageNo": 168,
+   "title": {
+    "pl": "s. 168",
+    "en": "p. 168",
+    "ko": "168쪽"
+   },
+   "image": "gallery/magazines/pcwk/2001-01/168.jpg",
+   "thumb": "gallery/thumbs/pcwk-2001-01-168.webp"
+  },
+  {
+   "id": "pcwk-2001-01-169",
+   "category": "magazines",
+   "group": "PC World Komputer/2001-01",
+   "magazine": "PC World Komputer",
+   "year": 2001,
+   "month": 1,
+   "issue": 1,
+   "pageNo": 169,
+   "title": {
+    "pl": "s. 169",
+    "en": "p. 169",
+    "ko": "169쪽"
+   },
+   "image": "gallery/magazines/pcwk/2001-01/169.jpg",
+   "thumb": "gallery/thumbs/pcwk-2001-01-169.webp"
+  },
+  {
+   "id": "pcwk-2001-01-170",
+   "category": "magazines",
+   "group": "PC World Komputer/2001-01",
+   "magazine": "PC World Komputer",
+   "year": 2001,
+   "month": 1,
+   "issue": 1,
+   "pageNo": 170,
+   "title": {
+    "pl": "s. 170",
+    "en": "p. 170",
+    "ko": "170쪽"
+   },
+   "image": "gallery/magazines/pcwk/2001-01/170.jpg",
+   "thumb": "gallery/thumbs/pcwk-2001-01-170.webp"
+  },
+  {
+   "id": "pcwk-2001-01-171",
+   "category": "magazines",
+   "group": "PC World Komputer/2001-01",
+   "magazine": "PC World Komputer",
+   "year": 2001,
+   "month": 1,
+   "issue": 1,
+   "pageNo": 171,
+   "title": {
+    "pl": "s. 171",
+    "en": "p. 171",
+    "ko": "171쪽"
+   },
+   "image": "gallery/magazines/pcwk/2001-01/171.jpg",
+   "thumb": "gallery/thumbs/pcwk-2001-01-171.webp"
+  },
+  {
+   "id": "pcwk-2001-01-172",
+   "category": "magazines",
+   "group": "PC World Komputer/2001-01",
+   "magazine": "PC World Komputer",
+   "year": 2001,
+   "month": 1,
+   "issue": 1,
+   "pageNo": 172,
+   "title": {
+    "pl": "s. 172",
+    "en": "p. 172",
+    "ko": "172쪽"
+   },
+   "image": "gallery/magazines/pcwk/2001-01/172.jpg",
+   "thumb": "gallery/thumbs/pcwk-2001-01-172.webp"
+  },
+  {
+   "id": "pcwk-2001-01-173",
+   "category": "magazines",
+   "group": "PC World Komputer/2001-01",
+   "magazine": "PC World Komputer",
+   "year": 2001,
+   "month": 1,
+   "issue": 1,
+   "pageNo": 173,
+   "title": {
+    "pl": "s. 173",
+    "en": "p. 173",
+    "ko": "173쪽"
+   },
+   "image": "gallery/magazines/pcwk/2001-01/173.jpg",
+   "thumb": "gallery/thumbs/pcwk-2001-01-173.webp"
+  },
+  {
+   "id": "pcwk-2001-01-174",
+   "category": "magazines",
+   "group": "PC World Komputer/2001-01",
+   "magazine": "PC World Komputer",
+   "year": 2001,
+   "month": 1,
+   "issue": 1,
+   "pageNo": 174,
+   "title": {
+    "pl": "s. 174",
+    "en": "p. 174",
+    "ko": "174쪽"
+   },
+   "image": "gallery/magazines/pcwk/2001-01/174.jpg",
+   "thumb": "gallery/thumbs/pcwk-2001-01-174.webp"
+  },
+  {
+   "id": "pcwk-2001-01-175",
+   "category": "magazines",
+   "group": "PC World Komputer/2001-01",
+   "magazine": "PC World Komputer",
+   "year": 2001,
+   "month": 1,
+   "issue": 1,
+   "pageNo": 175,
+   "title": {
+    "pl": "s. 175",
+    "en": "p. 175",
+    "ko": "175쪽"
+   },
+   "image": "gallery/magazines/pcwk/2001-01/175.jpg",
+   "thumb": "gallery/thumbs/pcwk-2001-01-175.webp"
+  },
+  {
+   "id": "pcwk-2001-01-176",
+   "category": "magazines",
+   "group": "PC World Komputer/2001-01",
+   "magazine": "PC World Komputer",
+   "year": 2001,
+   "month": 1,
+   "issue": 1,
+   "pageNo": 176,
+   "title": {
+    "pl": "s. 176",
+    "en": "p. 176",
+    "ko": "176쪽"
+   },
+   "image": "gallery/magazines/pcwk/2001-01/176.jpg",
+   "thumb": "gallery/thumbs/pcwk-2001-01-176.webp"
+  },
+  {
+   "id": "pcwk-2001-01-177",
+   "category": "magazines",
+   "group": "PC World Komputer/2001-01",
+   "magazine": "PC World Komputer",
+   "year": 2001,
+   "month": 1,
+   "issue": 1,
+   "pageNo": 177,
+   "title": {
+    "pl": "s. 177",
+    "en": "p. 177",
+    "ko": "177쪽"
+   },
+   "image": "gallery/magazines/pcwk/2001-01/177.jpg",
+   "thumb": "gallery/thumbs/pcwk-2001-01-177.webp"
+  },
+  {
+   "id": "pcwk-2001-01-178",
+   "category": "magazines",
+   "group": "PC World Komputer/2001-01",
+   "magazine": "PC World Komputer",
+   "year": 2001,
+   "month": 1,
+   "issue": 1,
+   "pageNo": 178,
+   "title": {
+    "pl": "s. 178",
+    "en": "p. 178",
+    "ko": "178쪽"
+   },
+   "image": "gallery/magazines/pcwk/2001-01/178.jpg",
+   "thumb": "gallery/thumbs/pcwk-2001-01-178.webp"
+  },
+  {
+   "id": "pcwk-2001-01-insert",
+   "category": "magazines",
+   "group": "PC World Komputer/2001-01",
+   "magazine": "PC World Komputer",
+   "year": 2001,
+   "month": 1,
+   "issue": 1,
+   "title": {
+    "pl": "Wkładka z grą (rozkładówka)",
+    "en": "Game insert (unfolded)",
+    "ko": "게임 삽입물 (펼친 면)"
+   },
+   "image": "gallery/magazines/pcwk/2001-01/insert.jpg",
+   "thumb": "gallery/thumbs/pcwk-2001-01-insert.webp"
+  },
+  {
+   "id": "pcp-1999-01-216",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-01",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 1,
+   "pageNo": 216,
+   "title": {
+    "pl": "s. 216",
+    "en": "p. 216",
+    "ko": "216쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-01/216.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-01/216.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-01-216.webp"
+  },
+  {
+   "id": "pcp-1999-02-230",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-02",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 2,
+   "pageNo": 230,
+   "title": {
+    "pl": "s. 230",
+    "en": "p. 230",
+    "ko": "230쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-02/230.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-02/230.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-02-230.webp"
+  },
+  {
+   "id": "pcp-1999-02-231",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-02",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 2,
+   "pageNo": 231,
+   "title": {
+    "pl": "s. 231",
+    "en": "p. 231",
+    "ko": "231쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-02/231.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-02/231.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-02-231.webp"
+  },
+  {
+   "id": "pcp-1999-02-232",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-02",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 2,
+   "pageNo": 232,
+   "title": {
+    "pl": "s. 232",
+    "en": "p. 232",
+    "ko": "232쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-02/232.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-02/232.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-02-232.webp"
+  },
+  {
+   "id": "pcp-1999-02-233",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-02",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 2,
+   "pageNo": 233,
+   "title": {
+    "pl": "s. 233",
+    "en": "p. 233",
+    "ko": "233쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-02/233.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-02/233.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-02-233.webp"
+  },
+  {
+   "id": "pcp-1999-04-109",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-04",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 4,
+   "pageNo": 109,
+   "title": {
+    "pl": "s. 109",
+    "en": "p. 109",
+    "ko": "109쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-04/109.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-04/109.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-04-109.webp"
+  },
+  {
+   "id": "pcp-1999-04-110",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-04",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 4,
+   "pageNo": 110,
+   "title": {
+    "pl": "s. 110",
+    "en": "p. 110",
+    "ko": "110쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-04/110.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-04/110.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-04-110.webp"
+  },
+  {
+   "id": "pcp-1999-04-125",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-04",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 4,
+   "pageNo": 125,
+   "title": {
+    "pl": "s. 125",
+    "en": "p. 125",
+    "ko": "125쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-04/125.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-04/125.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-04-125.webp"
+  },
+  {
+   "id": "pcp-1999-04-126",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-04",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 4,
+   "pageNo": 126,
+   "title": {
+    "pl": "s. 126",
+    "en": "p. 126",
+    "ko": "126쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-04/126.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-04/126.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-04-126.webp"
+  },
+  {
+   "id": "pcp-1999-04-127",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-04",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 4,
+   "pageNo": 127,
+   "title": {
+    "pl": "s. 127",
+    "en": "p. 127",
+    "ko": "127쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-04/127.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-04/127.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-04-127.webp"
+  },
+  {
+   "id": "pcp-1999-04-128",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-04",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 4,
+   "pageNo": 128,
+   "title": {
+    "pl": "s. 128",
+    "en": "p. 128",
+    "ko": "128쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-04/128.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-04/128.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-04-128.webp"
+  },
+  {
+   "id": "pcp-1999-04-129",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-04",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 4,
+   "pageNo": 129,
+   "title": {
+    "pl": "s. 129",
+    "en": "p. 129",
+    "ko": "129쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-04/129.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-04/129.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-04-129.webp"
+  },
+  {
+   "id": "pcp-1999-04-130",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-04",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 4,
+   "pageNo": 130,
+   "title": {
+    "pl": "s. 130",
+    "en": "p. 130",
+    "ko": "130쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-04/130.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-04/130.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-04-130.webp"
+  },
+  {
+   "id": "pcp-1999-04-131",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-04",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 4,
+   "pageNo": 131,
+   "title": {
+    "pl": "s. 131",
+    "en": "p. 131",
+    "ko": "131쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-04/131.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-04/131.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-04-131.webp"
+  },
+  {
+   "id": "pcp-1999-04-132",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-04",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 4,
+   "pageNo": 132,
+   "title": {
+    "pl": "s. 132",
+    "en": "p. 132",
+    "ko": "132쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-04/132.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-04/132.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-04-132.webp"
+  },
+  {
+   "id": "pcp-1999-04-133",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-04",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 4,
+   "pageNo": 133,
+   "title": {
+    "pl": "s. 133",
+    "en": "p. 133",
+    "ko": "133쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-04/133.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-04/133.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-04-133.webp"
+  },
+  {
+   "id": "pcp-1999-04-134",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-04",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 4,
+   "pageNo": 134,
+   "title": {
+    "pl": "s. 134",
+    "en": "p. 134",
+    "ko": "134쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-04/134.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-04/134.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-04-134.webp"
+  },
+  {
+   "id": "pcp-1999-04-158",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-04",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 4,
+   "pageNo": 158,
+   "title": {
+    "pl": "s. 158",
+    "en": "p. 158",
+    "ko": "158쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-04/158.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-04/158.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-04-158.webp"
+  },
+  {
+   "id": "pcp-1999-05-93",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-05",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 5,
+   "pageNo": 93,
+   "title": {
+    "pl": "s. 93",
+    "en": "p. 93",
+    "ko": "93쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-05/93.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-05/93.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-05-93.webp"
+  },
+  {
+   "id": "pcp-1999-05-94",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-05",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 5,
+   "pageNo": 94,
+   "title": {
+    "pl": "s. 94",
+    "en": "p. 94",
+    "ko": "94쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-05/94.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-05/94.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-05-94.webp"
+  },
+  {
+   "id": "pcp-1999-05-171",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-05",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 5,
+   "pageNo": 171,
+   "title": {
+    "pl": "s. 171",
+    "en": "p. 171",
+    "ko": "171쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-05/171.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-05/171.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-05-171.webp"
+  },
+  {
+   "id": "pcp-1999-05-172",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-05",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 5,
+   "pageNo": 172,
+   "title": {
+    "pl": "s. 172",
+    "en": "p. 172",
+    "ko": "172쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-05/172.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-05/172.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-05-172.webp"
+  },
+  {
+   "id": "pcp-1999-06-95",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-06",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 6,
+   "pageNo": 95,
+   "title": {
+    "pl": "s. 95",
+    "en": "p. 95",
+    "ko": "95쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-06/95.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-06/95.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-06-95.webp"
+  },
+  {
+   "id": "pcp-1999-06-96",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-06",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 6,
+   "pageNo": 96,
+   "title": {
+    "pl": "s. 96",
+    "en": "p. 96",
+    "ko": "96쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-06/96.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-06/96.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-06-96.webp"
+  },
+  {
+   "id": "pcp-1999-06-161",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-06",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 6,
+   "pageNo": 161,
+   "title": {
+    "pl": "s. 161",
+    "en": "p. 161",
+    "ko": "161쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-06/161.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-06/161.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-06-161.webp"
+  },
+  {
+   "id": "pcp-1999-06-162",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-06",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 6,
+   "pageNo": 162,
+   "title": {
+    "pl": "s. 162",
+    "en": "p. 162",
+    "ko": "162쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-06/162.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-06/162.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-06-162.webp"
+  },
+  {
+   "id": "pcp-1999-07-189",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-07",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 7,
+   "pageNo": 189,
+   "title": {
+    "pl": "s. 189",
+    "en": "p. 189",
+    "ko": "189쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-07/189.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-07/189.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-07-189.webp"
+  },
+  {
+   "id": "pcp-1999-07-190",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-07",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 7,
+   "pageNo": 190,
+   "title": {
+    "pl": "s. 190",
+    "en": "p. 190",
+    "ko": "190쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-07/190.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-07/190.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-07-190.webp"
+  },
+  {
+   "id": "pcp-1999-08-139",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-08",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 8,
+   "pageNo": 139,
+   "title": {
+    "pl": "s. 139",
+    "en": "p. 139",
+    "ko": "139쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-08/139.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-08/139.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-08-139.webp"
+  },
+  {
+   "id": "pcp-1999-08-140",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-08",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 8,
+   "pageNo": 140,
+   "title": {
+    "pl": "s. 140",
+    "en": "p. 140",
+    "ko": "140쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-08/140.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-08/140.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-08-140.webp"
+  },
+  {
+   "id": "pcp-1999-08-260",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-08",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 8,
+   "pageNo": 260,
+   "title": {
+    "pl": "s. 260",
+    "en": "p. 260",
+    "ko": "260쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-08/260.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-08/260.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-08-260.webp"
+  },
+  {
+   "id": "pcp-1999-09-136",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-09",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 9,
+   "pageNo": 136,
+   "title": {
+    "pl": "s. 136",
+    "en": "p. 136",
+    "ko": "136쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-09/136.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-09/136.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-09-136.webp"
+  },
+  {
+   "id": "pcp-1999-09-167",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-09",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 9,
+   "pageNo": 167,
+   "title": {
+    "pl": "s. 167",
+    "en": "p. 167",
+    "ko": "167쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-09/167.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-09/167.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-09-167.webp"
+  },
+  {
+   "id": "pcp-1999-09-168",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-09",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 9,
+   "pageNo": 168,
+   "title": {
+    "pl": "s. 168",
+    "en": "p. 168",
+    "ko": "168쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-09/168.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-09/168.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-09-168.webp"
+  },
+  {
+   "id": "pcp-1999-10-119",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-10",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 10,
+   "pageNo": 119,
+   "title": {
+    "pl": "s. 119",
+    "en": "p. 119",
+    "ko": "119쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-10/119.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-10/119.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-10-119.webp"
+  },
+  {
+   "id": "pcp-1999-10-120",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-10",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 10,
+   "pageNo": 120,
+   "title": {
+    "pl": "s. 120",
+    "en": "p. 120",
+    "ko": "120쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-10/120.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-10/120.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-10-120.webp"
+  },
+  {
+   "id": "pcp-1999-11-205",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-11",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 11,
+   "pageNo": 205,
+   "title": {
+    "pl": "s. 205",
+    "en": "p. 205",
+    "ko": "205쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-11/205.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-11/205.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-11-205.webp"
+  },
+  {
+   "id": "pcp-1999-11-210",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-11",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 11,
+   "pageNo": 210,
+   "title": {
+    "pl": "s. 210",
+    "en": "p. 210",
+    "ko": "210쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-11/210.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-11/210.jpg",
+    "gallery/magazines/pcp/1999-11/210-2.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-11-210.webp"
+  },
+  {
+   "id": "pcp-1999-12-151",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-12",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 12,
+   "pageNo": 151,
+   "title": {
+    "pl": "s. 151",
+    "en": "p. 151",
+    "ko": "151쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-12/151.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-12/151.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-12-151.webp"
+  },
+  {
+   "id": "pcp-1999-12-152",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-12",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 12,
+   "pageNo": 152,
+   "title": {
+    "pl": "s. 152",
+    "en": "p. 152",
+    "ko": "152쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-12/152.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-12/152.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-12-152.webp"
+  },
+  {
+   "id": "pcp-1999-12-153",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-12",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 12,
+   "pageNo": 153,
+   "title": {
+    "pl": "s. 153",
+    "en": "p. 153",
+    "ko": "153쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-12/153.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-12/153.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-12-153.webp"
+  },
+  {
+   "id": "pcp-1999-12-154",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-12",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 12,
+   "pageNo": 154,
+   "title": {
+    "pl": "s. 154",
+    "en": "p. 154",
+    "ko": "154쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-12/154.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-12/154.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-12-154.webp"
+  },
+  {
+   "id": "pcp-1999-12-155",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-12",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 12,
+   "pageNo": 155,
+   "title": {
+    "pl": "s. 155",
+    "en": "p. 155",
+    "ko": "155쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-12/155.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-12/155.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-12-155.webp"
+  },
+  {
+   "id": "pcp-1999-12-156",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-12",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 12,
+   "pageNo": 156,
+   "title": {
+    "pl": "s. 156",
+    "en": "p. 156",
+    "ko": "156쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-12/156.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-12/156.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-12-156.webp"
+  },
+  {
+   "id": "pcp-1999-12-157",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-12",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 12,
+   "pageNo": 157,
+   "title": {
+    "pl": "s. 157",
+    "en": "p. 157",
+    "ko": "157쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-12/157.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-12/157.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-12-157.webp"
+  },
+  {
+   "id": "pcp-1999-12-158",
+   "category": "magazines",
+   "group": "PC Powerzine/1999-12",
+   "magazine": "PC Powerzine",
+   "year": 1999,
+   "month": 12,
+   "pageNo": 158,
+   "title": {
+    "pl": "s. 158",
+    "en": "p. 158",
+    "ko": "158쪽"
+   },
+   "image": "gallery/magazines/pcp/1999-12/158.jpg",
+   "images": [
+    "gallery/magazines/pcp/1999-12/158.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-1999-12-158.webp"
+  },
+  {
+   "id": "pcp-2000-01-359",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-01",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 1,
+   "pageNo": 359,
+   "title": {
+    "pl": "s. 359",
+    "en": "p. 359",
+    "ko": "359쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-01/359.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-01/359.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-01-359.webp"
+  },
+  {
+   "id": "pcp-2000-01-360",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-01",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 1,
+   "pageNo": 360,
+   "title": {
+    "pl": "s. 360",
+    "en": "p. 360",
+    "ko": "360쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-01/360.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-01/360.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-01-360.webp"
+  },
+  {
+   "id": "pcp-2000-01-361",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-01",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 1,
+   "pageNo": 361,
+   "title": {
+    "pl": "s. 361",
+    "en": "p. 361",
+    "ko": "361쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-01/361.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-01/361.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-01-361.webp"
+  },
+  {
+   "id": "pcp-2000-02-196",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-02",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 2,
+   "pageNo": 196,
+   "title": {
+    "pl": "s. 196",
+    "en": "p. 196",
+    "ko": "196쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-02/196.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-02/196.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-02-196.webp"
+  },
+  {
+   "id": "pcp-2000-02-197",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-02",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 2,
+   "pageNo": 197,
+   "title": {
+    "pl": "s. 197",
+    "en": "p. 197",
+    "ko": "197쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-02/197.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-02/197.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-02-197.webp"
+  },
+  {
+   "id": "pcp-2000-02-198",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-02",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 2,
+   "pageNo": 198,
+   "title": {
+    "pl": "s. 198",
+    "en": "p. 198",
+    "ko": "198쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-02/198.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-02/198.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-02-198.webp"
+  },
+  {
+   "id": "pcp-2000-02-343",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-02",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 2,
+   "pageNo": 343,
+   "title": {
+    "pl": "s. 343",
+    "en": "p. 343",
+    "ko": "343쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-02/343.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-02/343.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-02-343.webp"
+  },
+  {
+   "id": "pcp-2000-02-344",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-02",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 2,
+   "pageNo": 344,
+   "title": {
+    "pl": "s. 344",
+    "en": "p. 344",
+    "ko": "344쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-02/344.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-02/344.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-02-344.webp"
+  },
+  {
+   "id": "pcp-2000-02-345",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-02",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 2,
+   "pageNo": 345,
+   "title": {
+    "pl": "s. 345",
+    "en": "p. 345",
+    "ko": "345쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-02/345.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-02/345.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-02-345.webp"
+  },
+  {
+   "id": "pcp-2000-02-346",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-02",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 2,
+   "pageNo": 346,
+   "title": {
+    "pl": "s. 346",
+    "en": "p. 346",
+    "ko": "346쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-02/346.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-02/346.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-02-346.webp"
+  },
+  {
+   "id": "pcp-2000-03-1",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-03",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 3,
+   "pageNo": 1,
+   "title": {
+    "pl": "s. 1",
+    "en": "p. 1",
+    "ko": "1쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-03/1.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-03/1.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-03-1.webp"
+  },
+  {
+   "id": "pcp-2000-03-111",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-03",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 3,
+   "pageNo": 111,
+   "title": {
+    "pl": "s. 111",
+    "en": "p. 111",
+    "ko": "111쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-03/111.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-03/111.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-03-111.webp"
+  },
+  {
+   "id": "pcp-2000-03-112",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-03",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 3,
+   "pageNo": 112,
+   "title": {
+    "pl": "s. 112",
+    "en": "p. 112",
+    "ko": "112쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-03/112.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-03/112.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-03-112.webp"
+  },
+  {
+   "id": "pcp-2000-03-141",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-03",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 3,
+   "pageNo": 141,
+   "title": {
+    "pl": "s. 141",
+    "en": "p. 141",
+    "ko": "141쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-03/141.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-03/141.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-03-141.webp"
+  },
+  {
+   "id": "pcp-2000-03-166",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-03",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 3,
+   "pageNo": 166,
+   "title": {
+    "pl": "s. 166",
+    "en": "p. 166",
+    "ko": "166쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-03/166.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-03/166.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-03-166.webp"
+  },
+  {
+   "id": "pcp-2000-03-167",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-03",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 3,
+   "pageNo": 167,
+   "title": {
+    "pl": "s. 167",
+    "en": "p. 167",
+    "ko": "167쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-03/167.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-03/167.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-03-167.webp"
+  },
+  {
+   "id": "pcp-2000-03-168",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-03",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 3,
+   "pageNo": 168,
+   "title": {
+    "pl": "s. 168",
+    "en": "p. 168",
+    "ko": "168쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-03/168.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-03/168.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-03-168.webp"
+  },
+  {
+   "id": "pcp-2000-04-170",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-04",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 4,
+   "pageNo": 170,
+   "title": {
+    "pl": "s. 170",
+    "en": "p. 170",
+    "ko": "170쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-04/170.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-04/170.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-04-170.webp"
+  },
+  {
+   "id": "pcp-2000-04-171",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-04",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 4,
+   "pageNo": 171,
+   "title": {
+    "pl": "s. 171",
+    "en": "p. 171",
+    "ko": "171쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-04/171.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-04/171.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-04-171.webp"
+  },
+  {
+   "id": "pcp-2000-04-172",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-04",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 4,
+   "pageNo": 172,
+   "title": {
+    "pl": "s. 172",
+    "en": "p. 172",
+    "ko": "172쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-04/172.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-04/172.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-04-172.webp"
+  },
+  {
+   "id": "pcp-2000-05-119",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-05",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 5,
+   "pageNo": 119,
+   "title": {
+    "pl": "s. 119",
+    "en": "p. 119",
+    "ko": "119쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-05/119.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-05/119.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-05-119.webp"
+  },
+  {
+   "id": "pcp-2000-05-120",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-05",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 5,
+   "pageNo": 120,
+   "title": {
+    "pl": "s. 120",
+    "en": "p. 120",
+    "ko": "120쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-05/120.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-05/120.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-05-120.webp"
+  },
+  {
+   "id": "pcp-2000-05-345",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-05",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 5,
+   "pageNo": 345,
+   "title": {
+    "pl": "s. 345",
+    "en": "p. 345",
+    "ko": "345쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-05/345.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-05/345.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-05-345.webp"
+  },
+  {
+   "id": "pcp-2000-05-346",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-05",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 5,
+   "pageNo": 346,
+   "title": {
+    "pl": "s. 346",
+    "en": "p. 346",
+    "ko": "346쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-05/346.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-05/346.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-05-346.webp"
+  },
+  {
+   "id": "pcp-2000-06-133",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-06",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 6,
+   "pageNo": 133,
+   "title": {
+    "pl": "s. 133",
+    "en": "p. 133",
+    "ko": "133쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-06/133.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-06/133.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-06-133.webp"
+  },
+  {
+   "id": "pcp-2000-06-134",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-06",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 6,
+   "pageNo": 134,
+   "title": {
+    "pl": "s. 134",
+    "en": "p. 134",
+    "ko": "134쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-06/134.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-06/134.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-06-134.webp"
+  },
+  {
+   "id": "pcp-2000-06-433",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-06",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 6,
+   "pageNo": 433,
+   "title": {
+    "pl": "s. 433",
+    "en": "p. 433",
+    "ko": "433쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-06/433.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-06/433.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-06-433.webp"
+  },
+  {
+   "id": "pcp-2000-06-434",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-06",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 6,
+   "pageNo": 434,
+   "title": {
+    "pl": "s. 434",
+    "en": "p. 434",
+    "ko": "434쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-06/434.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-06/434.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-06-434.webp"
+  },
+  {
+   "id": "pcp-2000-06-435",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-06",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 6,
+   "pageNo": 435,
+   "title": {
+    "pl": "s. 435",
+    "en": "p. 435",
+    "ko": "435쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-06/435.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-06/435.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-06-435.webp"
+  },
+  {
+   "id": "pcp-2000-06-436",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-06",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 6,
+   "pageNo": 436,
+   "title": {
+    "pl": "s. 436",
+    "en": "p. 436",
+    "ko": "436쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-06/436.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-06/436.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-06-436.webp"
+  },
+  {
+   "id": "pcp-2000-06-437",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-06",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 6,
+   "pageNo": 437,
+   "title": {
+    "pl": "s. 437",
+    "en": "p. 437",
+    "ko": "437쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-06/437.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-06/437.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-06-437.webp"
+  },
+  {
+   "id": "pcp-2000-06-438",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-06",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 6,
+   "pageNo": 438,
+   "title": {
+    "pl": "s. 438",
+    "en": "p. 438",
+    "ko": "438쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-06/438.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-06/438.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-06-438.webp"
+  },
+  {
+   "id": "pcp-2000-06-439",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-06",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 6,
+   "pageNo": 439,
+   "title": {
+    "pl": "s. 439",
+    "en": "p. 439",
+    "ko": "439쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-06/439.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-06/439.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-06-439.webp"
+  },
+  {
+   "id": "pcp-2000-06-440",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-06",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 6,
+   "pageNo": 440,
+   "title": {
+    "pl": "s. 440",
+    "en": "p. 440",
+    "ko": "440쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-06/440.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-06/440.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-06-440.webp"
+  },
+  {
+   "id": "pcp-2000-06-441",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-06",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 6,
+   "pageNo": 441,
+   "title": {
+    "pl": "s. 441",
+    "en": "p. 441",
+    "ko": "441쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-06/441.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-06/441.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-06-441.webp"
+  },
+  {
+   "id": "pcp-2000-06-442",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-06",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 6,
+   "pageNo": 442,
+   "title": {
+    "pl": "s. 442",
+    "en": "p. 442",
+    "ko": "442쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-06/442.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-06/442.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-06-442.webp"
+  },
+  {
+   "id": "pcp-2000-06-443",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-06",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 6,
+   "pageNo": 443,
+   "title": {
+    "pl": "s. 443",
+    "en": "p. 443",
+    "ko": "443쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-06/443.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-06/443.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-06-443.webp"
+  },
+  {
+   "id": "pcp-2000-06-444",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-06",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 6,
+   "pageNo": 444,
+   "title": {
+    "pl": "s. 444",
+    "en": "p. 444",
+    "ko": "444쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-06/444.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-06/444.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-06-444.webp"
+  },
+  {
+   "id": "pcp-2000-07-127",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-07",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 7,
+   "pageNo": 127,
+   "title": {
+    "pl": "s. 127",
+    "en": "p. 127",
+    "ko": "127쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-07/127.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-07/127.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-07-127.webp"
+  },
+  {
+   "id": "pcp-2000-07-128",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-07",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 7,
+   "pageNo": 128,
+   "title": {
+    "pl": "s. 128",
+    "en": "p. 128",
+    "ko": "128쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-07/128.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-07/128.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-07-128.webp"
+  },
+  {
+   "id": "pcp-2000-07-162",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-07",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 7,
+   "pageNo": 162,
+   "title": {
+    "pl": "s. 162",
+    "en": "p. 162",
+    "ko": "162쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-07/162.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-07/162.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-07-162.webp"
+  },
+  {
+   "id": "pcp-2000-07-304",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-07",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 7,
+   "pageNo": 304,
+   "title": {
+    "pl": "s. 304",
+    "en": "p. 304",
+    "ko": "304쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-07/304.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-07/304.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-07-304.webp"
+  },
+  {
+   "id": "pcp-2000-07-311",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-07",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 7,
+   "pageNo": 311,
+   "title": {
+    "pl": "s. 311",
+    "en": "p. 311",
+    "ko": "311쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-07/311.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-07/311.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-07-311.webp"
+  },
+  {
+   "id": "pcp-2000-07-312",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-07",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 7,
+   "pageNo": 312,
+   "title": {
+    "pl": "s. 312",
+    "en": "p. 312",
+    "ko": "312쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-07/312.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-07/312.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-07-312.webp"
+  },
+  {
+   "id": "pcp-2000-07-313",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-07",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 7,
+   "pageNo": 313,
+   "title": {
+    "pl": "s. 313",
+    "en": "p. 313",
+    "ko": "313쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-07/313.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-07/313.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-07-313.webp"
+  },
+  {
+   "id": "pcp-2000-07-314",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-07",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 7,
+   "pageNo": 314,
+   "title": {
+    "pl": "s. 314",
+    "en": "p. 314",
+    "ko": "314쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-07/314.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-07/314.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-07-314.webp"
+  },
+  {
+   "id": "pcp-2000-08-53",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-08",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 8,
+   "pageNo": 53,
+   "title": {
+    "pl": "s. 53",
+    "en": "p. 53",
+    "ko": "53쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-08/53.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-08/53.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-08-53.webp"
+  },
+  {
+   "id": "pcp-2000-08-55",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-08",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 8,
+   "pageNo": 55,
+   "title": {
+    "pl": "s. 55",
+    "en": "p. 55",
+    "ko": "55쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-08/55.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-08/55.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-08-55.webp"
+  },
+  {
+   "id": "pcp-2000-08-57",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-08",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 8,
+   "pageNo": 57,
+   "title": {
+    "pl": "s. 57",
+    "en": "p. 57",
+    "ko": "57쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-08/57.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-08/57.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-08-57.webp"
+  },
+  {
+   "id": "pcp-2000-09-119",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-09",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 9,
+   "pageNo": 119,
+   "title": {
+    "pl": "s. 119",
+    "en": "p. 119",
+    "ko": "119쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-09/119.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-09/119.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-09-119.webp"
+  },
+  {
+   "id": "pcp-2000-09-121",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-09",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 9,
+   "pageNo": 121,
+   "title": {
+    "pl": "s. 121",
+    "en": "p. 121",
+    "ko": "121쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-09/121.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-09/121.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-09-121.webp"
+  },
+  {
+   "id": "pcp-2000-09-135",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-09",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 9,
+   "pageNo": 135,
+   "title": {
+    "pl": "s. 135",
+    "en": "p. 135",
+    "ko": "135쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-09/135.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-09/135.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-09-135.webp"
+  },
+  {
+   "id": "pcp-2000-10-142",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-10",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 10,
+   "pageNo": 142,
+   "title": {
+    "pl": "s. 142",
+    "en": "p. 142",
+    "ko": "142쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-10/142.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-10/142.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-10-142.webp"
+  },
+  {
+   "id": "pcp-2000-10-147",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-10",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 10,
+   "pageNo": 147,
+   "title": {
+    "pl": "s. 147",
+    "en": "p. 147",
+    "ko": "147쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-10/147.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-10/147.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-10-147.webp"
+  },
+  {
+   "id": "pcp-2000-10-171",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-10",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 10,
+   "pageNo": 171,
+   "title": {
+    "pl": "s. 171",
+    "en": "p. 171",
+    "ko": "171쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-10/171.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-10/171.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-10-171.webp"
+  },
+  {
+   "id": "pcp-2000-11-129",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-11",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 11,
+   "pageNo": 129,
+   "title": {
+    "pl": "s. 129",
+    "en": "p. 129",
+    "ko": "129쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-11/129.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-11/129.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-11-129.webp"
+  },
+  {
+   "id": "pcp-2000-11-130",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-11",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 11,
+   "pageNo": 130,
+   "title": {
+    "pl": "s. 130",
+    "en": "p. 130",
+    "ko": "130쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-11/130.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-11/130.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-11-130.webp"
+  },
+  {
+   "id": "pcp-2000-12-186",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-12",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 12,
+   "pageNo": 186,
+   "title": {
+    "pl": "s. 186",
+    "en": "p. 186",
+    "ko": "186쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-12/186.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-12/186.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-12-186.webp"
+  },
+  {
+   "id": "pcp-2000-12-187",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-12",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 12,
+   "pageNo": 187,
+   "title": {
+    "pl": "s. 187",
+    "en": "p. 187",
+    "ko": "187쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-12/187.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-12/187.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-12-187.webp"
+  },
+  {
+   "id": "pcp-2000-12-188",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-12",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 12,
+   "pageNo": 188,
+   "title": {
+    "pl": "s. 188",
+    "en": "p. 188",
+    "ko": "188쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-12/188.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-12/188.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-12-188.webp"
+  },
+  {
+   "id": "pcp-2000-12-189",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-12",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 12,
+   "pageNo": 189,
+   "title": {
+    "pl": "s. 189",
+    "en": "p. 189",
+    "ko": "189쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-12/189.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-12/189.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-12-189.webp"
+  },
+  {
+   "id": "pcp-2000-12-208",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-12",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 12,
+   "pageNo": 208,
+   "title": {
+    "pl": "s. 208",
+    "en": "p. 208",
+    "ko": "208쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-12/208.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-12/208.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-12-208.webp"
+  },
+  {
+   "id": "pcp-2000-12-478",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-12",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 12,
+   "pageNo": 478,
+   "title": {
+    "pl": "s. 478",
+    "en": "p. 478",
+    "ko": "478쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-12/478.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-12/478.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-12-478.webp"
+  },
+  {
+   "id": "pcp-2000-12-479",
+   "category": "magazines",
+   "group": "PC Powerzine/2000-12",
+   "magazine": "PC Powerzine",
+   "year": 2000,
+   "month": 12,
+   "pageNo": 479,
+   "title": {
+    "pl": "s. 479",
+    "en": "p. 479",
+    "ko": "479쪽"
+   },
+   "image": "gallery/magazines/pcp/2000-12/479.jpg",
+   "images": [
+    "gallery/magazines/pcp/2000-12/479.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2000-12-479.webp"
+  },
+  {
+   "id": "pcp-2001-01-115",
+   "category": "magazines",
+   "group": "PC Powerzine/2001-01",
+   "magazine": "PC Powerzine",
+   "year": 2001,
+   "month": 1,
+   "pageNo": 115,
+   "title": {
+    "pl": "s. 115",
+    "en": "p. 115",
+    "ko": "115쪽"
+   },
+   "image": "gallery/magazines/pcp/2001-01/115.jpg",
+   "images": [
+    "gallery/magazines/pcp/2001-01/115.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2001-01-115.webp"
+  },
+  {
+   "id": "pcp-2001-01-158",
+   "category": "magazines",
+   "group": "PC Powerzine/2001-01",
+   "magazine": "PC Powerzine",
+   "year": 2001,
+   "month": 1,
+   "pageNo": 158,
+   "title": {
+    "pl": "s. 158",
+    "en": "p. 158",
+    "ko": "158쪽"
+   },
+   "image": "gallery/magazines/pcp/2001-01/158.jpg",
+   "images": [
+    "gallery/magazines/pcp/2001-01/158.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2001-01-158.webp"
+  },
+  {
+   "id": "pcp-2001-02-101",
+   "category": "magazines",
+   "group": "PC Powerzine/2001-02",
+   "magazine": "PC Powerzine",
+   "year": 2001,
+   "month": 2,
+   "pageNo": 101,
+   "title": {
+    "pl": "s. 101",
+    "en": "p. 101",
+    "ko": "101쪽"
+   },
+   "image": "gallery/magazines/pcp/2001-02/101.jpg",
+   "images": [
+    "gallery/magazines/pcp/2001-02/101.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2001-02-101.webp"
+  },
+  {
+   "id": "pcp-2001-04-260",
+   "category": "magazines",
+   "group": "PC Powerzine/2001-04",
+   "magazine": "PC Powerzine",
+   "year": 2001,
+   "month": 4,
+   "pageNo": 260,
+   "title": {
+    "pl": "s. 260",
+    "en": "p. 260",
+    "ko": "260쪽"
+   },
+   "image": "gallery/magazines/pcp/2001-04/260.jpg",
+   "images": [
+    "gallery/magazines/pcp/2001-04/260.jpg"
+   ],
+   "thumb": "gallery/thumbs/pcp-2001-04-260.webp"
+  },
+  {
+   "id": "netpower-2000-07-215",
+   "category": "magazines",
+   "group": "Net Power/2000-07",
+   "magazine": "Net Power",
+   "year": 2000,
+   "month": 7,
+   "pageNo": 215,
+   "title": {
+    "pl": "s. 215",
+    "en": "p. 215",
+    "ko": "215쪽"
+   },
+   "image": "gallery/magazines/netpower/2000-07/215.jpg",
+   "images": [
+    "gallery/magazines/netpower/2000-07/215.jpg"
+   ],
+   "thumb": "gallery/thumbs/netpower-2000-07-215.webp"
+  },
+  {
+   "id": "netpower-2000-07-216",
+   "category": "magazines",
+   "group": "Net Power/2000-07",
+   "magazine": "Net Power",
+   "year": 2000,
+   "month": 7,
+   "pageNo": 216,
+   "title": {
+    "pl": "s. 216",
+    "en": "p. 216",
+    "ko": "216쪽"
+   },
+   "image": "gallery/magazines/netpower/2000-07/216.jpg",
+   "images": [
+    "gallery/magazines/netpower/2000-07/216.jpg",
+    "gallery/magazines/netpower/2000-07/216-2.jpg"
+   ],
+   "thumb": "gallery/thumbs/netpower-2000-07-216.webp"
+  },
+  {
+   "id": "netpower-2000-07-271",
+   "category": "magazines",
+   "group": "Net Power/2000-07",
+   "magazine": "Net Power",
+   "year": 2000,
+   "month": 7,
+   "pageNo": 271,
+   "title": {
+    "pl": "s. 271",
+    "en": "p. 271",
+    "ko": "271쪽"
+   },
+   "image": "gallery/magazines/netpower/2000-07/271.jpg",
+   "images": [
+    "gallery/magazines/netpower/2000-07/271.jpg"
+   ],
+   "thumb": "gallery/thumbs/netpower-2000-07-271.webp"
+  },
+  {
+   "id": "igromania-48-2001-09-32",
+   "category": "magazines",
+   "group": "Igromania/#48 (2001-09)",
+   "magazine": "Igromania",
+   "year": 2001,
+   "month": 9,
+   "issue": 48,
+   "pageNo": 32,
+   "title": {
+    "pl": "s. 32",
+    "en": "p. 32",
+    "ko": "32쪽"
+   },
+   "image": "gallery/magazines/igromania/48-2001-09/32.jpg",
+   "images": [
+    "gallery/magazines/igromania/48-2001-09/32.jpg"
+   ],
+   "thumb": "gallery/thumbs/igromania-48-2001-09-32.webp"
+  },
+  {
+   "id": "igromania-48-2001-09-71",
+   "category": "magazines",
+   "group": "Igromania/#48 (2001-09)",
+   "magazine": "Igromania",
+   "year": 2001,
+   "month": 9,
+   "issue": 48,
+   "pageNo": 71,
+   "title": {
+    "pl": "s. 71",
+    "en": "p. 71",
+    "ko": "71쪽"
+   },
+   "image": "gallery/magazines/igromania/48-2001-09/71.jpg",
+   "images": [
+    "gallery/magazines/igromania/48-2001-09/71.jpg"
+   ],
+   "thumb": "gallery/thumbs/igromania-48-2001-09-71.webp"
+  },
+  {
+   "id": "megagame-33-2001-09-89",
+   "category": "magazines",
+   "group": "Mega Game/#33 (2001-09)",
+   "magazine": "Mega Game",
+   "year": 2001,
+   "month": 9,
+   "issue": 33,
+   "pageNo": 89,
+   "title": {
+    "pl": "s. 89",
+    "en": "p. 89",
+    "ko": "89쪽"
+   },
+   "image": "gallery/magazines/megagame/33-2001-09/89.jpg",
+   "images": [
+    "gallery/magazines/megagame/33-2001-09/89.jpg"
+   ],
+   "thumb": "gallery/thumbs/megagame-33-2001-09-89.webp"
+  },
+  {
+   "id": "megagame-33-2001-09-90",
+   "category": "magazines",
+   "group": "Mega Game/#33 (2001-09)",
+   "magazine": "Mega Game",
+   "year": 2001,
+   "month": 9,
+   "issue": 33,
+   "pageNo": 90,
+   "title": {
+    "pl": "s. 90",
+    "en": "p. 90",
+    "ko": "90쪽"
+   },
+   "image": "gallery/magazines/megagame/33-2001-09/90.jpg",
+   "images": [
+    "gallery/magazines/megagame/33-2001-09/90.jpg"
+   ],
+   "thumb": "gallery/thumbs/megagame-33-2001-09-90.webp"
+  },
+  {
+   "id": "megagame-33-2001-09-91",
+   "category": "magazines",
+   "group": "Mega Game/#33 (2001-09)",
+   "magazine": "Mega Game",
+   "year": 2001,
+   "month": 9,
+   "issue": 33,
+   "pageNo": 91,
+   "title": {
+    "pl": "s. 91",
+    "en": "p. 91",
+    "ko": "91쪽"
+   },
+   "image": "gallery/magazines/megagame/33-2001-09/91.jpg",
+   "images": [
+    "gallery/magazines/megagame/33-2001-09/91.jpg"
+   ],
+   "thumb": "gallery/thumbs/megagame-33-2001-09-91.webp"
+  },
+  {
+   "id": "megagame-33-2001-09-92",
+   "category": "magazines",
+   "group": "Mega Game/#33 (2001-09)",
+   "magazine": "Mega Game",
+   "year": 2001,
+   "month": 9,
+   "issue": 33,
+   "pageNo": 92,
+   "title": {
+    "pl": "s. 92",
+    "en": "p. 92",
+    "ko": "92쪽"
+   },
+   "image": "gallery/magazines/megagame/33-2001-09/92.jpg",
+   "images": [
+    "gallery/magazines/megagame/33-2001-09/92.jpg"
+   ],
+   "thumb": "gallery/thumbs/megagame-33-2001-09-92.webp"
+  },
+  {
+   "id": "game-korea-colosseum-front",
+   "category": "game",
+   "group": "Korea - Colosseum",
+   "title": {
+    "pl": "Przód pudełka (zdjęcie)",
+    "en": "Front of the case (photo)",
+    "ko": "케이스 앞면 (사진)"
+   },
+   "image": "gallery/game/korea-colosseum/front.jpg",
+   "thumb": "gallery/thumbs/game-korea-colosseum-front.webp"
+  },
+  {
+   "id": "game-korea-colosseum-back",
+   "category": "game",
+   "group": "Korea - Colosseum",
+   "title": {
+    "pl": "Tył pudełka (zdjęcie)",
+    "en": "Back of the case (photo)",
+    "ko": "케이스 뒷면 (사진)"
+   },
+   "image": "gallery/game/korea-colosseum/back.jpg",
+   "thumb": "gallery/thumbs/game-korea-colosseum-back.webp"
+  },
+  {
+   "id": "game-korea-colosseum-disc",
+   "category": "game",
+   "group": "Korea - Colosseum",
+   "title": {
+    "pl": "Płyta (zdjęcie)",
+    "en": "Disc (photo)",
+    "ko": "디스크 (사진)"
+   },
+   "image": "gallery/game/korea-colosseum/disc.jpg",
+   "thumb": "gallery/thumbs/game-korea-colosseum-disc.webp"
+  },
+  {
+   "id": "game-korea-colosseum-install-leaflet",
+   "category": "game",
+   "group": "Korea - Colosseum",
+   "title": {
+    "pl": "Ulotka z instrukcją instalacji (zdjęcie)",
+    "en": "Installation instructions leaflet (photo)",
+    "ko": "설치/실행 방법 안내서 (사진)"
+   },
+   "image": "gallery/game/korea-colosseum/install-leaflet.jpg",
+   "thumb": "gallery/thumbs/game-korea-colosseum-install-leaflet.webp"
+  },
+  {
+   "id": "output-colosseum-monster-cyclops",
+   "category": "output",
+   "group": "Colosseum Monsters",
+   "title": "Cyclops",
+   "image": "gallery/output/colosseum-monsters/cyclops.gif",
+   "thumb": "gallery/output/colosseum-monsters/cyclops.gif",
+   "pixelated": true
+  },
+  {
+   "id": "output-colosseum-monster-lizardman",
+   "category": "output",
+   "group": "Colosseum Monsters",
+   "title": "Lizardman",
+   "image": "gallery/output/colosseum-monsters/lizardman.gif",
+   "thumb": "gallery/output/colosseum-monsters/lizardman.gif",
+   "pixelated": true
+  },
+  {
+   "id": "output-colosseum-monster-specter",
+   "category": "output",
+   "group": "Colosseum Monsters",
+   "title": "Specter",
+   "image": "gallery/output/colosseum-monsters/specter.gif",
+   "thumb": "gallery/output/colosseum-monsters/specter.gif",
+   "pixelated": true
+  },
+  {
+   "id": "output-colosseum-maps-scattered-shelter",
+   "category": "output",
+   "group": "Colosseum Maps",
+   "title": "Scattered Shelter",
+   "image": "gallery/output/colosseum-maps/scattered-shelter.jpg",
+   "thumb": "gallery/thumbs/output-colosseum-maps-scattered-shelter.webp"
+  },
+  {
+   "id": "output-colosseum-maps-abandoned-realm",
+   "category": "output",
+   "group": "Colosseum Maps",
+   "title": "Abandoned Realm",
+   "image": "gallery/output/colosseum-maps/abandoned-realm.png",
+   "thumb": "gallery/thumbs/output-colosseum-maps-abandoned-realm.webp"
+  },
+  {
+   "id": "output-colosseum-maps-underworld-retreat",
+   "category": "output",
+   "group": "Colosseum Maps",
+   "title": "Underworld Retreat",
+   "image": "gallery/output/colosseum-maps/underworld-retreat.png",
+   "thumb": "gallery/thumbs/output-colosseum-maps-underworld-retreat.webp"
+  },
+  {
+   "id": "output-colosseum-maps-frozen-labyrinth",
+   "category": "output",
+   "group": "Colosseum Maps",
+   "title": "Frozen Labyrinth",
+   "image": "gallery/output/colosseum-maps/frozen-labyrinth.png",
+   "thumb": "gallery/thumbs/output-colosseum-maps-frozen-labyrinth.webp"
+  },
+  {
+   "id": "output-colosseum-maps-crimson-ashes",
+   "category": "output",
+   "group": "Colosseum Maps",
+   "title": "Crimson Ashes",
+   "image": "gallery/output/colosseum-maps/crimson-ashes.png",
+   "thumb": "gallery/thumbs/output-colosseum-maps-crimson-ashes.webp"
+  },
+  {
+   "id": "promo-pcwk-slideshow-0",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 0",
+    "en": "Screenshot 0",
+    "ko": "장면 0"
+   },
+   "image": "gallery/promo/pcwk-slideshow/0.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-0.webp"
+  },
+  {
+   "id": "promo-pcwk-slideshow-00",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 00",
+    "en": "Screenshot 00",
+    "ko": "장면 00"
+   },
+   "image": "gallery/promo/pcwk-slideshow/00.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-00.webp"
+  },
+  {
+   "id": "promo-pcwk-slideshow-1",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 1",
+    "en": "Screenshot 1",
+    "ko": "장면 1"
+   },
+   "image": "gallery/promo/pcwk-slideshow/1.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-1.webp"
+  },
+  {
+   "id": "promo-pcwk-slideshow-2",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 2",
+    "en": "Screenshot 2",
+    "ko": "장면 2"
+   },
+   "image": "gallery/promo/pcwk-slideshow/2.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-2.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "PCWK"
+    }
+   ]
+  },
+  {
+   "id": "promo-pcwk-slideshow-3",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 3",
+    "en": "Screenshot 3",
+    "ko": "장면 3"
+   },
+   "image": "gallery/promo/pcwk-slideshow/3.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-3.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "PCWK"
+    }
+   ]
+  },
+  {
+   "id": "promo-pcwk-slideshow-4",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 4",
+    "en": "Screenshot 4",
+    "ko": "장면 4"
+   },
+   "image": "gallery/promo/pcwk-slideshow/4.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-4.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "PCWK"
+    }
+   ]
+  },
+  {
+   "id": "promo-pcwk-slideshow-5",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 5",
+    "en": "Screenshot 5",
+    "ko": "장면 5"
+   },
+   "image": "gallery/promo/pcwk-slideshow/5.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-5.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "PCWK"
+    }
+   ]
+  },
+  {
+   "id": "promo-pcwk-slideshow-6",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 6",
+    "en": "Screenshot 6",
+    "ko": "장면 6"
+   },
+   "image": "gallery/promo/pcwk-slideshow/6.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-6.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "PCWK"
+    }
+   ]
+  },
+  {
+   "id": "promo-pcwk-slideshow-7",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 7",
+    "en": "Screenshot 7",
+    "ko": "장면 7"
+   },
+   "image": "gallery/promo/pcwk-slideshow/7.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-7.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "PCWK"
+    }
+   ]
+  },
+  {
+   "id": "promo-pcwk-slideshow-8",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 8",
+    "en": "Screenshot 8",
+    "ko": "장면 8"
+   },
+   "image": "gallery/promo/pcwk-slideshow/8.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-8.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "PCWK"
+    }
+   ]
+  },
+  {
+   "id": "promo-pcwk-slideshow-9",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 9",
+    "en": "Screenshot 9",
+    "ko": "장면 9"
+   },
+   "image": "gallery/promo/pcwk-slideshow/9.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-9.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "PCWK"
+    }
+   ]
+  },
+  {
+   "id": "promo-pcwk-slideshow-61",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 61",
+    "en": "Screenshot 61",
+    "ko": "장면 61"
+   },
+   "image": "gallery/promo/pcwk-slideshow/61.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-61.webp"
+  },
+  {
+   "id": "promo-pcwk-slideshow-90",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 90",
+    "en": "Screenshot 90",
+    "ko": "장면 90"
+   },
+   "image": "gallery/promo/pcwk-slideshow/90.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-90.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "PCWK"
+    }
+   ]
+  },
+  {
+   "id": "promo-pcwk-slideshow-91",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 91",
+    "en": "Screenshot 91",
+    "ko": "장면 91"
+   },
+   "image": "gallery/promo/pcwk-slideshow/91.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-91.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "PCWK"
+    }
+   ]
+  },
+  {
+   "id": "promo-pcwk-slideshow-92",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 92",
+    "en": "Screenshot 92",
+    "ko": "장면 92"
+   },
+   "image": "gallery/promo/pcwk-slideshow/92.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-92.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "PCWK"
+    }
+   ]
+  },
+  {
+   "id": "promo-pcwk-slideshow-93",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 93",
+    "en": "Screenshot 93",
+    "ko": "장면 93"
+   },
+   "image": "gallery/promo/pcwk-slideshow/93.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-93.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "PCWK"
+    }
+   ]
+  },
+  {
+   "id": "promo-pcwk-slideshow-94",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 94",
+    "en": "Screenshot 94",
+    "ko": "장면 94"
+   },
+   "image": "gallery/promo/pcwk-slideshow/94.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-94.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "PCWK"
+    }
+   ]
+  },
+  {
+   "id": "promo-pcwk-slideshow-95",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 95",
+    "en": "Screenshot 95",
+    "ko": "장면 95"
+   },
+   "image": "gallery/promo/pcwk-slideshow/95.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-95.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "PCWK"
+    }
+   ]
+  },
+  {
+   "id": "promo-pcwk-slideshow-96",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 96",
+    "en": "Screenshot 96",
+    "ko": "장면 96"
+   },
+   "image": "gallery/promo/pcwk-slideshow/96.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-96.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "PCWK"
+    }
+   ]
+  },
+  {
+   "id": "promo-pcwk-slideshow-97",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 97",
+    "en": "Screenshot 97",
+    "ko": "장면 97"
+   },
+   "image": "gallery/promo/pcwk-slideshow/97.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-97.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "PCWK"
+    }
+   ]
+  },
+  {
+   "id": "promo-pcwk-slideshow-98",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 98",
+    "en": "Screenshot 98",
+    "ko": "장면 98"
+   },
+   "image": "gallery/promo/pcwk-slideshow/98.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-98.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "PCWK"
+    }
+   ]
+  },
+  {
+   "id": "promo-pcwk-slideshow-99",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 99",
+    "en": "Screenshot 99",
+    "ko": "장면 99"
+   },
+   "image": "gallery/promo/pcwk-slideshow/99.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-99.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "PCWK"
+    }
+   ]
+  },
+  {
+   "id": "promo-pcwk-slideshow-931",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 931",
+    "en": "Screenshot 931",
+    "ko": "장면 931"
+   },
+   "image": "gallery/promo/pcwk-slideshow/931.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-931.webp"
+  },
+  {
+   "id": "promo-pcwk-slideshow-990",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 990",
+    "en": "Screenshot 990",
+    "ko": "장면 990"
+   },
+   "image": "gallery/promo/pcwk-slideshow/990.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-990.webp"
+  },
+  {
+   "id": "promo-pcwk-slideshow-991",
+   "category": "promo",
+   "group": "PCWK/Slideshow",
+   "title": {
+    "pl": "Ujęcie 991",
+    "en": "Screenshot 991",
+    "ko": "장면 991"
+   },
+   "image": "gallery/promo/pcwk-slideshow/991.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-slideshow-991.webp"
+  },
+  {
+   "id": "promo-pcwk-trailer-vlcsnap-2023-04-29-23h14m34s573",
+   "category": "promo",
+   "group": "PCWK/Zwiastun filmowy",
+   "title": {
+    "pl": "Klatka 1",
+    "en": "Frame 1",
+    "ko": "프레임 1"
+   },
+   "image": "gallery/promo/pcwk-trailer/vlcsnap-2023-04-29-23h14m34s573.png",
+   "thumb": "gallery/thumbs/promo-pcwk-trailer-vlcsnap-2023-04-29-23h14m34s573.webp"
+  },
+  {
+   "id": "promo-pcwk-trailer-vlcsnap-2023-04-29-23h15m14s847",
+   "category": "promo",
+   "group": "PCWK/Zwiastun filmowy",
+   "title": {
+    "pl": "Klatka 2",
+    "en": "Frame 2",
+    "ko": "프레임 2"
+   },
+   "image": "gallery/promo/pcwk-trailer/vlcsnap-2023-04-29-23h15m14s847.png",
+   "thumb": "gallery/thumbs/promo-pcwk-trailer-vlcsnap-2023-04-29-23h15m14s847.webp"
+  },
+  {
+   "id": "promo-pcwk-trailer-vlcsnap-2023-04-29-23h15m32s379",
+   "category": "promo",
+   "group": "PCWK/Zwiastun filmowy",
+   "title": {
+    "pl": "Klatka 3",
+    "en": "Frame 3",
+    "ko": "프레임 3"
+   },
+   "image": "gallery/promo/pcwk-trailer/vlcsnap-2023-04-29-23h15m32s379.png",
+   "thumb": "gallery/thumbs/promo-pcwk-trailer-vlcsnap-2023-04-29-23h15m32s379.webp"
+  },
+  {
+   "id": "promo-pcwk-trailer-vlcsnap-2023-04-29-23h15m55s715",
+   "category": "promo",
+   "group": "PCWK/Zwiastun filmowy",
+   "title": {
+    "pl": "Klatka 4",
+    "en": "Frame 4",
+    "ko": "프레임 4"
+   },
+   "image": "gallery/promo/pcwk-trailer/vlcsnap-2023-04-29-23h15m55s715.png",
+   "thumb": "gallery/thumbs/promo-pcwk-trailer-vlcsnap-2023-04-29-23h15m55s715.webp"
+  },
+  {
+   "id": "promo-pcwk-trailer-39dxzlvu-2x",
+   "category": "promo",
+   "group": "PCWK/Zwiastun filmowy",
+   "title": {
+    "pl": "Klatka 5 – upscale 2×",
+    "en": "Frame 5 – 2× upscale",
+    "ko": "프레임 5 – 2× 업스케일"
+   },
+   "image": "gallery/promo/pcwk-trailer/39dxzlvu-2x.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-trailer-39dxzlvu-2x.webp"
+  },
+  {
+   "id": "promo-pcwk-trailer-raasjnih-2x",
+   "category": "promo",
+   "group": "PCWK/Zwiastun filmowy",
+   "title": {
+    "pl": "Klatka 6 – upscale 2×",
+    "en": "Frame 6 – 2× upscale",
+    "ko": "프레임 6 – 2× 업스케일"
+   },
+   "image": "gallery/promo/pcwk-trailer/raasjnih-2x.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-trailer-raasjnih-2x.webp"
+  },
+  {
+   "id": "promo-pcwk-trailer-romgn026-2x",
+   "category": "promo",
+   "group": "PCWK/Zwiastun filmowy",
+   "title": {
+    "pl": "Klatka 7 – upscale 2×",
+    "en": "Frame 7 – 2× upscale",
+    "ko": "프레임 7 – 2× 업스케일"
+   },
+   "image": "gallery/promo/pcwk-trailer/romgn026-2x.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-trailer-romgn026-2x.webp"
+  },
+  {
+   "id": "promo-pcwk-trailer-w5jqcasn-4x",
+   "category": "promo",
+   "group": "PCWK/Zwiastun filmowy",
+   "title": {
+    "pl": "Klatka 8 – upscale 4×",
+    "en": "Frame 8 – 4× upscale",
+    "ko": "프레임 8 – 4× 업스케일"
+   },
+   "image": "gallery/promo/pcwk-trailer/w5jqcasn-4x.jpg",
+   "thumb": "gallery/thumbs/promo-pcwk-trailer-w5jqcasn-4x.webp"
+  },
+  {
+   "id": "review-gamemeca-gp104200100103r011",
+   "category": "review",
+   "group": "GameMeca/Colosseum",
+   "title": {
+    "pl": "Screen 1",
+    "en": "Screenshot 1",
+    "ko": "스크린샷 1"
+   },
+   "sources": [
+    "GameMeca"
+   ],
+   "image": "gallery/review/gamemeca-colosseum/gp104200100103r011.jpg",
+   "thumb": "gallery/review/gamemeca-colosseum/gp104200100103r011.jpg",
+   "pixelated": true
+  },
+  {
+   "id": "review-gamemeca-gp104200100103r012",
+   "category": "review",
+   "group": "GameMeca/Colosseum",
+   "title": {
+    "pl": "Screen 2",
+    "en": "Screenshot 2",
+    "ko": "스크린샷 2"
+   },
+   "sources": [
+    "GameMeca"
+   ],
+   "image": "gallery/review/gamemeca-colosseum/gp104200100103r012.jpg",
+   "thumb": "gallery/review/gamemeca-colosseum/gp104200100103r012.jpg",
+   "pixelated": true
+  },
+  {
+   "id": "review-gamemeca-gp104200100103r013",
+   "category": "review",
+   "group": "GameMeca/Colosseum",
+   "title": {
+    "pl": "Screen 3",
+    "en": "Screenshot 3",
+    "ko": "스크린샷 3"
+   },
+   "sources": [
+    "GameMeca"
+   ],
+   "image": "gallery/review/gamemeca-colosseum/gp104200100103r013.jpg",
+   "thumb": "gallery/review/gamemeca-colosseum/gp104200100103r013.jpg",
+   "pixelated": true
+  },
+  {
+   "id": "review-gamemeca-gp104200100103r014",
+   "category": "review",
+   "group": "GameMeca/Colosseum",
+   "title": {
+    "pl": "Screen 4",
+    "en": "Screenshot 4",
+    "ko": "스크린샷 4"
+   },
+   "sources": [
+    "GameMeca"
+   ],
+   "image": "gallery/review/gamemeca-colosseum/gp104200100103r014.jpg",
+   "thumb": "gallery/review/gamemeca-colosseum/gp104200100103r014.jpg",
+   "pixelated": true
+  },
+  {
+   "id": "review-gamemeca-gp104200100103r015",
+   "category": "review",
+   "group": "GameMeca/Colosseum",
+   "title": {
+    "pl": "Screen 5",
+    "en": "Screenshot 5",
+    "ko": "스크린샷 5"
+   },
+   "sources": [
+    "GameMeca"
+   ],
+   "image": "gallery/review/gamemeca-colosseum/gp104200100103r015.jpg",
+   "thumb": "gallery/review/gamemeca-colosseum/gp104200100103r015.jpg",
+   "pixelated": true
+  }
+ ],
+ "descriptions": {
+  "promo:PCWK/Slideshow": {
+   "text": {
+    "pl": "Prezentacja zawiera ponad 20 ujęć z gry, która w pełnej, polskojęzycznej wersji będzie dołączona do jubileuszowego wydania magazynu PC World Komputer. Po rozpakowaniu archiwum należy uruchomić plik sshow.exe.",
+    "en": "The presentation contains more than 20 screenshots from the game, whose full Polish-language version will be included with the anniversary issue of PC World Komputer magazine. After extracting the archive, run the sshow.exe file.",
+    "ko": "이 프레젠테이션에는 게임 장면이 20장 넘게 담겨 있으며, 이 게임의 전체 폴란드어판은 PC World Komputer 잡지 기념호에 수록될 예정입니다. 압축을 푼 뒤 sshow.exe 파일을 실행하세요."
+   },
+   "original": "Prezentacja zawiera ponad 20 ujęć z gry, która w pełnej, polskojęzycznej wersji będzie dołączona do jubileuszowego wydania magazynu PC World Komputer. Po rozpakowaniu archiwum należy uruchomić plik sshow.exe.",
+   "originalLang": "pl"
+  },
+  "promo:PCWK/Zwiastun filmowy": {
+   "text": {
+    "pl": "Film jest prezentacją gry (RPG), która w pełnej, polskojęzycznej wersji będzie dostępna wraz z numerem jubileuszowym PC World Komputer. (3:07min)",
+    "en": "The film is a presentation of the game (RPG), whose full Polish-language version will be available with the anniversary issue of PC World Komputer. (3:07 min)",
+    "ko": "이 영상은 게임(RPG)을 소개하는 프레젠테이션이며, 이 게임의 전체 폴란드어판은 PC World Komputer 기념호와 함께 제공될 예정입니다. (3분 7초)"
+   },
+   "original": "Film jest prezentacją gry (RPG), która w pełnej, polskojęzycznej wersji będzie dostępna wraz z numerem jubileuszowym PC World Komputer. (3:07min)",
+   "originalLang": "pl"
+  },
+  "website:Animated GIFs": {
+   "text": {
+    "pl": "Animowane gify postaci, potworów i królów duchów z gry, pochodzące ze strony „Animation” oficjalnej witryny Dispel studia Abalon (di_animation.htm). Odtworzona polska strona fanowska dispel.rpg.prv zawierała gify o tych samych nazwach co pliki ze strony Abalon (z dokładnością do przyrostka „_s”), a dziesięć z nich jest bajt w bajt identycznych z oryginałami Abalon. Jest więc skrajnie prawdopodobne, że dzięki polskiej stronie fanowskiej udało się odtworzyć oryginalną stronę twórców.",
+    "en": "Animated GIFs of the game's characters, monsters and spirit kings, taken from the Animation page of Abalon Studio's official Dispel website (di_animation.htm). The restored Polish fan site dispel.rpg.prv contained GIFs with the same names as the files on the Abalon site (apart from the \"_s\" suffix), and ten of them are byte-for-byte identical to Abalon's originals. It is therefore extremely probable that the Polish fan site made it possible to restore the developer's original website.",
+    "ko": "게임의 캐릭터, 몬스터, 정령왕을 담은 애니메이션 GIF로, Abalon Studio 공식 Dispel 웹사이트의 Animation 페이지(di_animation.htm)에서 가져왔습니다. 복원된 폴란드 팬 사이트 dispel.rpg.prv에는 Abalon 사이트의 파일과 이름이 같은 GIF(접미사 \"_s\" 제외)가 들어 있었고, 그중 10개는 Abalon 원본과 바이트 단위로 완전히 일치합니다. 따라서 폴란드 팬 사이트 덕분에 개발사의 원래 웹사이트를 복원할 수 있었을 가능성이 매우 높습니다."
+   }
+  }
+ }
+}

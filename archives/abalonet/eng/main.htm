@@ -1,0 +1,162 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html>
+  <head>
+
+
+<title>Abalon - Website Recreation</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+
+
+<style>
+html, frameset, frame { background-color: #000; }
+<!--
+.leading200 { line-height: 200% }
+.leading180 { line-height: 180% }
+.leading150 { line-height: 150% }
+.leading100 { line-height: 100% }
+-->
+
+
+
+
+</style>
+
+  <script>
+(function () {
+  var page = new URLSearchParams(window.location.search).get('page');
+  if (/^(?:(?:news|games|about|support|link[012])\.htm|dispel\/dispel\.htm|dispel_multi\/dispel_multi\.htm)$/.test(page || '')) {
+    document.addEventListener('DOMContentLoaded', function () {
+      var sub = new URLSearchParams(window.location.search).get('sub');
+      var query = sub && /^\.\.\/dispel(?:_multi)?\/(?:[A-Za-z0-9_% -]+\/)*[A-Za-z0-9_% -]+\.htm$/i.test(sub) ? '?sub=' + encodeURIComponent(sub) : '';
+      document.querySelector('frame[name="detail"]').src = page + query + window.location.hash;
+    });
+  }
+}());
+</script>
+<script>
+(function () {
+  var key = 'abalonet-resolution';
+  /* Phones and small screens open full screen by default; desktops open at 1440. */
+  var isMobile = (window.matchMedia && window.matchMedia('(max-width: 800px)').matches) || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+  /* Opened on its own (for example in a new tab) it also fills the window; inside the museum viewer it starts at 1440. */
+  var standalone = window.top === window;
+  var choice = (isMobile || standalone) ? 'full' : '1440';
+  try { choice = localStorage.getItem(key) || choice; } catch (e) {}
+  if (choice !== '1024' && choice !== '1440' && choice !== 'full') choice = '1024';
+  function resizeSite() {
+    var layout = document.getElementById('resolution-layout');
+    if (!layout) return;
+    var width = choice === 'full' ? window.innerWidth : Math.min(Number(choice), window.innerWidth);
+    var side = Math.max(0, (window.innerWidth - width) / 2);
+    layout.cols = side + ',' + width + ',' + side;
+  }
+  window.getSiteResolution = function () { return choice; };
+  window.setSiteResolution = function (value) {
+    if (value !== '1024' && value !== '1440' && value !== 'full') return;
+    choice = value;
+    try { localStorage.setItem(key, value); } catch (e) {}
+    resizeSite();
+  };
+  window.addEventListener('message', function (event) {
+    var menu = document.querySelector('frame[name="site-menu"]');
+    var headerFrame = document.querySelector('frame[name="header"]');
+    var fromMenu = menu && event.source === menu.contentWindow;
+    var fromHeader = headerFrame && event.source === headerFrame.contentWindow;
+    if ((!fromMenu && !fromHeader) || !event.data || event.data.type !== 'abalonet-resolution') return;
+    if (event.data.action === 'next') {
+      var values = ['1024', '1440', 'full'];
+      window.setSiteResolution(values[(values.indexOf(choice) + 1) % values.length]);
+    } else if (event.data.action !== 'ready') return;
+    event.source.postMessage({ type: 'abalonet-resolution-state', value: choice }, '*');
+  });
+  window.addEventListener('resize', resizeSite);
+  document.addEventListener('DOMContentLoaded', resizeSite);
+}());
+</script>
+<script>
+(function () {
+  var gameState = null;
+  var contentPage = null;
+  function setMenu(page) {
+    var menu = document.querySelector('frame[name="site-menu"]');
+    var columns = document.getElementById('site-columns');
+    if (!menu || !columns) return;
+    var target = page ? page.replace(/(?:dispel|dispel_multi)\.htm$/, 'right_frame.htm') : 'f_left.htm';
+    columns.cols = '126,*';
+    if (menu.getAttribute('src') !== target) menu.setAttribute('src', target);
+  }
+  function sendState() {
+    var menu = document.querySelector('frame[name="site-menu"]');
+    if (menu && menu.contentWindow) menu.contentWindow.postMessage({type:'abalonet-language-state', game:gameState}, '*');
+    var header = document.querySelector('frame[name="header"]');
+    if (header && header.contentWindow) header.contentWindow.postMessage({type:'abalonet-header-state', game:gameState, page:contentPage}, '*');
+  }
+  window.addEventListener('message', function (event) {
+    var data = event.data || {};
+    var menu = document.querySelector('frame[name="site-menu"]');
+    var detail = document.querySelector('frame[name="detail"]');
+    if (menu && event.source === menu.contentWindow && data.type === 'abalonet-language-ready') sendState();
+    var header = document.querySelector('frame[name="header"]');
+    if (header && event.source === header.contentWindow && data.type === 'abalonet-header-ready') sendState();
+    if (detail && event.source === detail.contentWindow && data.type === 'abalonet-content-page') { contentPage = data.page; sendState(); }
+    if (detail && event.source === detail.contentWindow && data.type === 'abalonet-game-state' && /^(dispel\/dispel\.htm|dispel_multi\/dispel_multi\.htm)$/.test(data.page || '')) {
+      gameState = {page:data.page, sub:data.sub || ''};
+      setMenu(data.page);
+      sendState();
+    }
+  });
+  document.addEventListener('DOMContentLoaded', function () {
+    var detail = document.querySelector('frame[name="detail"]');
+    if (detail) detail.addEventListener('load', function () { gameState = null; contentPage = null; setMenu(null); sendState(); detail.contentWindow.postMessage({type:'abalonet-game-state-request'}, '*'); detail.contentWindow.postMessage({type:'abalonet-content-request'}, '*'); });
+  });
+}());
+</script>
+</head>
+
+<frameset id="resolution-layout" cols="0,1024,0" border="0" frameborder="0" framespacing="0">
+<frame src="../margin.htm" title="Left margin" scrolling="no" noresize frameborder="0">
+<frameset id="site-columns" rows="1*" cols="126,*" border="0" frameborder="0" framespacing="0">
+    <frameset rows="142, 81%" frameborder="0" border="0" framespacing="0">
+<frame name="brand" scrolling="no" namo_target_frame="header" src="f_up_left.htm" noresize="noresize" marginwidth="0" marginheight="0" data-ruffle-polyfilled="" frameborder="0">
+        <frame name="site-menu" src="f_left.htm" noresize="noresize" scrolling="auto" data-ruffle-polyfilled="" frameborder="0">
+    </frameset>
+<frameset rows="142, 80%" cols="1*" frameborder="0" border="0" framespacing="0">
+<frame name="header" scrolling="no" marginwidth="10" marginheight="14" namo_target_frame="detail" src="f_top.htm" noresize="noresize" data-ruffle-polyfilled="" frameborder="0">
+<frame name="detail" scrolling="yes" marginwidth="10" marginheight="14" src="news.htm" data-ruffle-polyfilled="" frameborder="0">
+</frameset>
+<noframes>
+
+
+
+
+
+<body bgcolor="#FFFFFF" text="#000000" link="#0000FF" vlink="#800080" alink="#FF0000" leftmargin="0" marginwidth="0" topmargin="0" marginheight="0">
+
+<p>�� �������� ������, �������� �� �� �ִ� �������� �ʿ��մϴ�.</p>
+</body>
+</noframes>
+</frameset>
+<frame src="../margin.htm" title="Right margin" scrolling="no" noresize frameborder="0">
+</frameset>
+
+</html>
+<!--
+     FILE ARCHIVED ON 23:31:00 Dec 12, 2000 AND RETRIEVED FROM THE
+     INTERNET ARCHIVE ON 22:58:04 Dec 20, 2024.
+     JAVASCRIPT APPENDED BY WAYBACK MACHINE, COPYRIGHT INTERNET ARCHIVE.
+
+     ALL OTHER CONTENT MAY ALSO BE PROTECTED BY COPYRIGHT (17 U.S.C.
+     SECTION 108(a)(3)).
+-->
+<!--
+playback timings (ms):
+  captures_list: 0.784
+  exclusion.robots: 0.037
+  exclusion.robots.policy: 0.024
+  esindex: 0.015
+  cdx.remote: 37.47
+  LoadShardBlock: 189.582 (3)
+  PetaboxLoader3.datanode: 140.985 (4)
+  PetaboxLoader3.resolve: 152.504 (2)
+  load_resource: 113.505
+-->
