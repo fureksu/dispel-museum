@@ -440,6 +440,10 @@ body:not(.theatre-mode) .screen-content:not(.zoom-120) iframe{height:70dvh}
 /* Museum window: our own pages below the archived sites. */
 .own-pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px;margin:14px 0 0;padding:14px 0 0;border-top:1px solid #808080;box-shadow:inset 0 1px #fff}
 .own-pages .site-icon{min-height:0}
+/* Blog icon: 64 pictures side by side, shown one by one at their own size (scripts/import-blog-icon.py) */
+.blog-anim{display:block;width:64px;height:64px;border-radius:13px;background:url(assets/blog-icon-strip.png?v=1) 0 0/4096px 64px;image-rendering:pixelated;animation:blog-anim 3.2s steps(64) infinite}
+@keyframes blog-anim{to{background-position:-4096px 0}}
+.site-glyph.blog-glyph{height:94px}.site-glyph.blog-glyph span{display:grid;place-items:center;height:70px;padding:0}
 @media(max-width:750px){.own-pages{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Phone: the hint repeats the line under the header; without it the status bar keeps two rows. */
 @media(max-width:750px){.catalog-screen .statusbar [data-t=monitorCaption]{display:none}.catalog-screen .statusbar [data-t=sixSites]{flex:1}}
