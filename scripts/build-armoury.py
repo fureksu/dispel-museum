@@ -181,7 +181,7 @@ def quest_table(titles):
     def cell(text):
         lines = [re.sub(r'\{(\d+)\}', lambda m: f'<a href="#{BLOG[int(m[1])]}">{html.escape(titles[BLOG[int(m[1])]])}</a>', html.escape(t)) for t in text.split('|')]
         return '<br>'.join(lines)
-    out = '<h3 id="zbrojownia-zadania">Przedmioty z zadań</h3>\n<div class="arm-frame" tabindex="0" role="region" aria-label="Przedmioty z zadań"><table class="arm quest"><thead><tr><th scope="col">Wygląd</th><th scope="col">Nazwa</th><th scope="col">Do czego służy</th><th scope="col">Gdzie znaleźć</th></tr></thead>\n'
+    out = '<h3 id="zbrojownia-zadania">Przedmioty z zadań</h3>\n<p class="en-only" lang="en">The English names of quest items come from the names of their picture files, e.g. ev_ipendant.spr is Ice Pendant. Where a file name says too little, we completed it. <a href="https://github.com/fureksu/dispel-museum/blob/master/docs/research/english-names.md#quest-items">Full list</a>.</p>\n<div class="arm-frame" tabindex="0" role="region" aria-label="Przedmioty z zadań"><table class="arm quest"><thead><tr><th scope="col">Wygląd</th><th scope="col">Nazwa</th><th scope="col">Do czego służy</th><th scope="col">Gdzie znaleźć</th></tr></thead>\n'
     for group, items in QUEST_ITEMS:
         out += f'<tbody><tr><th class="group" colspan="4" scope="rowgroup">{group}</th></tr>\n'
         out += ''.join(f'<tr><td class="pic">{"".join(picture(f"e{i:02d}") for i in ids)}</td><th scope="row">{html.escape(n)}</th><td>{cell(b)}</td><td>{cell(a)}</td></tr>\n' for ids, n, a, b in items) + '</tbody>\n'
@@ -219,6 +219,7 @@ def main():
     out = f'''<section class="post armoury" id="zbrojownia"><h2>Zbrojownia</h2>
 <p class="post-meta">{DATE}</p>
 <p>Współczynniki broni, zbroi i pozostałego ekwipunku odnoszą się tylko do poziomu podstawowego.</p>
+<p class="en-only" lang="en">The English names of weapons and equipment come from the Korean names in weaponItem.db of the 2001 patch (Patch565). Most are English words written in Korean letters, e.g. 롱소드 is Long Sword. We translated the rest, and three are guesses: Bulova, Danahi Staff and Sabnak Wood. <a href="https://github.com/fureksu/dispel-museum/blob/master/docs/research/english-names.md#weapons-and-equipment">Full list</a>.</p>
 {toc}
 {body}{quest_table(titles)}<p>Źródło: pliki gry (weaponItem.db, EventItem.db, STORE.DB, Monster.ini, npcmap1-3.ref, extmap1-3.ref, extdun01-25.ref, monmap1-3.ref, mondun01-25.ref, Event*.scr, Dlg*.dlg, Dispel.exe; obrazki: item_clothes/*.spr, item_consumption/*.spr)</p>
 </section>'''

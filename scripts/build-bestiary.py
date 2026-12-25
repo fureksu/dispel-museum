@@ -101,6 +101,7 @@ def main():
     out = f'''<section class="post armoury" id="bestiariusz"><h2>Bestiariusz</h2>
 <p class="post-meta">{arm.DATE}</p>
 <p>Gra losuje współczynniki każdego potwora z podanego zakresu. Złoto wypada średnio z co drugiego potwora. Wskaż wiersz, aby zobaczyć potwora w ruchu. Przeciągnij potwora w bok, aby go obrócić, albo kliknij, aby zobaczyć, jak ginie. Kolejne kliknięcie go ożywia.</p>
+<p class="en-only" lang="en">The English monster names come from the game's picture files, e.g. Claw-Goblin.spr. <a href="https://github.com/fureksu/dispel-museum/blob/master/docs/research/english-names.md#monsters">Full list</a>.</p>
 <button type="button" id="beast-motion" class="motion" role="switch" aria-checked="true">Animacje <span class="motion-rocker" aria-hidden="true"></span></button>
 {body}<p>Źródło: pliki gry (Monster.db, Monster.ini, monmap1-3.ref, mondun01-25.ref, monfinal.ref, AllMap.ini, weaponItem.db, EditItem.db, EventItem.db; animacje: MonsterInGame/*.spr)</p>
 </section>'''

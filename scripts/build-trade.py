@@ -195,6 +195,7 @@ def main():
 {table('Targowanie się', ['Poziom', 'Zniżka lub dopłata'], haggle, 'cmds')}{h3(2)}<p>Ci kupcy stoją poza sklepami i handlują jednym towarem, po jednej sztuce. Z nimi nie można się targować.</p>
 {table('Kupcy', ['Wygląd', 'Towar', 'Kupno', 'Sprzedaż', 'Największy zysk'], goods, 'trade goods')}{h3(3)}<p>Każdy sklep odkupuje przedmioty za połowę swojej ceny.</p>
 {table('Sklepy z bronią', ['Nazwa', *regions], weapons, 'trade shops')}{h3(4)}<p>Ulepszenie udaje się zawsze, gdy przedmiot ma dość wytrzymałości (WYT w <a href="#zbrojownia">Zbrojowni</a>). Gdy jej zabraknie, przepadają i przedmiot, i składniki.</p>
+<p class="en-only" lang="en">The English names of these goods come from the names of their picture files. <a href="https://github.com/fureksu/dispel-museum/blob/master/docs/research/english-names.md#healing-items">Full list</a>.</p>
 {table('Sklepy z akcesoriami', ['Nazwa', 'Działanie', *regions], gear, 'trade shops')}{h3(5)}{table('Sklepy z magią', ['Nazwa', *regions], spells, 'trade shops')}{h3(6)}<p>Nocleg przywraca pełne PZ i PM całej drużynie.</p>
 {table('Gospody', ['Gdzie znaleźć', 'Cena'], beds, 'cmds inns')}<p>Źródło: pliki gry (STORE.DB, weaponItem.db, HealItem.db, EditItem.db, MiscItem.db, npcmap1-3.ref, Dlgmap1-3.dlg, Event1251-1593.scr, Dispel.exe; obrazki: item_consumption/*.spr)</p>
 </section>'''

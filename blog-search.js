@@ -11,33 +11,35 @@
   const fold = s => [...s].map(c => c === 'ł' || c === 'Ł' ? 'l' : c.normalize('NFD')[0].toLowerCase()).join('');
   const clean = s => s.replace(/\s+/g, ' ').trim();
   // Words of an element without its drawings; parts on separate lines must not run together.
-  const wordsOf = el => {
+  // A name written in two languages counts once, in the language of the page, or in the other one when asked for.
+  const wordsOf = (el, flip = false) => {
+    const other = (document.documentElement.lang === 'en') !== flip ? 'pl' : 'en';
     const parts = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    while (walk.nextNode()) if (!walk.currentNode.parentElement.closest('svg')) parts.push(walk.currentNode.data);
+    while (walk.nextNode()) if (!walk.currentNode.parentElement.closest(`svg, .name-${other}`)) parts.push(walk.currentNode.data);
     return clean(parts.join(' ')).replace(/ ([,.;:)])/g, '$1').replace(/\( /g, '(');
   };
   const make = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
 
+  new MutationObserver(() => { index = undefined; }).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+
   function build() {
     index = [];
-    const add = (section, target, name, pieces, extra = '') => {
+    const add = (section, target, name, pieces, extra = '', both) => {
       pieces = pieces.map(clean).filter(p => /[\p{L}\d]/u.test(p));
-      index.push({section, target, name: clean(name), pieces, title: fold(clean(name + ' ' + extra)), all: fold(clean([name, extra, ...pieces].join(' ')))});
+      index.push({section, target, name: clean(name), pieces, title: fold(clean(name + ' ' + extra)), all: fold(clean([name, extra, ...pieces, both?.querySelector('.name-en') ? wordsOf(both, true) : ''].join(' ')))});
     };
     document.querySelectorAll('.blog-text .post').forEach(post => {
       const heading = post.querySelector('h2').textContent;
-      if (post.querySelector('.map-box')) return add('Mapy lochów', post, heading, [...post.querySelectorAll('.map-legend li')].map(wordsOf));
+      if (post.querySelector('.map-box')) return add('Mapy lochów', post, heading, [...post.querySelectorAll('.map-legend li')].map(li => wordsOf(li)), '', post);
       post.querySelectorAll('tbody tr').forEach(row => {
         const head = row.querySelector('th[scope=row]');
         if (!head) return;
-        const names = head.querySelectorAll('.name-pl,.name-en'), english = document.documentElement.lang === 'en';
-        const name = names.length ? names[english ? 1 : 0].textContent : head.textContent;
         const cells = [...row.querySelectorAll('td:not(.pic):not(.n):not(.files)')].flatMap(td => td.querySelector('li') ? [...td.querySelectorAll('li')] : [td]);
-        add(heading, row, name, cells.map(wordsOf), names.length ? names[english ? 0 : 1].textContent : '');
+        add(heading, row, wordsOf(head), cells.map(c => wordsOf(c)), wordsOf(head, true), row);
       });
       post.querySelectorAll('.cmd-list li').forEach(li => {
         const code = li.querySelector('code').textContent;
-        add(heading, li, li.textContent.slice(code.length), [code]);
+        add(heading, li, wordsOf(li).slice(code.length), [code], wordsOf(li, true).slice(code.length));
       });
     });
   }

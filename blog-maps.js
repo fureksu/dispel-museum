@@ -16,6 +16,9 @@
     ['YE', 'Yeti'], ['ZO', 'Zombie'], ['KU', 'Zmutowana kura']
   ];
 
+  // Codes in the English version, from the English names (blog-names.js); codes not listed are the same in both.
+  var ENGLISH = { CS: 'RD', DE: 'DM', HB: 'BK', KG: 'GK', KK: 'LK', GO: 'SG', HI: 'BD', JE: 'DE', RO: 'BW', KO: 'LI', NI: 'BT', PG: 'CG', SZ: 'SK', WI: 'WF', KU: 'CH' };
+
   var MAPS = window.DISPEL_MAPS || {}; // blog-maps-data.js
 
   // Lever positions around a portal, traced from the source (units from its centre).
@@ -25,7 +28,8 @@
     E: 'M-14-41V-9M32-28V4M-32-16V16M16 16V40'
   };
 
-  function code(c) { return '<text y="6">' + c + '</text>'; }
+  function both(c) { return ENGLISH[c] ? '<tspan class="name-pl">' + c + '</tspan><tspan class="name-en">' + ENGLISH[c] + '</tspan>' : c; }
+  function code(c) { return '<text y="6">' + both(c) + '</text>'; }
   function draw(k, n, rot) {
     switch (k) {
       case 'in':
@@ -40,7 +44,7 @@
       case 'gate': return '<path class="s"' + (n === 'v' ? ' transform="rotate(90)"' : '') + ' d="M-8-3H8M-8 3H8"/>';
       case 'end': return '<path class="s" d="M0-9V6M-6 6H6"/>';
     }
-    if (BOSSES.some(function (b) { return b[0] === k; })) return '<path class="s" d="M-18-13H18V13H-18Z"/><path class="s thin" d="M-15-10H15V10H-15Z"/><text class="n" y="4.5">' + k + '</text>';
+    if (BOSSES.some(function (b) { return b[0] === k; })) return '<path class="s" d="M-18-13H18V13H-18Z"/><path class="s thin" d="M-15-10H15V10H-15Z"/><text class="n" y="4.5">' + both(k) + '</text>';
     return code(k);
   }
 
