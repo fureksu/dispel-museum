@@ -33,7 +33,7 @@ Text is English. Every line break (`\n`) starts a new paragraph.
 | `title`, `summary` | Shown at the top |
 | `problem`, `cause` | What goes wrong and why; `cause` may be left out |
 | `fix` | What to change. Start with "Proposed, not built yet." until changed files exist |
-| `code` | `{ caption, text }`: excerpt, old and new lines, or byte changes |
+| `code` | `{ caption, text }`: excerpt, old and new lines, or byte changes. Every fix has one. For a table of many changes show one example. When exe code is not written yet, give a short outline and say so in the caption |
 | `files` | Game files to change, with their folder |
 | `table` | `{ caption, cols, rows }`: long lists, shown collapsed under Files |
 | `verified`, `limits` | What was checked, and what was not |

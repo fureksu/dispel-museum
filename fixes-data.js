@@ -50,6 +50,7 @@ window.FIXES = [
     summary: "The Sekstans item would display the hero's tile coordinates.",
     problem: "The Sekstans (MiscItem.db record 6) was said to show the player's location, but nothing in the game data or code uses it, so carrying it does nothing.",
     fix: "Proposed, not built yet.\nWhile the Sekstans is in the inventory, draw \"X: <tile>  Y: <tile>\" at the bottom of the text field, white with a one-pixel dark shadow. The text follows the hero and disappears when the item is not carried.\nThis needs new code in the exe: a check of the inventory and a text call, added next to the routine that draws floating texts (0x0046ebea).",
+    code: {"caption":"Outline of the new code (not written for the exe yet)","text":"each frame, after the floating texts are drawn (0x0046ebea):\n  if the hero carries MiscItem record 6 (Sekstans):\n      text = \"X: \" + hero tile x + \"  Y: \" + hero tile y\n      place the text in the middle of the text field, at the bottom\n      draw it one pixel right and down in the dark shadow colour\n      draw it again in white"},
     files: ["Dispel.exe PL 1.44"],
     verified: "The exe has about 2,000 unused bytes at the end of its code section (from 0x0047e825), enough for the added code.",
     limits: "The code has not been written."
@@ -63,6 +64,7 @@ window.FIXES = [
     problem: "Quest.scr holds 82 information entries (type 2, ids 201-283 except 274, which is empty: who teaches a skill, which merchant buys or sells an item and for how much), but nothing adds them to the journal's \"j\" tab.",
     cause: "No event script calls addquest for these ids. Ids above 255 also do not fit the journal's one-byte entry number.",
     fix: "Proposed, not built yet.\nData files only: talking to a teacher or merchant runs an event with addquest and the id of the matching entry. Each entry has been matched to a conversation, listed below: 60 have no event yet and need one, 22 already run an event that can be extended. The 27 entries with ids above 255 move to unused ids below 256.\nExample: talking to Freder would add the entry about his lockpicking lessons in Jaken (200 gold).",
+    code: {"caption":"Example: Freder's entry (proposed, 2221 is an unused event number)","text":"NpcInGame/Dlgmap1.dlg (the last column is the event to run)\n-231,0,0,0,1,231,232,0,0,0\n+231,0,0,0,1,231,232,0,0,2221\n\nEvent.ini (type 0 = run once)\n-2221,0,0,null,0\n+2221,0,0,event2221.scr,0\n\nRef/Event2221.scr (new file)\n+[VAR]\n+\n+[MAP]\n+\n+[CHR]\n+\n+[NPC]\n+\n+[SPR]\n+\n+[WAV]\n+\n+[ACT]\n+addquest(202)\n+return(1)\n\nExtraInGame/Quest.scr (already there)\n 202|2|Zdolność włamywania|Freder z Jaken w Aesh uczy włamywania za 200 sztuk złota."},
     files: ["ExtraInGame/Quest.scr", "NpcInGame/Dlgmap1.dlg, Dlgmap2.dlg, Dlgmap3.dlg", "Event.ini", "Ref/ (event scripts)"],
     table: {
       caption: "Conversations and the journal entries they should add (* = id must move below 256)",
@@ -163,6 +165,7 @@ window.FIXES = [
     summary: "Names like \"zaklęcie(Wyleczenie)\" would read simply \"Wyleczenie\".",
     problem: "MiscItem.db names read \"zaklęcie(Wyleczenie)\" and \"zwój z zaklęciem (Ognisty Pio\". The prefix is noise, and the 30-byte name field cuts long scroll names.",
     fix: "Proposed, not built yet.\nReplace the names of the 41 spell items (records 15-55) with the spell name alone, as listed below. Names that are cut are completed from the game's own spell list, and \"bolu\" in record 44 becomes \"bólu\".\nThe name is the first 30 bytes of each 256-byte record; the records start after a 4-byte header. The file keeps its size.",
+    code: {"caption":"CharacterInGame/MiscItem.db: name position, and record 17 as an example","text":"name of record n = byte 4 + n * 256, up to 30 bytes, ends with 00\n\nrecord 17, \"zaklęcie(Wyleczenie)\" -> \"Wyleczenie\"\n001104  7a 61 6b 6c ea 63 69 65 28 57 79 6c 65 63 7a 65 6e 69 65 29 00\n     -> 57 79 6c 65 63 7a 65 6e 69 65 00"},
     files: ["CharacterInGame/MiscItem.db"],
     table: {
       caption: "Old and new names in MiscItem.db",
@@ -223,7 +226,7 @@ window.FIXES = [
     problem: "Selling a spell (a \"zaklęcie\" misc item) to a merchant can pay a different amount than the price shown in the list.",
     cause: "The sell list hides items whose count is zero, so a row in the list is not the item's position in the inventory. The sale function (0x0044674c) looks for the real position, but then ignores the result and prices the item at the row number. The code that removes the sold item (after 0x0046d49e) does use the real position, so the wrong item is paid for as soon as a hidden one comes earlier.",
     fix: "Proposed, not built yet.\nRewrite the search loop inside 0x0044674c so that it returns the position of the chosen visible row, and use that position for the price. It fits in the space of the old loop.",
-    code: {"caption":"Dispel.exe PL 1.44: the price uses the row number (ecx), not the position that was found","text":"0044675a  movsx edx, word [eax+4a0]   ; number of misc items\n00446770  mov   ecx, [ebp+8]          ; row number in the list\n          ...                         ; loop: finds the position in [ebp-c]\n004467ad  imul  ecx, ecx, 108         ; but the row number is used\n004467bf  push  dword [eax+ecx+e8]    ; price of that record"},
+    code: {"caption":"The sale function 0x0044674c in Dispel.exe PL 1.44, and the proposed loop (not written for the exe yet)","text":"now:\n0044675a  movsx edx, word [eax+4a0]   ; number of misc items\n00446770  mov   ecx, [ebp+8]          ; row number in the list\n          ...                         ; loop: position goes to [ebp-c]\n004467ad  imul  ecx, ecx, 108         ; but the row number is used\n004467bf  push  dword [eax+ecx+e8]    ; price of that record\n\nproposed:\n  row = row number in the list\n  for position = 0 to number of misc items - 1:\n      if the item at position has a count of zero: skip it\n      if row = 0: stop, this is the chosen item\n      row = row - 1\n  pay the price of the item at position"},
     files: ["Dispel.exe PL 1.44"],
     verified: "The bug was confirmed in the disassembly of the exe.",
     limits: "Neither the bug nor the fix has been tested in the game."
@@ -251,7 +254,7 @@ window.FIXES = [
     problem: "Opening a chest that holds coins and an item (or two items landing on one tile) can show two drops with the same picture. The items are different, and a coin pile can go missing.",
     cause: "The drop function (0x0044ff8c) adds the item first, then asks whether the tile is already taken. If so, it removes \"the item on this tile\". The search starts from the oldest item, so when both are in the same item table it finds the earlier drop, not the new one.",
     fix: "Proposed, not built yet.\nMake the five removal functions search from the newest item, so that the drop just added is the one removed. The game then tries the next tile, as intended. The change fits in the space of the old search loops.",
-    code: {"caption":"Dispel.exe PL 1.44: the five removal functions (one per item table)","text":"0044dbc0  weapons and armour\n0044dedb  healing items\n0044e5ac  misc items and gold\n0044e8bc  event items\n0044ebce  modification items"},
+    code: {"caption":"Drop function 0x0044ff8c in Dispel.exe PL 1.44, and the proposed search (not written for the exe yet)","text":"now:\n  add the new item to its table\n  if the tile is already taken:\n      for i = 0 to count - 1:         ; oldest first\n          if item i lies on this tile: remove it, stop\n      try the next tile\n\nproposed:\n      for i = count - 1 down to 0:    ; newest first\n          if item i lies on this tile: remove it, stop\n\nthe search is in five functions, one per item table:\n0044dbc0  weapons and armour\n0044dedb  healing items\n0044e5ac  misc items and gold\n0044e8bc  event items\n0044ebce  modification items"},
     files: ["Dispel.exe PL 1.44"],
     verified: "The bug was confirmed in the disassembly of the exe.",
     limits: "The fix has not been written or tested in the game."
@@ -265,6 +268,7 @@ window.FIXES = [
     summary: "Optional: fills 107 empty containers and adds second items to selected chests.",
     problem: "The pre-Colosseum campaign contains 107 containers with no active item and no gold. Thirteen specify an item with quantity zero; three specify an empty-slot marker with quantity one. A source audit also found item records with no direct acquisition source in the scanned campaign files.",
     fix: "24 changed ExtraInGame placement files are prepared. They fill the 107 containers listed below, restore the 13 existing zero-quantity choices, and add second items to selected chests. Event items, soul gems and runestones were replaced with ordinary items; Sekstans and lockpicks remain. Święty hełm and Łowczy Łuk Horusa are excluded. Emblemat niebieskiego orła is in Loch Wilka, tile 115,180, object 24.",
+    code: {"caption":"ExtraInGame/Extdun04.ref, record 23 as an example: file offset, old bytes -> new bytes","text":"each item slot has 8 bytes: item number, item table, 00 00, count (4 bytes)\nitem tables: 0 weapons and armour, 1 healing, 2 modification, 3 misc, 4 event\n0f 27 means an empty slot\n\n0010e0  0f 27 00 00 00 00 00 00 -> 03 01 00 00 01 00 00 00  Mikstura Leb\n0010e8  0f 27 00 00 00 00 00 00 -> 23 00 00 00 01 00 00 00  emblemat czerwonego krzyża"},
     files: ["ExtraInGame/: Extdun01.ref, Extdun04.ref, Extdun05.ref, Extdun06.ref, Extdun07.ref, Extdun08.ref, Extdun09.ref, Extdun11.ref, Extdun12.ref, Extdun13.ref, Extdun14.ref, Extdun15.ref, Extdun17.ref, Extdun18.ref, Extdun19.ref, Extdun20.ref, Extdun21.ref, Extdun22.ref, Extdun23.ref, Extdun24.ref, Extdun25.ref, Extmap1.ref, Extmap2.ref, Extmap3.ref"],
     table: {
       caption: "Changed chests and their new contents",
@@ -391,6 +395,7 @@ window.FIXES = [
     problem: "When you open a chest, its items or gold can land on a tile behind it. The chest then covers them and they are easy to miss.",
     cause: "The placement function (0x0044fd5d) tries the tiles around the chest one ring at a time. It starts with the tiles in front, but when these are taken it uses the ones behind the chest before trying a second ring in front.",
     fix: "Proposed, not built yet.\nFor chests, try all nearby tiles in front first, and use the original search only if none is free. This needs new code in the exe.",
+    code: {"caption":"Search order in 0x0044fd5d of Dispel.exe PL 1.44, and the proposed order (not written for the exe yet)","text":"now, first ring, as (x, y) steps from the chest:\n  1  (-1,+1)  in front\n  2  ( 0,+1)  in front\n  3  (+1,+1)  beside\n  4  (+1, 0)  behind\n  5  (+1,-1)  behind\n  6  ( 0,-1)  behind\n  7  (-1,-1)  beside\n  8  (-1, 0)  in front\nthen the same way one ring further out\n\nproposed, for chests only:\n  for ring = 1 to 2:\n      try the free tiles in front (y step larger than x step),\n      nearest to the viewer first\n  if none was free: use the search above"},
     files: ["Dispel.exe PL 1.44"],
     verified: "The search order was read from the disassembly of the exe.",
     limits: "The code has not been written. Little gain is expected, because the game already tries the front tiles first. A drop may still land behind the chest when the front is blocked."
@@ -403,6 +408,7 @@ window.FIXES = [
     summary: "Trailing tab characters in the item databases are shown as a square.",
     problem: "Some item names and descriptions end with a tab character, shown by the game as a square. Names affected: Nadgarstniki, Rękawice, Lekkie buty, Wygodne buty, emblemat czarnego lwa, klejnot duszy (Haren / Hakk / Hara), karta papieskiego dworu, Klejnot Ziemi, Łuska Czerwonego Smoka, wskaźnik Duchów Wiatru. Description: Zwierciadło Prawdy (\"leczy mutacje\").",
     fix: "Proposed, not built yet.\nReplace the 13 tabs listed below with a zero byte (end of text). Other bytes with the value 09 in these files are numbers or unused data and must stay. The files keep their size.",
+    code: {"caption":"CharacterInGame/: file offset, old byte -> new byte, item","text":"weaponItem.db\n000a0c  09 -> 00  Nadgarstniki\n000b24  09 -> 00  Rękawice\n000c43  09 -> 00  Lekkie buty\n000d60  09 -> 00  Wygodne buty\n00227d  09 -> 00  emblemat czarnego lwa\n\nMiscItem.db\n000c19  09 -> 00  klejnot duszy (Haren)\n000d18  09 -> 00  klejnot duszy (Hakk)\n000e18  09 -> 00  klejnot duszy (Hara)\n\nEventItem.db\n0006ab  09 -> 00  karta papieskiego dworu\n000d31  09 -> 00  Klejnot Ziemi\n002d1a  09 -> 00  Łuska Czerwonego Smoka\n003dfa  09 -> 00  wskaźnik Duchów Wiatru\n\nHealItem.db\n000617  09 -> 00  Zwierciadło Prawdy (description)"},
     files: ["CharacterInGame/weaponItem.db", "CharacterInGame/MiscItem.db", "CharacterInGame/EventItem.db", "CharacterInGame/HealItem.db"],
     table: {
       caption: "Tabs to replace (09 -> 00)",
@@ -434,6 +440,7 @@ window.FIXES = [
     summary: "The innkeeper's Korean greeting is shown in the wrong encoding.",
     problem: "Beritt, the innkeeper near map2 (191,404), still has a Korean greeting in store record 22. The Polish game displays it as random characters.",
     fix: "Proposed, not built yet.\nReplace the greeting in record 22 with a Polish translation that keeps the 20-gold room price and uses the Polish city name Shereg. The other texts in the record stay as they are.",
+    code: {"caption":"CharacterInGame/STORE.DB, record 22: greeting field at 0x5230, 512 bytes, Windows-1250","text":"old: 270 bytes of Korean text (be ee bc ad 20 bf c0 bd ...)\nnew: the text below as one line, then 00 up to the end of the field\n\nWitaj! Wszyscy podróżnicy wyglądają na zmęczonych. Dzięki takim jak ty mogę zarobić na życie...\nMieszkam w Shereg od zawsze i uważam, że to doskonałe miejsce do życia.\nJeśli chcesz odpocząć w mojej gospodzie, za 20 sztuk złota przygotuję ci wygodny pokój."},
     files: ["CharacterInGame/STORE.DB"],
     verified: "The Korean text was found in record 22 of the STORE.DB of PL 1.44; the two answers in the same record are already in Polish.",
     limits: "Not tested in the game."
@@ -446,7 +453,7 @@ window.FIXES = [
     summary: "A sign displays the literal word \"null\" instead of directions.",
     problem: "The sign's message 24 is \"null\" in the Polish Message.scr and is displayed literally. The Korean Colosseum version still has directions there.",
     fix: "Proposed, not built yet.\nFill in row 24 with a Polish translation: north to LAWA, the dragon village, and east to KOKAF, the village of light and darkness.",
-    code: {"caption":"ExtraInGame/Message.scr, row 24 now","text":"24|null|null|null"},
+    code: {"caption":"ExtraInGame/Message.scr, row 24 (proposed text)","text":"-24|null|null|null\n+24|Północ - wioska smoków LAWA|Wschód - wioska światła|i ciemności KOKAF"},
     files: ["ExtraInGame/Message.scr"],
     verified: "The empty row was found in the Message.scr of PL 1.44.",
     limits: "Not tested in the game. The directions and the Polish forms of the names LAWA and KOKAF have not been checked against the map."
@@ -473,6 +480,7 @@ window.FIXES = [
     summary: "A chest embedded in solid rock would move to open floor.",
     problem: "Container 19 of Extdun13.ref (level 19, Loch Minotaura) stands at tile (76,125), inside solid rock: the collision grid of dun13 blocks the whole area around it, and the nearest floor is the hall that starts at y=131. The chest and its contents cannot be reached.",
     fix: "Proposed, not built yet.\nMove record 19 of Extdun13.ref from (76,125) to (74,132), open floor one tile south of the reported spot. Only the two tile fields change, so the contents stay the same.",
+    code: {"caption":"ExtraInGame/Extdun13.ref, record 19: file offset, old bytes -> new bytes","text":"000dd0  4c 00 00 00 -> 4a 00 00 00  x: 76 -> 74\n000dd4  7d 00 00 00 -> 84 00 00 00  y: 125 -> 132"},
     files: ["ExtraInGame/Extdun13.ref"],
     verified: "The position was read from the Extdun13.ref of PL 1.44. The floor at (74,132) and its free neighbours were read from the collision grid of dun13.",
     limits: "Not tested in the game: the chest has not been seen or opened at the new place, and a monster or object already standing on that tile has not been ruled out."
@@ -485,6 +493,7 @@ window.FIXES = [
     summary: "The weapon and equipment shop signs move to their intended places.",
     problem: "Two shop signs of Yam (Extmap3.ref, level 2) stand away from their places: the weapon shop sign (\"szyld sklepu z bronia\", record 15, type 21) at tile (298,57) and the equipment shop sign (\"szyld sklepu z wyposazeniem\", record 14, type 17) at (281,83).",
     fix: "A changed Extmap3.ref is prepared. Record 15 moves from (298,57) to (268,82), and record 14 from (281,83) to (284,83). Only the tile fields change.",
+    code: {"caption":"ExtraInGame/Extmap3.ref: file offset, old bytes -> new bytes","text":"record 14, equipment shop sign\n000a38  19 01 00 00 -> 1c 01 00 00  x: 281 -> 284\n\nrecord 15, weapon shop sign\n000af0  2a 01 00 00 -> 0c 01 00 00  x: 298 -> 268\n000af4  39 00 00 00 -> 52 00 00 00  y: 57 -> 82"},
     files: ["ExtraInGame/Extmap3.ref"],
     verified: "The current positions were read from the Extmap3.ref of PL 1.44.",
     limits: "Not tested in the game: the signs have not been seen at the new places."
@@ -498,6 +507,7 @@ window.FIXES = [
     problem: "Yam (npcmap3.ref, level 2) has 12 dogs and hens with a wrong name.\nNine are named \"?\": dogs 179 (290,241), 180 (289,379), 182 (281,365), 183 (265,358), 187 (399,272), 191 (416,189) and hens 186 (380,277), 189 (405,172), 190 (407,175).\nTwo dogs are named \"kura\": 157 (284,105) and 158 (289,87). One hen is named \"pies\": 164 (201,155). Three more hens, 154, 155 and 156, have the right name but the portrait name \"pies\".\nThe nine unnamed ones answer like people. Hit one in a town and it says one of lines 1991-1999, such as \"Uderzyłeś mnie!\" (You hit me!), or rarely line 2000. Fail to pickpocket one and it says one of lines 1981-1990, such as \"Nędzny złodzieju! Pożałujesz tego!\" (Wretched thief! You will regret this!). Lines 1981-1999 also start event 1003, which calls the town guards. All nine stand in or next to a town. A normal click is not affected: they only bark or cluck.",
     cause: "The game skips these reactions only for NPCs named exactly kura, pies, koń or cow (0x0045e957 when hit, 0x0045cea7 when robbed, Dispel.exe PL 1.44). \"?\" is not on the list. The two dogs and the hen with swapped names are, so they stay silent and are only mislabelled.\nThe names were lost in the Polish file: npcmap3.ref in Patch565 (2001) has the Korean for \"dog\" or \"hen\" in all 12 records. Npc.ini also lists looks 21 and 22 as hens and 24 as a puppy.",
     fix: "Changed npcmap3.ref files are prepared. 15 records get the name and portrait name \"pies\" or \"kura\". Nothing else in the records changes.",
+    code: {"caption":"NpcInGame/npcmap3.ref: file offset, old bytes -> new bytes (three of the 15 records)","text":"name of record n = byte 12 + n * 672, portrait name = byte 272 + n * 672\nboth end with 00; pies = 70 69 65 73, kura = 6b 75 72 61\n\nrecord 179, dog named \"?\"\n01d5ec  3f 00 cd cd cd -> 70 69 65 73 00  name\n01d6f0  22 22 22 22 22 -> 70 69 65 73 00  portrait name\n\nrecord 157, dog named \"kura\"\n019c2c  6b 75 72 61 00 -> 70 69 65 73 00  name\n\nrecord 154, hen with the portrait name \"pies\"\n019550  70 69 65 73 00 -> 6b 75 72 61 00  portrait name"},
     files: ["NpcInGame/npcmap3.ref"],
     verified: "In the prepared files no dog or hen has a wrong name left, and no byte outside the name fields differs from the PL 1.44 files. The reactions were read from the exe, the dialogue files and the map's town areas.",
     limits: "Not run in the game: neither the reactions nor the new names have been seen on the map. NPCs stored in a save keep their saved names, so a save made on this level before the fix may still show \"?\"."
