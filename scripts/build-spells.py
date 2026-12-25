@@ -71,6 +71,7 @@ def main():
     out = f'''<section class="post armoury" id="czary"><h2>Czary</h2>
 <p class="post-meta">{arm.DATE}</p>
 <p>Współczynniki czarów odnoszą się tylko do poziomu podstawowego. Każdy poziom umiejętności magicznej obniża koszt o 2 PM (najmniej do 5), dodaje 3 do obrażeń lub leczenia i 5% do trafienia. Do obrażeń i leczenia dochodzi też 40% mocy magicznej (MM). Cel traci od 70% do 100% podanych obrażeń. „MM do 300” oznacza, że czar nie działa na cele z większą mocą magiczną.</p>
+<p class="en-only" lang="en">The English spell names come from the game itself: the name table in Dispel.exe of the 2001 patch (Patch565). We added spaces and corrected the spelling, e.g. DIJINI to Djinni. For other English names found in the game files, see the <a href="https://github.com/fureksu/dispel-museum/blob/master/docs/research/english-names.md">full list with sources</a>.</p>
 {toc}
 {body}<p>Źródło: pliki gry (Magic.db, STORE.DB, Monster.ini, npcmap1-3.ref, extmap1-3.ref, extdun01-25.ref, monmap1-3.ref, mondun01-25.ref, Event*.scr, Dispel.exe; obrazki: subwindow/mg*.spr)</p>
 </section>'''

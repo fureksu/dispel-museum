@@ -84,10 +84,10 @@ STALE = {534, 535, 536, 537, 538, 548, 549, 819}   # the comment above belongs t
 SWAPPED = {954: 955, 955: 954, 964: 965, 965: 964}   # their two comments are the wrong way round
 PLAIN = {n for n in GROUPS if n < 70 or n in (1031, 1251, 1281, 1311, 1341, 1371, 1401) or n > 1440}   # the comment there only repeats the heading
 WORDS = {
-    'Podaj kartę światła i oceń, czy to już koniec': 'oddanie karty i sprawdzenie, czy to już koniec', 'czy masz kartę światła': 'czy masz pierwszą kartę', 'czy masz kartę zgonu': 'czy masz drugą kartę',
-    'związane z kartą światła': 'oddanie karty', 'związane z kartą zgonu': 'oddanie karty', 'kupno karty światła': 'kupno karty', 'kupno karty zgonu': 'kupno karty',   # the scripts use the other card than the comments say
-    'sprawdzenie czy masz wystarczająco dużo pieniędzy aby kupić kartę zgonu': 'sprawdzenie, czy starczy pieniędzy na drugą kartę',
-    'sprawdzenie czy masz wystarczająco dużo pieniędzy aby kupić kartę światła': 'sprawdzenie, czy starczy pieniędzy na pierwszą kartę',
+    'Podaj kartę światła i oceń, czy to już koniec': 'sprawdzenie, czy oddano kartę światła', 'czy masz kartę zgonu': 'czy masz kartę śmierci',
+    'związane z kartą światła': 'oddanie karty światła', 'związane z kartą zgonu': 'oddanie karty śmierci', 'kupno karty zgonu': 'kupno karty śmierci',
+    'sprawdzenie czy masz wystarczająco dużo pieniędzy aby kupić kartę światła': 'sprawdzenie, czy starczy pieniędzy na kartę światła',
+    'sprawdzenie czy masz wystarczająco dużo pieniędzy aby kupić kartę zgonu': 'sprawdzenie, czy starczy pieniędzy na kartę śmierci',
     'Perception': 'percepcja', 'Disarm Traps': 'rozbrajanie pułapek', 'Pick Pocket': 'kieszonkowstwo', 'Pickpocket': 'kieszonkowstwo', 'Lock Pick': 'włamywanie', 'Lockpick': 'włamywanie', 'Haggle': 'targowanie się',
     'Loch Harrasa, 2. piętro': '',
     'aby otrzymać web lob': 'otrzymanie togi plecionej', 'sprawdzenie czy program zażądał ryby': 'sprawdzenie, czy Skim poprosił o rybę',
@@ -112,6 +112,7 @@ def items():
     for file, kind, size, picture, _ in ITEMS:
         b = arm.read(f'CharacterInGame/{file}.db')
         for i in range(struct.unpack_from('<i', b)[0]): out[kind, i] = big(arm.dec(b[4 + size * i:][:30]))
+    out[4, 46], out[4, 47] = out[4, 47], out[4, 46]   # Tarot cards: the Polish file has the two names the wrong way round (fix 23)
     names = [name for _, _, spells in magic.SCHOOLS for name, _, _ in spells]
     for n, name in enumerate(names): out[3, magic.FIRST + n] = f'Zwój: {name}'   # the names in the file are cut off
     return out

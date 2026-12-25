@@ -60,7 +60,7 @@ Text is English. Every line break (`\n`) starts a new paragraph.
 
 ## Current state
 
-- 19 public entries: 18 fixes and one reference entry (0).
+- 20 public entries: 19 fixes and one reference entry (0).
 - No fix has been tested in PL 1.44 yet.
 - Changed files are prepared for 12, 19 and 20. The others are proposals.
-- Files shared by several fixes: `Dispel.exe` (2, 8, 10, 13, 21), `Map.ini` (1, 9), `MiscItem.db` (5, 14), `Extdun13.ref` (12, 18), `Extmap1.ref` (12, 17), `Extmap3.ref` (12, 19).
+- Files shared by several fixes: `Dispel.exe` (2, 8, 10, 13, 21), `Map.ini` (1, 9), `MiscItem.db` (5, 14), `EventItem.db` (14, 23), `Extdun13.ref` (12, 18), `Extmap1.ref` (12, 17), `Extmap3.ref` (12, 19).

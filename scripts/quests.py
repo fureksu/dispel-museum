@@ -65,7 +65,7 @@ SIDE = [
         ('Pleciona Toga', 'Marios, Pnewma', 'Zanieś mu list Orgela.', [('', [513])]),
         ('Książę Hendon', 'Eto, zamek w Youli', 'Znajdź zwłoki księcia i zniszcz cztery księżycowe ołtarze Szklanym Młotem - {11}.', [('Naszyjnik księcia', [573]), ('Zniszczone ołtarze', [576])]),
         ('Wspaniałomyślność', 'Horus, zamek w Youli', 'Przynieś borowinę od kupców, np. z Tamu (Yam).', [('Z góry', [581]), ('Oddana', [584]), ('Sprzedana', [585])]),
-        ('Karta Tarota', 'Huma, Pnewma', 'Kup jedną z dwóch kart od Garona, na płn. od Youli. Tylko droższa przywraca wzrok.', [('Karta za 500 szt. złota', [505]), ('Karta za 100 szt. złota', [506])]),
+        ('Karta Tarota', 'Huma, Pnewma', 'Kup jedną z dwóch kart od Garona, na płn. od Youli: Kartę Światła (500 szt. złota) albo Kartę Śmierci (100). Tylko Karta Światła przywraca wzrok.', [('Karta Światła', [505]), ('Karta Śmierci', [506])]),
         ('Pozbyć się Draków', 'Raff, Ayal', 'Zabij wszystkie Draki - {10}.', [('', [469])]),
         ('Nekromanta', 'Geld, Ayal', 'Przynieś Rękę Ożywieńca. Ma ją jeden Zombie na cmentarzu, na płn. od Pnewmy.', [('', [479])]),
         ('Smocza Zbroja', 'Bubun, Kokav', 'Przynieś Łuskę Białego Smoka - {8}, a potem Czerwonego - {16}.', [('Łuska Białego Smoka', ['Smocza zbroja łuskowa']), ('Łuska Czerwonego Smoka', [527])]),

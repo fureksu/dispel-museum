@@ -41,7 +41,7 @@ QUESTS = {
     22: 'Aesh, Watykan: Stain, za 5 Klejnotów Światła',
     49: 'Aesh, północny obóz straży: Nicolss, za Wilczy Kieł',
     57: 'Shereg, na płn.-wsch. od Ilem: Esra, po walce z hienami',
-    60: 'Shereg, Pnewma: Huma, za kartę Tarota za 500 szt. złota (od Garona w Youli)',
+    60: 'Shereg, Pnewma: Huma, za Kartę Światła Tarota (500 szt. złota u Garona w Youli)',
     62: 'Aesh, Varagel: Mhudin, za jego plecak',
     69: 'Shereg, Lawa: Garia, za Zamarznięte Serce',
     72: 'Shereg, zamek w Youli: Horus, za błoto z Tamu',

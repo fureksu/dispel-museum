@@ -25,6 +25,7 @@
 .arm .where{width:46%}
 .name-en,html[lang=en] .name-pl{display:none}
 html[lang=en] .name-en{display:inline}
+html:not([lang=en]) .en-only{display:none}
 .arm.spells{table-layout:fixed}
 .arm.spells th:nth-child(1){width:87px}
 .arm.spells th:nth-child(2){width:18%}

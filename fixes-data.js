@@ -530,5 +530,19 @@ window.FIXES = [
     files: ["Ref/Event1488.scr"],
     verified: "The script was read from the PL 1.44 files and compared with the scripts of the other 29 teachers. Only this one adds 0 points.",
     limits: "Neither the bug nor the fix has been tested in the game."
+  },
+  {
+    id: 23,
+    cat: "text",
+    status: "untested",
+    title: "The two Tarot cards have each other's names",
+    summary: "The Light card is called \"Karta Śmierci Tarota\" and the Death card \"Karta Światła Tarota\".",
+    problem: "Garon, north of Youla, sells two Tarot cards for the blind Huma: the Light card for 500 gold and the Death card for 100. In the inventory each card has the other's name.\nOnly the names are wrong. Huma still rewards the 500-gold card with the Smocza włócznia (Dragon Spear) and +5 morale, and takes 5 morale for the 100-gold one.",
+    cause: "The names of records 46 and 47 are swapped in the Polish EventItem.db.\nRecord 46 has the picture ev_ltallot.spr, a figure holding up a light. Ref/Event0507.scr sells it for 500 gold. Record 47 has ev_dtallot.spr, a dark-faced figure on red, and Ref/Event0508.scr sells it for 100. The Korean comments in these scripts call them the card of light and the card of death. Garon gives the same names and prices in the Polish dialogue (Pgpmap2.pgp, line 348).",
+    fix: "Proposed, not built yet.\nSwap the two names. They have the same length and differ in five bytes. The file keeps its size.",
+    code: {"caption":"CharacterInGame/EventItem.db: file offset, old bytes -> new bytes, record -> new name","text":"002b2b  6d 69 65 72 63 69 -> 77 69 61 74 b3 61  46 -> Karta Światła Tarota\n002c1b  77 69 61 74 b3 61 -> 6d 69 65 72 63 69  47 -> Karta Śmierci Tarota"},
+    files: ["CharacterInGame/EventItem.db"],
+    verified: "The names, pictures, scripts and dialogue were read from the PL 1.44 files. With the bytes changed in memory, the two names read correctly and nothing else differs.",
+    limits: "Neither the bug nor the fix has been tested in the game. It was not checked whether a card already in a saved game takes the new name."
   }
 ];
