@@ -196,7 +196,7 @@ def main():
 {table('Kupcy', ['Wygląd', 'Towar', 'Kupno', 'Sprzedaż', 'Największy zysk'], goods, 'trade goods')}{h3(3)}<p>Każdy sklep odkupuje przedmioty za połowę swojej ceny.</p>
 {table('Sklepy z bronią', ['Nazwa', *regions], weapons, 'trade shops')}{h3(4)}<p>Ulepszenie udaje się zawsze, gdy przedmiot ma dość wytrzymałości (WYT w <a href="#zbrojownia">Zbrojowni</a>). Gdy jej zabraknie, przepadają i przedmiot, i składniki.</p>
 {table('Sklepy z akcesoriami', ['Nazwa', 'Działanie', *regions], gear, 'trade shops')}{h3(5)}{table('Sklepy z magią', ['Nazwa', *regions], spells, 'trade shops')}{h3(6)}<p>Nocleg przywraca pełne PZ i PM całej drużynie.</p>
-{table('Gospody', ['Gdzie znaleźć', 'Cena'], beds, 'cmds inns')}<p>Źródło: pliki gry</p>
+{table('Gospody', ['Gdzie znaleźć', 'Cena'], beds, 'cmds inns')}<p>Źródło: pliki gry (STORE.DB, weaponItem.db, HealItem.db, EditItem.db, MiscItem.db, npcmap1-3.ref, Dlgmap1-3.dlg, Event1251-1593.scr, Dispel.exe; obrazki: item_consumption/*.spr)</p>
 </section>'''
     a, z = '<!-- trade:start -->', '<!-- trade:end -->'
     page.write_text(s[:s.index(a) + len(a)] + '\n' + out + '\n' + s[s.index(z):], encoding='utf-8')

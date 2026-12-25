@@ -222,7 +222,7 @@ def main():
 {h('kody')}{table([(c, e(d)) for c, d in CODES], 'Kody')}{h('postac')}<p>W miejsce n wpisz liczbę, najlepiej do 100 naraz. Większe są bezpieczne przy złocie, doświadczeniu i czterech cechach.</p>
 {table([(c, e(d)) for c, d in HERO], 'Rozwój postaci')}{h('debug')}{table([(c, d.format(party=e(people))) for c, d in DEBUG], 'Komendy testowe')}{h('przedmioty')}<p>Każda komenda daje jedną sztukę.</p>
 {things}{h('zdarzenia')}<p>Komenda pomija warunki, od których gra zwykle uzależnia zdarzenie. Część zdarzeń ma sens tylko na swojej mapie i może popsuć przebieg zadań. Gdy zdarzenie ma kilka wariantów, podane są skutki wszystkich. Zdarzeń, które same nic nie robią, nie ma na liście.</p>
-{happen}{h('dziennik')}{fold('Numery wpisów', len(quest), listed([(f'COMPLETEDIARY({n})', t) for n, t in quest.items()]))}<p>Źródło: pliki gry</p>
+{happen}{h('dziennik')}{fold('Numery wpisów', len(quest), listed([(f'COMPLETEDIARY({n})', t) for n, t in quest.items()]))}<p>Źródło: pliki gry (Dispel.exe, Event.ini, Event*.scr, Quest.scr, AllMap.ini, Map.ini, PartyRef.ref, weaponItem.db, HealItem.db, EditItem.db, MiscItem.db, EventItem.db)</p>
 </section>'''
     a, z = '<!-- commands:start -->', '<!-- commands:end -->'
     page.write_text(s[:s.index(a) + len(a)] + '\n' + out + '\n' + s[s.index(z):], encoding='utf-8')

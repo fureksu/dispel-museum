@@ -15,6 +15,7 @@ ImageFile.LOAD_TRUNCATED_IMAGES = True
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'archives/prv/mapy'
 DATE = '2026-12-23'
+CREDIT = {'Kuczy': '<a href="viewer.html?site=prv&amp;page=mapy.html">Kuczy</a>'}   # the maps page of the archived fan site
 WIDTH, MARGIN, GRID, MAXH = 640, 24, 4, 640
 BOSSES = {'BA', 'CS', 'DE', 'HB', 'KG', 'KK', 'MI'}
 
@@ -447,7 +448,7 @@ def post(d):
     return f'''<section class="post" id="{d['id']}"><h2>{e(d['title'])}</h2>
 <p class="post-meta">{d['region']} · {DATE}</p>
 <div class="map-box" data-map="{d['id']}"></div>
-<p>Źródło: {d['author']}{', pliki gry' if d['game'] else ''}</p>
+<p>Źródło: {CREDIT.get(d['author'], d['author'])}{f", pliki gry (mon{d['game']}.ref, ext{d['game']}.ref)" if d['game'] else ''}</p>
 <details class="source"><summary>Pokaż mapę źródłową</summary><img src="archives/prv/mapy/{d['file']}" width="{im.width}" height="{im.height}" loading="lazy" alt="Mapa źródłowa: {e(d['title'])}"></details>
 </section>'''
 

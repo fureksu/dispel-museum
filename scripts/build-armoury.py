@@ -220,7 +220,7 @@ def main():
 <p class="post-meta">{DATE}</p>
 <p>Współczynniki broni, zbroi i pozostałego ekwipunku odnoszą się tylko do poziomu podstawowego.</p>
 {toc}
-{body}{quest_table(titles)}<p>Źródło: pliki gry</p>
+{body}{quest_table(titles)}<p>Źródło: pliki gry (weaponItem.db, EventItem.db, STORE.DB, Monster.ini, npcmap1-3.ref, extmap1-3.ref, extdun01-25.ref, monmap1-3.ref, mondun01-25.ref, Event*.scr, Dlg*.dlg, Dispel.exe; obrazki: item_clothes/*.spr, item_consumption/*.spr)</p>
 </section>'''
     a, z = '<!-- armoury:start -->', '<!-- armoury:end -->'
     page.write_text(s[:s.index(a) + len(a)] + '\n' + out + '\n' + s[s.index(z):], encoding='utf-8')

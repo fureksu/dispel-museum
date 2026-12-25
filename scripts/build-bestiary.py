@@ -102,7 +102,7 @@ def main():
 <p class="post-meta">{arm.DATE}</p>
 <p>Gra losuje współczynniki każdego potwora z podanego zakresu. Złoto wypada średnio z co drugiego potwora. Wskaż wiersz, aby zobaczyć potwora w ruchu. Przeciągnij potwora w bok, aby go obrócić, albo kliknij, aby zobaczyć, jak ginie. Kolejne kliknięcie go ożywia.</p>
 <button type="button" id="beast-motion" class="motion" role="switch" aria-checked="true">Animacje <span class="motion-rocker" aria-hidden="true"></span></button>
-{body}<p>Źródło: pliki gry</p>
+{body}<p>Źródło: pliki gry (Monster.db, Monster.ini, monmap1-3.ref, mondun01-25.ref, monfinal.ref, AllMap.ini, weaponItem.db, EditItem.db, EventItem.db; animacje: MonsterInGame/*.spr)</p>
 </section>'''
     a, z = '<!-- bestiary:start -->', '<!-- bestiary:end -->'
     page.write_text(s[:s.index(a) + len(a)] + '\n' + out + '\n' + s[s.index(z):], encoding='utf-8')

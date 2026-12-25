@@ -76,7 +76,7 @@ def main():
 <h3 id="zadania-glowne">Zadania główne</h3>
 {table('Zadania główne', MAIN)}<h3 id="zadania-poboczne">Zadania poboczne</h3>
 {table('Zadania poboczne', SIDE)}<h3 id="zadania-inne">Nieustalone i niedostępne</h3>
-{table('Nieustalone i niedostępne', OPEN)}<p>Źródło: <a href="viewer.html?site=prv">Dispel RPG PRV</a>, pliki gry</p>
+{table('Nieustalone i niedostępne', OPEN)}<p>Źródło: <a href="viewer.html?site=prv">Dispel RPG PRV</a>, pliki gry (Event*.scr, Quest.scr, Dlg*.dlg, Pgp*.pgp, weaponItem.db, HealItem.db, EditItem.db, MiscItem.db, EventItem.db)</p>
 </section>'''
     a, z = '<!-- quests:start -->', '<!-- quests:end -->'
     page.write_text(s[:s.index(a) + len(a)] + '\n' + out + '\n' + s[s.index(z):], encoding='utf-8')

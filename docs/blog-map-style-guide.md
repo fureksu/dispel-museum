@@ -122,7 +122,7 @@ Two capital letters taken from the Polish name. One monster = one code on all ma
 - Map titles follow the site list, except that Loch Goblinów and Loch Nhomów are swapped back to match the game (dun01 and dun05).
 - When translation starts, EN and KO names must come from a game version or an official page, or be labelled as our translation.
 - A code means "seen here", not a count.
-- Monsters missing from the source image come from the game's `MonsterInGame/mondunNN.ref`; items, gates and altars from `ExtraInGame/extdunNN.ref`. Set `game='dunNN'` on the map; the credit becomes "Źródło: Kuczy, pliki gry".
+- Monsters missing from the source image come from the game's `MonsterInGame/mondunNN.ref`; items, gates and altars from `ExtraInGame/extdunNN.ref`. Set `game='dunNN'` on the map; the credit becomes "Źródło: Kuczy, pliki gry (mondunNN.ref, extdunNN.ref)".
 - Place things read from the game files with `U()`, in finished-map units.
 
 ## 7. Legend
@@ -145,7 +145,7 @@ Two capital letters taken from the Polish name. One monster = one code on all ma
 
 ## 9. Credit and accuracy
 
-- Credit is one short line under the map: "Źródło: Kuczy" for his GIFs, "Źródło: Fureksu" for the newer PNGs, plus ", pliki gry" when game data was used.
+- Credit is one short line under the map: "Źródło: Kuczy" for his GIFs, with the name linked to the maps page of the archived Dispel RPG PRV site, "Źródło: Fureksu" for the newer PNGs, plus ", pliki gry (mondunNN.ref, extdunNN.ref)" when game data was used. Every "pliki gry" credit names its files; the lists are written in the `scripts/build-*.py` files, so update them when a script reads something new.
 - Zbrojownia, Czary, Bestiariusz, Handel i umiejętności and Komendy credit only "pliki gry": their data comes from the game. Zadania also credits Dispel RPG PRV, because some rewards rest on its 2001 walkthrough.
 - Each map offers its source image for comparison.
 - Maps are redrawn from the source and not checked in game. Once one is checked, add "sprawdzona w grze" to the credit line.

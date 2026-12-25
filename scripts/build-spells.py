@@ -72,7 +72,7 @@ def main():
 <p class="post-meta">{arm.DATE}</p>
 <p>Współczynniki czarów odnoszą się tylko do poziomu podstawowego. Każdy poziom umiejętności magicznej obniża koszt o 2 PM (najmniej do 5), dodaje 3 do obrażeń lub leczenia i 5% do trafienia. Do obrażeń i leczenia dochodzi też 40% mocy magicznej (MM). Cel traci od 70% do 100% podanych obrażeń. „MM do 300” oznacza, że czar nie działa na cele z większą mocą magiczną.</p>
 {toc}
-{body}<p>Źródło: pliki gry</p>
+{body}<p>Źródło: pliki gry (Magic.db, STORE.DB, Monster.ini, npcmap1-3.ref, extmap1-3.ref, extdun01-25.ref, monmap1-3.ref, mondun01-25.ref, Event*.scr, Dispel.exe; obrazki: subwindow/mg*.spr)</p>
 </section>'''
     a, z = '<!-- spells:start -->', '<!-- spells:end -->'
     page.write_text(s[:s.index(a) + len(a)] + '\n' + out + '\n' + s[s.index(z):], encoding='utf-8')
