@@ -67,6 +67,7 @@ function renderTree(){
     const items=data.items.flatMap(i=>places(i).filter(p=>p.category===c.id).map(p=>({group:p.group})));
     const open=sel.cat===c.id;
     const mags=[...new Set(items.map(i=>(i.group||'').split('/')[0]).filter(Boolean))];
+    if(c.separator)html+='<hr class="gsep">';
     html+=`<details${open?' open':''}><summary class="gnode${open&&!sel.group?' on':''}" data-cat="${escapeHTML(c.id)}">${icon(open)}<span>${escapeHTML(pick(c.name))}</span><small>${items.length}</small></summary>`+
       mags.map(m=>{
         const mi=items.filter(i=>inGroup(i.group,m)),mOpen=open&&!!sel.group&&inGroup(sel.group,m);
@@ -109,9 +110,9 @@ function descBox(d,cls){
   return `<div class="${cls}"><span class="gdesc-tag">${escapeHTML(label)}</span><p>${escapeHTML(text)}</p></div>`;
 }
 function descHTML(){return sel.cat?descBox(descFor(sel.cat,sel.group),'gdesc'):''}
-// Description for an item shown in the viewer: look in the folder being browsed first, then the item's own folders.
+// Description for an item shown in the viewer: the item's own folder inside the folder being browsed first, then its other folders.
 function itemDesc(i){
-  const cands=[...(sel.cat&&placedIn(i,sel.cat,sel.group)?[{category:sel.cat,group:sel.group}]:[]),...places(i)];
+  const cands=[...places(i).filter(p=>sel.cat&&p.category===sel.cat&&(!sel.group||inGroup(p.group,sel.group))),...places(i)];
   for(const c of cands){const d=descFor(c.category,c.group);if(d)return d}
   return null;
 }
@@ -136,7 +137,12 @@ function setExpanded(on){
   const b=$('#gv-expand');b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',g(on?'collapse':'expand'));b.title=g(on?'collapse':'expand');
 }
 function closeViewer(){setExpanded(false);$('#gviewer').hidden=true;document.body.style.overflow='';syncURL();idx=-1;if(opener&&document.contains(opener))opener.focus()}
-function setZoom(z){zoom=Math.min(3,Math.max(1,z));document.querySelectorAll('#gv-scan img').forEach(im=>im.style.width=(zoom*100)+'%')}
+function setZoom(z){zoom=Math.min(3,Math.max(1,z));document.querySelectorAll('#gv-scan img').forEach(im=>im.style.width=(zoom*fitWidth(im))+'%')}
+// Items marked "fit" (small game pictures) start fully visible and at most 4x enlarged; the others fill the width.
+function fitWidth(im){
+  const p=im.parentNode;if(!list[idx]?.fit||!im.naturalWidth||!p.clientWidth)return 100;
+  return Math.min(100,100*im.naturalWidth/im.naturalHeight*p.clientHeight/p.clientWidth,400*im.naturalWidth/p.clientWidth);
+}
 function metaLine(i){
   const parts=[i.magazine||groupLabel(i.group)];
   if(i.issue)parts.push(`${g('issue')} ${i.issue}`);
@@ -160,6 +166,7 @@ async function showItem(){
   // images scroll in their own box; the folder description (disclaimer) stays fixed under the picture
   $('#gv-scan').innerHTML=`<div class="gv-imgs" tabindex="0">`+imgs.map(s=>`<img${i.pixelated?' class="px"':''} src="${escapeHTML(s)}" alt="${escapeHTML(title)}">`).join('')+`</div>`+descBox(itemDesc(i),'gv-desc');
   setZoom(zoom);setMode(mode);
+  if(i.fit)document.querySelectorAll('#gv-scan img').forEach(im=>im.addEventListener('load',()=>setZoom(zoom)));
   $('#gv-pos').textContent=`${idx+1} / ${list.length}`;
   $('#gv-prev').disabled=idx<=0;$('#gv-next').disabled=idx>=list.length-1;
   $('#gv-meta').textContent=metaLine(i)||title;

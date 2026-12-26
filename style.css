@@ -276,6 +276,7 @@ html[data-theme=xp] .taskbar .lang button[aria-pressed=true]{background:linear-g
 .gnode.on{background:#000080;color:#fff}.gnode.on small{color:#ddd}
 .gsub{padding-left:28px}.gsub2{padding-left:50px}
 .gmag>summary{cursor:pointer}
+.gsep{border:0;border-top:1px solid #808080;border-bottom:1px solid #fff;margin:8px 6px}
 .gdesc{grid-column:1/-1;background:#ffffe1;color:#111;border:1px solid #111;padding:8px 10px;line-height:1.5;font-size:12px}
 .gdesc p{margin:0}
 .gdesc-tag{text-decoration:none!important;border:0;box-shadow:none;display:block;margin-bottom:3px;padding:0;background:none;color:#555;font-size:10px;font-weight:bold;text-transform:uppercase;letter-spacing:.04em}
@@ -528,7 +529,7 @@ html.win-max[data-theme=xp] .main-window>.window-title{border-radius:0!important
 .fdet-text{min-width:0}.fdet h2{margin:0;font-size:15px}.fdet p{margin:3px 0 0;max-width:95ch}.fdet .fdet-hint{color:#666;margin:0}
 .fdet ul{margin:4px 0 0;padding-left:20px}
 .fdet dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 14px;margin:8px 0 0}.fdet dt{color:#666}.fdet dd{margin:0;overflow-wrap:anywhere}.fdet dd code{font-size:12px}
-.fdet dd a{color:#000080}
+.fdet dd a,.fdet p a{color:#000080}
 .fdet-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:230px}.fdet-side img{max-width:100%;max-height:150px;object-fit:contain}
 .fget{padding:6px 16px;background:#c0c0c0;color:#111;border:2px solid;border-color:#fff #555 #555 #fff;outline:1px solid #111;font-weight:bold;text-align:center;text-decoration:none}
 .fget:active{border-color:#555 #fff #fff #555}.fget-have{font-weight:normal}

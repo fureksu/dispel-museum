@@ -63,6 +63,15 @@
     "en": "Game output",
     "ko": "게임 출력"
    }
+  },
+  {
+   "id": "reworked",
+   "name": {
+    "pl": "Przerobione grafiki",
+    "en": "Reworked graphics",
+    "ko": "수정한 그래픽"
+   },
+   "separator": true
   }
  ],
  "items": [
@@ -4864,6 +4873,888 @@
    "image": "gallery/review/gamemeca-colosseum/gp104200100103r015.jpg",
    "thumb": "gallery/review/gamemeca-colosseum/gp104200100103r015.jpg",
    "pixelated": true
+  },
+  {
+   "id": "reworked-name",
+   "category": "reworked",
+   "group": "Character creation",
+   "title": {
+    "pl": "Imię",
+    "en": "Name",
+    "ko": "이름"
+   },
+   "image": "gallery/reworked/name.png",
+   "thumb": "gallery/thumbs/reworked-name.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-class",
+   "category": "reworked",
+   "group": "Character creation",
+   "title": {
+    "pl": "Klasa",
+    "en": "Class",
+    "ko": "직업"
+   },
+   "image": "gallery/reworked/class.png",
+   "thumb": "gallery/thumbs/reworked-class.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-attrib",
+   "category": "reworked",
+   "group": "Character creation",
+   "title": {
+    "pl": "Atrybuty",
+    "en": "Attributes",
+    "ko": "능력치"
+   },
+   "image": "gallery/reworked/attrib.png",
+   "thumb": "gallery/thumbs/reworked-attrib.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-skill",
+   "category": "reworked",
+   "group": "Character creation",
+   "title": {
+    "pl": "Umiejętności",
+    "en": "Skills",
+    "ko": "기술"
+   },
+   "image": "gallery/reworked/skill.png",
+   "thumb": "gallery/thumbs/reworked-skill.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-appear",
+   "category": "reworked",
+   "group": "Character creation",
+   "title": {
+    "pl": "Wygląd",
+    "en": "Appearance",
+    "ko": "외모"
+   },
+   "image": "gallery/reworked/appear.png",
+   "thumb": "gallery/thumbs/reworked-appear.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-background-0",
+   "category": "reworked",
+   "group": "Main menu and multiplayer",
+   "title": {
+    "pl": "Okno menu (4 przyciski)",
+    "en": "Menu window (4 buttons)",
+    "ko": "메뉴 창 (버튼 4개)"
+   },
+   "image": "gallery/reworked/background-0.png",
+   "thumb": "gallery/thumbs/reworked-background-0.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-background-1",
+   "category": "reworked",
+   "group": "Main menu and multiplayer",
+   "title": {
+    "pl": "Okno menu (6 przycisków)",
+    "en": "Menu window (6 buttons)",
+    "ko": "메뉴 창 (버튼 6개)"
+   },
+   "image": "gallery/reworked/background-1.png",
+   "thumb": "gallery/thumbs/reworked-background-1.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-mback",
+   "category": "reworked",
+   "group": "Main menu and multiplayer",
+   "title": {
+    "pl": "Ekran gry wieloosobowej",
+    "en": "Multiplayer screen",
+    "ko": "멀티플레이 화면"
+   },
+   "image": "gallery/reworked/mback.png",
+   "thumb": "gallery/thumbs/reworked-mback.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-selectcharbg",
+   "category": "reworked",
+   "group": "Main menu and multiplayer",
+   "title": {
+    "pl": "Wybór postaci",
+    "en": "Character selection",
+    "ko": "캐릭터 선택"
+   },
+   "image": "gallery/reworked/selectcharbg.png",
+   "thumb": "gallery/thumbs/reworked-selectcharbg.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-selectgamebg",
+   "category": "reworked",
+   "group": "Main menu and multiplayer",
+   "title": {
+    "pl": "Wybór gry",
+    "en": "Game selection",
+    "ko": "게임 선택"
+   },
+   "image": "gallery/reworked/selectgamebg.png",
+   "thumb": "gallery/thumbs/reworked-selectgamebg.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-creategamebg",
+   "category": "reworked",
+   "group": "Main menu and multiplayer",
+   "title": {
+    "pl": "Tworzenie gry",
+    "en": "Game creation",
+    "ko": "게임 만들기"
+   },
+   "image": "gallery/reworked/creategamebg.png",
+   "thumb": "gallery/thumbs/reworked-creategamebg.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-interface",
+   "category": "reworked",
+   "group": "Game windows",
+   "title": {
+    "pl": "Dolny pasek gry",
+    "en": "Bottom bar",
+    "ko": "하단 바"
+   },
+   "image": "gallery/reworked/interface.png",
+   "thumb": "gallery/thumbs/reworked-interface.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-inventory",
+   "category": "reworked",
+   "group": "Game windows",
+   "title": {
+    "pl": "Ekwipunek - strona 1",
+    "en": "Inventory - page 1",
+    "ko": "소지품 - 1쪽"
+   },
+   "image": "gallery/reworked/inventory.png",
+   "thumb": "gallery/thumbs/reworked-inventory.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-inventory2",
+   "category": "reworked",
+   "group": "Game windows",
+   "title": {
+    "pl": "Ekwipunek - strona 2",
+    "en": "Inventory - page 2",
+    "ko": "소지품 - 2쪽"
+   },
+   "image": "gallery/reworked/inventory2.png",
+   "thumb": "gallery/thumbs/reworked-inventory2.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-inventory3",
+   "category": "reworked",
+   "group": "Game windows",
+   "title": {
+    "pl": "Ekwipunek - strona 3",
+    "en": "Inventory - page 3",
+    "ko": "소지품 - 3쪽"
+   },
+   "image": "gallery/reworked/inventory3.png",
+   "thumb": "gallery/thumbs/reworked-inventory3.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-ch_attrib1",
+   "category": "reworked",
+   "group": "Game windows",
+   "title": {
+    "pl": "Statystyki postaci - strona 1",
+    "en": "Character statistics - page 1",
+    "ko": "캐릭터 정보 - 1쪽"
+   },
+   "image": "gallery/reworked/ch_attrib1.png",
+   "thumb": "gallery/thumbs/reworked-ch_attrib1.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-ch_attrib2",
+   "category": "reworked",
+   "group": "Game windows",
+   "title": {
+    "pl": "Statystyki postaci - strona 2",
+    "en": "Character statistics - page 2",
+    "ko": "캐릭터 정보 - 2쪽"
+   },
+   "image": "gallery/reworked/ch_attrib2.png",
+   "thumb": "gallery/thumbs/reworked-ch_attrib2.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-ch_attrib3",
+   "category": "reworked",
+   "group": "Game windows",
+   "title": {
+    "pl": "Statystyki postaci - strona 3",
+    "en": "Character statistics - page 3",
+    "ko": "캐릭터 정보 - 3쪽"
+   },
+   "image": "gallery/reworked/ch_attrib3.png",
+   "thumb": "gallery/thumbs/reworked-ch_attrib3.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-editweapon1",
+   "category": "reworked",
+   "group": "Game windows",
+   "title": {
+    "pl": "Ulepszanie - zakładka 1",
+    "en": "Upgrading - tab 1",
+    "ko": "강화 - 탭 1"
+   },
+   "image": "gallery/reworked/editweapon1.png",
+   "thumb": "gallery/thumbs/reworked-editweapon1.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-editweapon2",
+   "category": "reworked",
+   "group": "Game windows",
+   "title": {
+    "pl": "Ulepszanie - zakładka 2",
+    "en": "Upgrading - tab 2",
+    "ko": "강화 - 탭 2"
+   },
+   "image": "gallery/reworked/editweapon2.png",
+   "thumb": "gallery/thumbs/reworked-editweapon2.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-editweapon3",
+   "category": "reworked",
+   "group": "Game windows",
+   "title": {
+    "pl": "Ulepszanie - zakładka 3",
+    "en": "Upgrading - tab 3",
+    "ko": "강화 - 탭 3"
+   },
+   "image": "gallery/reworked/editweapon3.png",
+   "thumb": "gallery/thumbs/reworked-editweapon3.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-editweapon4",
+   "category": "reworked",
+   "group": "Game windows",
+   "title": {
+    "pl": "Ulepszanie - zakładka 4",
+    "en": "Upgrading - tab 4",
+    "ko": "강화 - 탭 4"
+   },
+   "image": "gallery/reworked/editweapon4.png",
+   "thumb": "gallery/thumbs/reworked-editweapon4.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-editweapon5",
+   "category": "reworked",
+   "group": "Game windows",
+   "title": {
+    "pl": "Ulepszanie - zakładka 5",
+    "en": "Upgrading - tab 5",
+    "ko": "강화 - 탭 5"
+   },
+   "image": "gallery/reworked/editweapon5.png",
+   "thumb": "gallery/thumbs/reworked-editweapon5.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-editweapon",
+   "category": "reworked",
+   "group": "Game windows",
+   "title": {
+    "pl": "Ulepszanie - starsze okno, nieużywane",
+    "en": "Upgrading - older window, unused",
+    "ko": "강화 - 사용되지 않는 이전 창"
+   },
+   "image": "gallery/reworked/editweapon.png",
+   "thumb": "gallery/thumbs/reworked-editweapon.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-weapadd",
+   "category": "reworked",
+   "group": "Game windows",
+   "title": {
+    "pl": "Ulepszanie - panel boczny",
+    "en": "Upgrading - side panel",
+    "ko": "강화 - 옆 패널"
+   },
+   "image": "gallery/reworked/weapadd.png",
+   "thumb": "gallery/thumbs/reworked-weapadd.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-storeweap1",
+   "category": "reworked",
+   "group": "Game windows",
+   "title": {
+    "pl": "Sklep z bronią",
+    "en": "Weapon shop",
+    "ko": "무기 상점"
+   },
+   "image": "gallery/reworked/storeweap1.png",
+   "thumb": "gallery/thumbs/reworked-storeweap1.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-storeitem1",
+   "category": "reworked",
+   "group": "Game windows",
+   "title": {
+    "pl": "Sklep z przedmiotami",
+    "en": "Item shop",
+    "ko": "아이템 상점"
+   },
+   "image": "gallery/reworked/storeitem1.png",
+   "thumb": "gallery/thumbs/reworked-storeitem1.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-storemagic1",
+   "category": "reworked",
+   "group": "Game windows",
+   "title": {
+    "pl": "Sklep z magią",
+    "en": "Magic shop",
+    "ko": "마법 상점"
+   },
+   "image": "gallery/reworked/storemagic1.png",
+   "thumb": "gallery/thumbs/reworked-storemagic1.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-storeinn1",
+   "category": "reworked",
+   "group": "Game windows",
+   "title": {
+    "pl": "Karczma",
+    "en": "Inn",
+    "ko": "여관"
+   },
+   "image": "gallery/reworked/storeinn1.png",
+   "thumb": "gallery/thumbs/reworked-storeinn1.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-goldwindow",
+   "category": "reworked",
+   "group": "Game windows",
+   "title": {
+    "pl": "Okno złota",
+    "en": "Gold window",
+    "ko": "금화 창"
+   },
+   "image": "gallery/reworked/goldwindow.png",
+   "thumb": "gallery/thumbs/reworked-goldwindow.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-menubutton",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk menu 1",
+    "en": "Menu button 1",
+    "ko": "메뉴 버튼 1"
+   },
+   "image": "gallery/reworked/menubutton.png",
+   "thumb": "gallery/thumbs/reworked-menubutton.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-menubutton-1",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk menu 2",
+    "en": "Menu button 2",
+    "ko": "메뉴 버튼 2"
+   },
+   "image": "gallery/reworked/menubutton-1.png",
+   "thumb": "gallery/thumbs/reworked-menubutton-1.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-menubutton-2",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk menu 3",
+    "en": "Menu button 3",
+    "ko": "메뉴 버튼 3"
+   },
+   "image": "gallery/reworked/menubutton-2.png",
+   "thumb": "gallery/thumbs/reworked-menubutton-2.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-menubutton-3",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk menu 4",
+    "en": "Menu button 4",
+    "ko": "메뉴 버튼 4"
+   },
+   "image": "gallery/reworked/menubutton-3.png",
+   "thumb": "gallery/thumbs/reworked-menubutton-3.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-menubutton-4",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk menu 5",
+    "en": "Menu button 5",
+    "ko": "메뉴 버튼 5"
+   },
+   "image": "gallery/reworked/menubutton-4.png",
+   "thumb": "gallery/thumbs/reworked-menubutton-4.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-menubutton-5",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk menu 6",
+    "en": "Menu button 6",
+    "ko": "메뉴 버튼 6"
+   },
+   "image": "gallery/reworked/menubutton-5.png",
+   "thumb": "gallery/thumbs/reworked-menubutton-5.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-menubutton-6",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk menu 7",
+    "en": "Menu button 7",
+    "ko": "메뉴 버튼 7"
+   },
+   "image": "gallery/reworked/menubutton-6.png",
+   "thumb": "gallery/thumbs/reworked-menubutton-6.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-menubutton-7",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk menu 8",
+    "en": "Menu button 8",
+    "ko": "메뉴 버튼 8"
+   },
+   "image": "gallery/reworked/menubutton-7.png",
+   "thumb": "gallery/thumbs/reworked-menubutton-7.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-class-1",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk klasy 1",
+    "en": "Class button 1",
+    "ko": "직업 버튼 1"
+   },
+   "image": "gallery/reworked/class-1.png",
+   "thumb": "gallery/thumbs/reworked-class-1.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-class-2",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk klasy 2",
+    "en": "Class button 2",
+    "ko": "직업 버튼 2"
+   },
+   "image": "gallery/reworked/class-2.png",
+   "thumb": "gallery/thumbs/reworked-class-2.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-class-3",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk klasy 3",
+    "en": "Class button 3",
+    "ko": "직업 버튼 3"
+   },
+   "image": "gallery/reworked/class-3.png",
+   "thumb": "gallery/thumbs/reworked-class-3.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-class-4",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk klasy 4",
+    "en": "Class button 4",
+    "ko": "직업 버튼 4"
+   },
+   "image": "gallery/reworked/class-4.png",
+   "thumb": "gallery/thumbs/reworked-class-4.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-class-5",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk klasy 5",
+    "en": "Class button 5",
+    "ko": "직업 버튼 5"
+   },
+   "image": "gallery/reworked/class-5.png",
+   "thumb": "gallery/thumbs/reworked-class-5.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-class-6",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk klasy 6",
+    "en": "Class button 6",
+    "ko": "직업 버튼 6"
+   },
+   "image": "gallery/reworked/class-6.png",
+   "thumb": "gallery/thumbs/reworked-class-6.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-class-7",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk klasy 7",
+    "en": "Class button 7",
+    "ko": "직업 버튼 7"
+   },
+   "image": "gallery/reworked/class-7.png",
+   "thumb": "gallery/thumbs/reworked-class-7.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-class-8",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk klasy 8",
+    "en": "Class button 8",
+    "ko": "직업 버튼 8"
+   },
+   "image": "gallery/reworked/class-8.png",
+   "thumb": "gallery/thumbs/reworked-class-8.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-skill-1",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk umiejętności 1",
+    "en": "Skill button 1",
+    "ko": "기술 버튼 1"
+   },
+   "image": "gallery/reworked/skill-1.png",
+   "thumb": "gallery/thumbs/reworked-skill-1.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-skill-2",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk umiejętności 2",
+    "en": "Skill button 2",
+    "ko": "기술 버튼 2"
+   },
+   "image": "gallery/reworked/skill-2.png",
+   "thumb": "gallery/thumbs/reworked-skill-2.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-skill-3",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk umiejętności 3",
+    "en": "Skill button 3",
+    "ko": "기술 버튼 3"
+   },
+   "image": "gallery/reworked/skill-3.png",
+   "thumb": "gallery/thumbs/reworked-skill-3.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-skill-4",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk umiejętności 4",
+    "en": "Skill button 4",
+    "ko": "기술 버튼 4"
+   },
+   "image": "gallery/reworked/skill-4.png",
+   "thumb": "gallery/thumbs/reworked-skill-4.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-skill-5",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk umiejętności 5",
+    "en": "Skill button 5",
+    "ko": "기술 버튼 5"
+   },
+   "image": "gallery/reworked/skill-5.png",
+   "thumb": "gallery/thumbs/reworked-skill-5.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-skill-6",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk umiejętności 6",
+    "en": "Skill button 6",
+    "ko": "기술 버튼 6"
+   },
+   "image": "gallery/reworked/skill-6.png",
+   "thumb": "gallery/thumbs/reworked-skill-6.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-skill-7",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk umiejętności 7",
+    "en": "Skill button 7",
+    "ko": "기술 버튼 7"
+   },
+   "image": "gallery/reworked/skill-7.png",
+   "thumb": "gallery/thumbs/reworked-skill-7.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-skill-8",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk umiejętności 8",
+    "en": "Skill button 8",
+    "ko": "기술 버튼 8"
+   },
+   "image": "gallery/reworked/skill-8.png",
+   "thumb": "gallery/thumbs/reworked-skill-8.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-skill-9",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk umiejętności 9",
+    "en": "Skill button 9",
+    "ko": "기술 버튼 9"
+   },
+   "image": "gallery/reworked/skill-9.png",
+   "thumb": "gallery/thumbs/reworked-skill-9.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-skill-10",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk umiejętności 10",
+    "en": "Skill button 10",
+    "ko": "기술 버튼 10"
+   },
+   "image": "gallery/reworked/skill-10.png",
+   "thumb": "gallery/thumbs/reworked-skill-10.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-inter-b-menu-on",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk menu na dolnym pasku",
+    "en": "Menu button of the bottom bar",
+    "ko": "하단 바의 메뉴 버튼"
+   },
+   "image": "gallery/reworked/inter-b-menu-on.png",
+   "thumb": "gallery/thumbs/reworked-inter-b-menu-on.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-donebtn",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Owalny przycisk",
+    "en": "Oval button",
+    "ko": "타원형 버튼"
+   },
+   "image": "gallery/reworked/donebtn.png",
+   "thumb": "gallery/thumbs/reworked-donebtn.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-multibtn",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Okrągły przycisk",
+    "en": "Round button",
+    "ko": "원형 버튼"
+   },
+   "image": "gallery/reworked/multibtn.png",
+   "thumb": "gallery/thumbs/reworked-multibtn.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-mbutton",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk gry wieloosobowej 1",
+    "en": "Multiplayer button 1",
+    "ko": "멀티플레이 버튼 1"
+   },
+   "image": "gallery/reworked/mbutton.png",
+   "thumb": "gallery/thumbs/reworked-mbutton.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-mbutton-1",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk gry wieloosobowej 2",
+    "en": "Multiplayer button 2",
+    "ko": "멀티플레이 버튼 2"
+   },
+   "image": "gallery/reworked/mbutton-1.png",
+   "thumb": "gallery/thumbs/reworked-mbutton-1.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-mbutton-2",
+   "category": "reworked",
+   "group": "Buttons",
+   "title": {
+    "pl": "Przycisk gry wieloosobowej 3",
+    "en": "Multiplayer button 3",
+    "ko": "멀티플레이 버튼 3"
+   },
+   "image": "gallery/reworked/mbutton-2.png",
+   "thumb": "gallery/thumbs/reworked-mbutton-2.webp",
+   "pixelated": true,
+   "fit": true
+  },
+  {
+   "id": "reworked-stone-tile",
+   "category": "reworked",
+   "group": "Stone tile",
+   "title": {
+    "pl": "Wzór kamienia (rekonstrukcja)",
+    "en": "Stone tile (reconstruction)",
+    "ko": "돌무늬 타일 (복원)"
+   },
+   "image": "gallery/reworked/stone-tile.png",
+   "thumb": "gallery/thumbs/reworked-stone-tile.webp",
+   "pixelated": true,
+   "fit": true
   }
  ],
  "descriptions": {
@@ -4890,6 +5781,20 @@
     "pl": "Animowane gify postaci, potworów i królów duchów z gry, pochodzące ze strony „Animation” oficjalnej witryny Dispel studia Abalon (di_animation.htm). Odtworzona polska strona fanowska dispel.rpg.prv zawierała gify o tych samych nazwach co pliki ze strony Abalon (z dokładnością do przyrostka „_s”), a dziesięć z nich jest bajt w bajt identycznych z oryginałami Abalon. Jest więc skrajnie prawdopodobne, że dzięki polskiej stronie fanowskiej udało się odtworzyć oryginalną stronę twórców.",
     "en": "Animated GIFs of the game's characters, monsters and spirit kings, taken from the Animation page of Abalon Studio's official Dispel website (di_animation.htm). The restored Polish fan site dispel.rpg.prv contained GIFs with the same names as the files on the Abalon site (apart from the \"_s\" suffix), and ten of them are byte-for-byte identical to Abalon's originals. It is therefore extremely probable that the Polish fan site made it possible to restore the developer's original website.",
     "ko": "게임의 캐릭터, 몬스터, 정령왕을 담은 애니메이션 GIF로, Abalon Studio 공식 Dispel 웹사이트의 Animation 페이지(di_animation.htm)에서 가져왔습니다. 복원된 폴란드 팬 사이트 dispel.rpg.prv에는 Abalon 사이트의 파일과 이름이 같은 GIF(접미사 \"_s\" 제외)가 들어 있었고, 그중 10개는 Abalon 원본과 바이트 단위로 완전히 일치합니다. 따라서 폴란드 팬 사이트 덕분에 개발사의 원래 웹사이트를 복원할 수 있었을 가능성이 매우 높습니다."
+   }
+  },
+  "reworked": {
+   "text": {
+    "pl": "Grafiki menu i okien gry z usuniętymi napisami. Podstawą jest koreańska wersja 1.42; miejsca po literach wypełniono wzorem kamienia z gry, sąsiednimi fragmentami obrazu i fragmentami z innych wersji językowych, a część przycisków i ozdób odtworzono. To przeróbki, a nie oryginalne pliki gry.",
+    "en": "Menu and window graphics of the game with the lettering removed. They are based on the Korean version 1.42; the places left by the letters were filled with the game's own stone pattern, neighbouring parts of the picture and parts of other language versions, and some buttons and ornaments were redrawn. These are modified pictures, not original game files.",
+    "ko": "글자를 지운 게임 메뉴와 창 그래픽입니다. 한국어판 1.42를 바탕으로 했으며, 글자가 있던 자리는 게임의 돌무늬, 그림의 주변 부분, 다른 언어판의 일부로 채웠고 일부 버튼과 장식은 다시 그렸습니다. 원본 게임 파일이 아니라 수정한 그림입니다."
+   }
+  },
+  "reworked:Stone tile": {
+   "text": {
+    "pl": "To nie jest plik z gry, lecz rekonstrukcja. Okna gry używają jednego powtarzającego się wzoru kamienia (ok. 322 × 287 pikseli). Odtworzono go, nakładając na siebie kamienne fragmenty wielu ekranów z wersji koreańskiej, polskiej i rosyjskiej. Odzyskano około 92% wzoru; gładkie szare miejsca to brakujące 8%, zasłonięte we wszystkich użytych oknach. Obraz pokazuje sam rysunek kamienia w szarości, bez kolorów i jasności z gry.",
+    "en": "This is a reconstruction, not a file from the game. The game windows use one repeating stone pattern (about 322 × 287 pixels). It was rebuilt by overlaying the stone areas of many screens from the Korean, Polish and Russian versions. About 92% of the pattern was recovered; the flat grey spots are the missing 8%, covered in every window used. The picture shows only the stone detail in grey, without the colours and brightness of the game.",
+    "ko": "게임 파일이 아니라 복원한 그림입니다. 게임의 창은 반복되는 하나의 돌무늬(약 322 × 287픽셀)를 사용합니다. 한국어판, 폴란드어판, 러시아어판 여러 화면의 돌 부분을 겹쳐서 복원했습니다. 무늬의 약 92%를 되살렸으며, 평평한 회색 부분은 사용한 모든 창에서 가려져 있던 나머지 8%입니다. 게임의 색과 밝기 없이 돌의 세부 무늬만 회색으로 보여 줍니다."
    }
   }
  }

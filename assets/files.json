@@ -656,6 +656,56 @@
    },
    "size": 27737409,
    "sha256": "03f6465387377c1148d42e60f365d6c49767048ab8d006d896adca2dc1fd988e"
+  },
+  {
+   "id": "textless-spr",
+   "cat": "extras",
+   "name": {
+    "pl": "Grafiki bez napisów (SPR)",
+    "en": "Graphics without lettering (SPR)",
+    "ko": "글자 없는 그래픽 (SPR)"
+   },
+   "desc": {
+    "pl": "89 przerobionych plików graficznych menu i okien gry z usuniętymi napisami, na podstawie koreańskiej wersji 1.42. To nie są oryginalne pliki gry. Podgląd:",
+    "en": "89 modified graphics files of the game's menus and windows with the lettering removed, based on the Korean version 1.42. These are not original game files. Preview:",
+    "ko": "한국어판 1.42를 바탕으로 게임 메뉴와 창의 글자를 지운 수정 그래픽 파일 89개입니다. 원본 게임 파일이 아닙니다. 미리 보기:"
+   },
+   "link": {
+    "name": {
+     "pl": "Galeria, Przerobione grafiki",
+     "en": "Gallery, Reworked graphics",
+     "ko": "갤러리, 수정한 그래픽"
+    },
+    "url": "gallery.html?cat=reworked"
+   },
+   "notes": {
+    "pl": [
+     "Najpierw zrób kopię folderu gry, potem rozpakuj archiwum do tej kopii i zastąp pliki.",
+     "Menu nie ma wtedy żadnych napisów: pozycje menu głównego działają, ale są niewidoczne.",
+     "Sprawdzono tylko menu główne i ekrany tworzenia postaci w wersji koreańskiej 1.42. W jednej z prób gra przerwała działanie przy rozpoczynaniu nowej gry; przyczyna nie jest znana."
+    ],
+    "en": [
+     "First make a copy of the game folder, then unpack the archive into that copy and replace the files.",
+     "The menus then have no lettering at all: the main menu entries work but are invisible.",
+     "Only the main menu and the character creation screens were tested, in the Korean version 1.42. In one test the game crashed when starting a new game; the cause is not known."
+    ],
+    "ko": [
+     "먼저 게임 폴더를 복사한 다음, 복사본에 압축을 풀고 파일을 덮어쓰세요.",
+     "메뉴에 글자가 전혀 표시되지 않습니다. 메인 메뉴 항목은 작동하지만 보이지 않습니다.",
+     "한국어판 1.42의 메인 메뉴와 캐릭터 생성 화면만 확인했습니다. 한 번은 새 게임을 시작할 때 게임이 비정상 종료되었으며 원인은 밝혀지지 않았습니다."
+    ]
+   },
+   "path": "files/dispel-textless-spr.zip",
+   "date": "2026-12-26",
+   "lang": "",
+   "contents": [
+    "Inter/",
+    "Main/",
+    "Menu/"
+   ],
+   "from": "Dispel Museum",
+   "size": 11576364,
+   "sha256": "7a017be1404a165eb029b33b1c6b3f3a369ac1278267784c3fdf1dc680bf22ea"
   }
  ]
 }

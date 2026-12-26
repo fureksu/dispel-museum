@@ -40,7 +40,7 @@ function details(){
   if(f.source)rows.push([t('source'),link(f.source)+(f.more?' · '+link(f.more):'')]);
   if(f.sha256)rows.push(['SHA-256',`<code>${f.sha256}</code>`]);
   const issue='https://github.com/fureksu/dispel-museum/issues/new?title='+encodeURIComponent(fileName(f));
-  box.innerHTML=`<div class="fdet-text"><h2>${esc(pick(f.name))}</h2><p>${esc(pick(f.desc))}</p>${f.notes?`<ul>${pick(f.notes).map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}<dl>${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl></div>`+
+  box.innerHTML=`<div class="fdet-text"><h2>${esc(pick(f.name))}</h2><p>${esc(pick(f.desc))}${f.link?' '+link(f.link):''}</p>${f.notes?`<ul>${pick(f.notes).map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}<dl>${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl></div>`+
     `<div class="fdet-side">${f.missing?`<a class="fget fget-have" href="${issue}" target="_blank" rel="noopener">${esc(t('have'))}</a>`:`<a class="fget" href="${esc(f.path)}" download="${esc(fileName(f))}">${esc(t('get'))} · ${kb(f.size)}</a>`}${f.preview?`<img src="${esc(f.preview)}" alt="">`:''}</div>`;
   return box;
 }
