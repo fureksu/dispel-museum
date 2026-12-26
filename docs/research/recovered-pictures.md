@@ -39,3 +39,10 @@ Downloaded 2026-12-26. Placement: `scripts/import-website-recovered.py`.
 - `archives/e2/faq/faq.htm` - https://web.archive.org/web/20010127074500/http://www.e2soft.com:80/e2/html/content/frame/sub/sub3-1.htm
 - `archives/e2/shop/shop.htm` - https://web.archive.org/web/20010123221400/http://e2soft.com:80/e2/html/content/frame/sub/sub6.htm
 - `archives/ttime/disbuy.htm` - https://web.archive.org/web/20020106151706/http://www.ttime.com.tw/disbuy.htm
+- `archives/e2/games/games.htm` - https://web.archive.org/web/20010123215600/http://e2soft.com:80/e2/html/content/frame/sub/sub1.htm
+- `archives/english/shared/back.jpg` - cut from https://web.archive.org/web/20011120205548id_/http://www.e2soft.com:80/e2/english/dispel.psd
+- `archives/e2/event/beta3.htm` - https://web.archive.org/web/20001029021614/http://www.e2soft.com:80/event/beta3.htm
+- `archives/e2/company/history_2000.htm` - https://web.archive.org/web/20010918222857/http://www.e2soft.com:80/html2/kr/company/history_2000.html
+- `archives/e2/company/history_2001.htm` - https://web.archive.org/web/20010918222447/http://www.e2soft.com:80/html2/kr/company/history_2001.html
+- `archives/e2/games/games2001.htm` - https://web.archive.org/web/20010918222358/http://www.e2soft.com:80/html2/kr/games/
+- `archives/ttime/release/release.htm` - https://web.archive.org/web/20030104215351/http://www.ttime.com.tw:80/news&release/rc(e).htm

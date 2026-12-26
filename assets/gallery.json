@@ -597,7 +597,13 @@
     "Wayback Machine"
    ],
    "image": "archives/english/steel/game2-b.gif",
-   "thumb": "gallery/thumbs/recovered-e2-screenshot-2.webp"
+   "thumb": "gallery/thumbs/recovered-e2-screenshot-2.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "E2 Soft"
+    }
+   ]
   },
   {
    "id": "recovered-e2-screenshot-3",
@@ -613,7 +619,13 @@
     "Wayback Machine"
    ],
    "image": "archives/english/steel/game3-b.gif",
-   "thumb": "gallery/thumbs/recovered-e2-screenshot-3.webp"
+   "thumb": "gallery/thumbs/recovered-e2-screenshot-3.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "E2 Soft"
+    }
+   ]
   },
   {
    "id": "recovered-e2-screenshot-5",
@@ -629,7 +641,13 @@
     "Wayback Machine"
    ],
    "image": "archives/english/steel/game5-b.gif",
-   "thumb": "gallery/thumbs/recovered-e2-screenshot-5.webp"
+   "thumb": "gallery/thumbs/recovered-e2-screenshot-5.webp",
+   "alsoIn": [
+    {
+     "category": "prerelease",
+     "group": "E2 Soft"
+    }
+   ]
   },
   {
    "id": "recovered-e2-knight",

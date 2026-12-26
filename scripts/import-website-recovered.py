@@ -58,6 +58,7 @@ def main():
         items.append({'id': PREFIX + id_, 'category': 'website', 'group': group, 'title': title,
                       'sources': [site, 'Wayback Machine'],
                       'image': img.relative_to(ROOT).as_posix(), 'thumb': thumb.relative_to(ROOT).as_posix(),
+                      **({'alsoIn': [{'category': 'prerelease', 'group': 'E2 Soft'}]} if group == 'E2 Soft/Screenshots' else {}),
                       **({'pixelated': True} if small else {})})
     data = json.loads(JSON.read_text(encoding='utf-8'))
     old = [n for n, i in enumerate(data['items']) if i['id'].startswith(PREFIX)]

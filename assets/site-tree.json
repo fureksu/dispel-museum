@@ -583,6 +583,12 @@
     "title": "T-TIME promotion",
     "file": "disbuy-english.htm",
     "children": []
+   },
+   {
+    "path": "release/release.htm",
+    "title": "T-TIME release list",
+    "file": "release/release.htm",
+    "children": []
    }
   ]
  },
@@ -754,6 +760,36 @@
     "path": "patch/dispel patch 다운로드.htm",
     "title": "patch ver 1.31",
     "file": "dispel patch 다운로드.htm",
+    "children": []
+   },
+   {
+    "path": "event/beta3.htm",
+    "title": "Dispel Multi beta test",
+    "file": "beta3.htm",
+    "children": []
+   },
+   {
+    "path": "games/games.htm",
+    "title": "E2 Soft games",
+    "file": "games.htm",
+    "children": []
+   },
+   {
+    "path": "games/games2001.htm",
+    "title": "E2 Soft games 2001",
+    "file": "games2001.htm",
+    "children": []
+   },
+   {
+    "path": "company/history_2000.htm",
+    "title": "E2 Soft history 2000",
+    "file": "history_2000.htm",
+    "children": []
+   },
+   {
+    "path": "company/history_2001.htm",
+    "title": "E2 Soft history 2001",
+    "file": "history_2001.htm",
     "children": []
    },
    {

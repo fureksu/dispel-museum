@@ -23,6 +23,10 @@ Recovered from the Internet Archive (2026-12-26, addresses in [recovered-picture
 - E2 Soft English: popup pages `screen1`-`screen7.htm`, full-size pictures 2, 3 and 5.
 - E2 Soft 2001: local popup pages `steel1`-`steel7.htm` and `cha1`-`cha6.htm` (rebuilt in the original layout), character 1 in full size, and the original "System Info" heading.
 - T-TIME: promotion page `disbuy.htm`, converted to UTF-8; two of its pictures are lost.
+- E2 Soft English: the menu follows E2 Soft's own Photoshop design (`dispel.psd`). Its grey background (`shared/back.jpg`, lost) is cut from that file, and the menu pictures touch again. Broken apostrophes and copyright signs are corrected.
+- E2 Soft 2001: `games/games.htm` (list of E2 Soft games, saved 2001-01-23), added the same way as the two pages below.
+- E2 Soft 2001: `event/beta3.htm` (Dispel Multi beta test), `company/history_2000.htm`, `company/history_2001.htm` and `games/games2001.htm` (E2 Soft site of September 2001). The pictures and menus of the last three are lost: only the content is kept, without the login form, and picture headings are text.
+- T-TIME: `release/release.htm`, release list, originally in English; its title picture is lost and shown as text.
 - E2 Soft 2001: `faq/faq.htm` (Dispel FAQ, saved 2001-01-27) and `shop/shop.htm` (E2 Soft shop, saved 2001-01-23), two pages from the main E2 Soft site, converted to UTF-8 with all their pictures. English translation in `language.js`. Links to other pages go to the Internet Archive. Nothing on the original Dispel site links to them; `scripts/build-tree.py` adds them to the site contents.
 - T-TIME: `disbuy-english.htm`, a museum translation of the promotion page. The English T-TIME page opens it; the Chinese page opens the original.
 - Popup pages whose picture is lost show the thumbnail and a museum note.
