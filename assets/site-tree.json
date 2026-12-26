@@ -579,9 +579,9 @@
   "file": "english.html",
   "children": [
    {
-    "path": "index.html",
-    "title": "神鬼戰將",
-    "file": "index.html",
+    "path": "disbuy-english.htm",
+    "title": "T-TIME promotion",
+    "file": "disbuy-english.htm",
     "children": []
    }
   ]
@@ -618,7 +618,7 @@
   ]
  },
  "e2": {
-  "path": "homepage/Homepageofdispel.htm",
+  "path": "homepage/Home page of dispel.htm",
   "title": "Home page of dispel",
   "file": "Home page of dispel.htm",
   "children": [
@@ -629,25 +629,25 @@
     "children": []
    },
    {
-    "path": "story of dispel 0/story of dispel.htm",
+    "path": "story of dispel 0/story of dispel.htm?langsite=8",
     "title": "story of dispel 1",
     "file": "story of dispel.htm",
     "children": []
    },
    {
-    "path": "story of dispel 1/story of dispel.htm",
+    "path": "story of dispel 1/story of dispel.htm?langsite=8",
     "title": "story of dispel 2",
     "file": "story of dispel.htm",
     "children": []
    },
    {
-    "path": "story of dispel 2/story of dispel.htm",
+    "path": "story of dispel 2/story of dispel.htm?langsite=8",
     "title": "story of dispel 3",
     "file": "story of dispel.htm",
     "children": []
    },
    {
-    "path": "story of dispel 3/story of dispel.htm",
+    "path": "story of dispel 3/story of dispel.htm?langsite=8",
     "title": "story of dispel 4",
     "file": "story of dispel.htm",
     "children": []
@@ -656,13 +656,93 @@
     "path": "char/dispel characters.htm",
     "title": "dispel characters",
     "file": "dispel characters.htm",
-    "children": []
+    "children": [
+     {
+      "path": "char/cha1.htm",
+      "title": "character1",
+      "file": "cha1.htm",
+      "children": []
+     },
+     {
+      "path": "char/cha2.htm",
+      "title": "character2",
+      "file": "cha2.htm",
+      "children": []
+     },
+     {
+      "path": "char/cha3.htm",
+      "title": "character3",
+      "file": "cha3.htm",
+      "children": []
+     },
+     {
+      "path": "char/cha4.htm",
+      "title": "character4",
+      "file": "cha4.htm",
+      "children": []
+     },
+     {
+      "path": "char/cha5.htm",
+      "title": "character5",
+      "file": "cha5.htm",
+      "children": []
+     },
+     {
+      "path": "char/cha6.htm",
+      "title": "character6",
+      "file": "cha6.htm",
+      "children": []
+     }
+    ]
    },
    {
     "path": "screenshot/screen shot of dispel.htm",
     "title": "screen shot of dispel",
     "file": "screen shot of dispel.htm",
-    "children": []
+    "children": [
+     {
+      "path": "screenshot/steel1.htm",
+      "title": "스틸 이미지1",
+      "file": "steel1.htm",
+      "children": []
+     },
+     {
+      "path": "screenshot/steel2.htm",
+      "title": "스틸 이미지2",
+      "file": "steel2.htm",
+      "children": []
+     },
+     {
+      "path": "screenshot/steel3.htm",
+      "title": "스틸 이미지3",
+      "file": "steel3.htm",
+      "children": []
+     },
+     {
+      "path": "screenshot/steel4.htm",
+      "title": "스틸 이미지4",
+      "file": "steel4.htm",
+      "children": []
+     },
+     {
+      "path": "screenshot/steel5.htm",
+      "title": "스틸 이미지5",
+      "file": "steel5.htm",
+      "children": []
+     },
+     {
+      "path": "screenshot/steel6.htm",
+      "title": "스틸 이미지6",
+      "file": "steel6.htm",
+      "children": []
+     },
+     {
+      "path": "screenshot/steel7.htm",
+      "title": "스틸 이미지7",
+      "file": "steel7.htm",
+      "children": []
+     }
+    ]
    },
    {
     "path": "system/system.htm",
@@ -674,6 +754,18 @@
     "path": "patch/dispel patch 다운로드.htm",
     "title": "patch ver 1.31",
     "file": "dispel patch 다운로드.htm",
+    "children": []
+   },
+   {
+    "path": "faq/faq.htm",
+    "title": "Dispel FAQ",
+    "file": "faq.htm",
+    "children": []
+   },
+   {
+    "path": "shop/shop.htm",
+    "title": "E2 Soft shop",
+    "file": "shop.htm",
     "children": []
    }
   ]

@@ -16,4 +16,16 @@ Later museum changes (2026-11):
 - Abalon Studio: the language and resolution links were removed from the bottom of the left menu frames (`f_left.htm` and the four `right_frame.htm` pages, English and Korean). They are now two buttons at the top right of the header frame, styled like the Language / Appearance buttons of Abalon · Early Archive. They are added by `archives/abalonet/header-controls.js`, loaded from both `f_top.htm` files; the `main.htm` pages accept the resolution message from the header frame.
 - Added `news.html`, the Korean interface language, the site content tree (`assets/site-tree.json`, `scripts/build-tree.py`), per-site icons in `assets/`, and the Classic, Win-98 and Win-XP window styles.
 
-Restoration gaps described by the original projects remain, including missing English archive popup pages and the T-TIME D12 image. The historic websites may contain external links and downloads. The museum viewer tracks supported Abalon main and nested game-content routes. The English Dispel story route and refresh were checked in a browser. A gallery popup could not be verified through the available browser interface; other popup and nested routes remain unverified.
+Recovered from the Internet Archive (2026-12-26, addresses in [recovered-pictures.md](research/recovered-pictures.md)):
+
+- Dispel RPG PRV: complete `download/shereg.zip` and `download/yam.zip` (the programs were missing), and the 8 original icons on `magia4.html`.
+- Abalon Studio: corrected path of the Colosseum picture in both `dispel/features.htm` pages.
+- E2 Soft English: popup pages `screen1`-`screen7.htm`, full-size pictures 2, 3 and 5.
+- E2 Soft 2001: local popup pages `steel1`-`steel7.htm` and `cha1`-`cha6.htm` (rebuilt in the original layout), character 1 in full size, and the original "System Info" heading.
+- T-TIME: promotion page `disbuy.htm`, converted to UTF-8; two of its pictures are lost.
+- E2 Soft 2001: `faq/faq.htm` (Dispel FAQ, saved 2001-01-27) and `shop/shop.htm` (E2 Soft shop, saved 2001-01-23), two pages from the main E2 Soft site, converted to UTF-8 with all their pictures. English translation in `language.js`. Links to other pages go to the Internet Archive. Nothing on the original Dispel site links to them; `scripts/build-tree.py` adds them to the site contents.
+- T-TIME: `disbuy-english.htm`, a museum translation of the promotion page. The English T-TIME page opens it; the Chinese page opens the original.
+- Popup pages whose picture is lost show the thumbnail and a museum note.
+- Other recovered pictures are only in the Gallery (`scripts/import-website-recovered.py`).
+
+Restoration gaps described by the original projects remain, including four full-size E2 Soft screenshots and the T-TIME D12 image. The historic websites may contain external links and downloads. The museum viewer tracks supported Abalon main and nested game-content routes. The English Dispel story route and refresh were checked in a browser. A gallery popup could not be verified through the available browser interface; other popup and nested routes remain unverified.

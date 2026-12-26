@@ -584,6 +584,299 @@
    "thumb": "gallery/thumbs/website-ttime-d-02-1024.webp"
   },
   {
+   "id": "recovered-e2-screenshot-2",
+   "category": "website",
+   "group": "E2 Soft/Screenshots",
+   "title": {
+    "pl": "Zrzut ekranu 2, pełny rozmiar",
+    "en": "Screenshot 2, full size",
+    "ko": "스크린샷 2, 원본 크기"
+   },
+   "sources": [
+    "E2 Soft",
+    "Wayback Machine"
+   ],
+   "image": "archives/english/steel/game2-b.gif",
+   "thumb": "gallery/thumbs/recovered-e2-screenshot-2.webp"
+  },
+  {
+   "id": "recovered-e2-screenshot-3",
+   "category": "website",
+   "group": "E2 Soft/Screenshots",
+   "title": {
+    "pl": "Zrzut ekranu 3, pełny rozmiar",
+    "en": "Screenshot 3, full size",
+    "ko": "스크린샷 3, 원본 크기"
+   },
+   "sources": [
+    "E2 Soft",
+    "Wayback Machine"
+   ],
+   "image": "archives/english/steel/game3-b.gif",
+   "thumb": "gallery/thumbs/recovered-e2-screenshot-3.webp"
+  },
+  {
+   "id": "recovered-e2-screenshot-5",
+   "category": "website",
+   "group": "E2 Soft/Screenshots",
+   "title": {
+    "pl": "Zrzut ekranu 5, pełny rozmiar",
+    "en": "Screenshot 5, full size",
+    "ko": "스크린샷 5, 원본 크기"
+   },
+   "sources": [
+    "E2 Soft",
+    "Wayback Machine"
+   ],
+   "image": "archives/english/steel/game5-b.gif",
+   "thumb": "gallery/thumbs/recovered-e2-screenshot-5.webp"
+  },
+  {
+   "id": "recovered-e2-knight",
+   "category": "website",
+   "group": "E2 Soft/Characters",
+   "title": {
+    "pl": "Rycerz",
+    "en": "Knight",
+    "ko": "기사"
+   },
+   "sources": [
+    "E2 Soft",
+    "Wayback Machine"
+   ],
+   "image": "archives/e2/char/kisa-b01.jpg",
+   "thumb": "gallery/thumbs/recovered-e2-knight.webp"
+  },
+  {
+   "id": "recovered-e2-box",
+   "category": "website",
+   "group": "E2 Soft/Box",
+   "title": {
+    "pl": "Pudełko, wydanie koreańskie",
+    "en": "Box, Korean release",
+    "ko": "한국어판 패키지"
+   },
+   "sources": [
+    "E2 Soft",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/e2soft-images-dispel2.jpg",
+   "thumb": "gallery/thumbs/recovered-e2-box.webp"
+  },
+  {
+   "id": "recovered-e2-box-shop",
+   "category": "website",
+   "group": "E2 Soft/Box",
+   "title": {
+    "pl": "Pudełko, sklep E2 Soft",
+    "en": "Box, E2 Soft shop",
+    "ko": "패키지, E2 Soft 쇼핑몰"
+   },
+   "sources": [
+    "E2 Soft",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/e2soft-shop-dispel2.jpg",
+   "thumb": "gallery/thumbs/recovered-e2-box-shop.webp",
+   "pixelated": true
+  },
+  {
+   "id": "recovered-e2-design",
+   "category": "website",
+   "group": "E2 Soft/Site graphics",
+   "title": {
+    "pl": "Projekt strony angielskiej (plik Photoshopa)",
+    "en": "Design of the English site (Photoshop file)",
+    "ko": "영문 사이트 디자인 (포토샵 파일)"
+   },
+   "sources": [
+    "E2 Soft",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/e2soft-english-dispel-psd.png",
+   "thumb": "gallery/thumbs/recovered-e2-design.webp"
+  },
+  {
+   "id": "recovered-e2-logo-homepage",
+   "category": "website",
+   "group": "E2 Soft/Site graphics",
+   "title": {
+    "pl": "Baner „Strona domowa Dispel”",
+    "en": "Banner \"Dispel homepage\"",
+    "ko": "배너 \"디스펠 홈페이지\""
+   },
+   "sources": [
+    "E2 Soft",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/e2soft-right-dispel.gif",
+   "thumb": "gallery/thumbs/recovered-e2-logo-homepage.webp"
+  },
+  {
+   "id": "recovered-e2-logo",
+   "category": "website",
+   "group": "E2 Soft/Site graphics",
+   "title": {
+    "pl": "Baner Dispel",
+    "en": "Dispel banner",
+    "ko": "디스펠 배너"
+   },
+   "sources": [
+    "E2 Soft",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/e2soft-left-dispel.gif",
+   "thumb": "gallery/thumbs/recovered-e2-logo.webp"
+  },
+  {
+   "id": "recovered-e2-icon",
+   "category": "website",
+   "group": "E2 Soft/Site graphics",
+   "title": {
+    "pl": "Ikona gry",
+    "en": "Game icon",
+    "ko": "게임 아이콘"
+   },
+   "sources": [
+    "E2 Soft",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/e2soft-con1-dispel.gif",
+   "thumb": "gallery/thumbs/recovered-e2-icon.webp",
+   "pixelated": true
+  },
+  {
+   "id": "recovered-e2-title-2",
+   "category": "website",
+   "group": "E2 Soft/Site graphics",
+   "title": {
+    "pl": "Nagłówek",
+    "en": "Heading",
+    "ko": "제목"
+   },
+   "sources": [
+    "E2 Soft",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/e2soft-con3-dispelt.gif",
+   "thumb": "gallery/thumbs/recovered-e2-title-2.webp"
+  },
+  {
+   "id": "recovered-ttime-box",
+   "category": "website",
+   "group": "T-TIME Dispel/Box",
+   "title": {
+    "pl": "Pudełko, wydanie tajwańskie",
+    "en": "Box, Taiwanese release",
+    "ko": "대만판 패키지"
+   },
+   "sources": [
+    "T-TIME",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/ttime-big-dispel.gif",
+   "thumb": "gallery/thumbs/recovered-ttime-box.webp"
+  },
+  {
+   "id": "recovered-ttime-box-purple",
+   "category": "website",
+   "group": "T-TIME Dispel/Box",
+   "title": {
+    "pl": "Pudełko, fioletowe tło",
+    "en": "Box, purple background",
+    "ko": "패키지 (보라색 배경)"
+   },
+   "sources": [
+    "T-TIME",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/ttime-rpg-dispel.jpg",
+   "thumb": "gallery/thumbs/recovered-ttime-box-purple.webp"
+  },
+  {
+   "id": "recovered-ttime-box-news",
+   "category": "website",
+   "group": "T-TIME Dispel/Box",
+   "title": {
+    "pl": "Pudełko, strona z wiadomościami",
+    "en": "Box, news page",
+    "ko": "패키지 (뉴스 페이지)"
+   },
+   "sources": [
+    "T-TIME",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/ttime-news-release-dispelbox.jpg",
+   "thumb": "gallery/thumbs/recovered-ttime-box-news.webp",
+   "pixelated": true
+  },
+  {
+   "id": "recovered-ttime-box-small",
+   "category": "website",
+   "group": "T-TIME Dispel/Box",
+   "title": {
+    "pl": "Pudełko, miniatura",
+    "en": "Box, small picture",
+    "ko": "패키지 (작은 그림)"
+   },
+   "sources": [
+    "T-TIME",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/ttime-small-dispel.gif",
+   "thumb": "gallery/thumbs/recovered-ttime-box-small.webp",
+   "pixelated": true
+  },
+  {
+   "id": "recovered-ttime-logo",
+   "category": "website",
+   "group": "T-TIME Dispel/Logos",
+   "title": {
+    "pl": "Logo 1",
+    "en": "Logo 1",
+    "ko": "로고 1"
+   },
+   "sources": [
+    "T-TIME",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/ttime-hotgame-dis.jpg",
+   "thumb": "gallery/thumbs/recovered-ttime-logo.webp"
+  },
+  {
+   "id": "recovered-ttime-logo-2",
+   "category": "website",
+   "group": "T-TIME Dispel/Logos",
+   "title": {
+    "pl": "Logo 2",
+    "en": "Logo 2",
+    "ko": "로고 2"
+   },
+   "sources": [
+    "T-TIME",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/ttime-hotgame-dis.gif",
+   "thumb": "gallery/thumbs/recovered-ttime-logo-2.webp",
+   "pixelated": true
+  },
+  {
+   "id": "recovered-abalon-game-school",
+   "category": "website",
+   "group": "Abalon Studio/Link banners",
+   "title": {
+    "pl": "Baner szkoły tworzenia gier",
+    "en": "Game school banner",
+    "ko": "게임스쿨 배너"
+   },
+   "sources": [
+    "Abalon Studio",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/abalonet-link-kgca.gif",
+   "thumb": "gallery/thumbs/recovered-abalon-game-school.webp"
+  },
+  {
    "id": "artwork-spanish-cd-credits-01",
    "category": "artwork",
    "group": "Dispel Spanish CD",

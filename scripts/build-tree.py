@@ -107,4 +107,13 @@ for sid,entry in entries():
             for k in n['children']:nosym(k)
         nosym(home)
         home['children'][1:1]=story
+        # E2 Soft pages from outside the Dispel site: nothing links to them, so they are listed here
+        for title,path in (('Dispel FAQ','faq/faq.htm'),('E2 Soft shop','shop/shop.htm')):
+            assert os.path.isfile(os.path.join(ARC,sid,path)),path
+            home['children'].append({'path':path,'title':title,'file':os.path.basename(path),'children':[]})
+    if sid=='ttime':
+        # Each page once: the Chinese originals (index.html, disbuy.htm) open with the language button.
+        # The promotion page opens in a script pop-up, which the link search does not see.
+        page=lambda title,path:{'path':path,'title':title,'file':path,'children':[]}
+        home=out[sid];home['children']=[page('T-TIME promotion','disbuy-english.htm')]
 json.dump(out,open(os.path.join(ROOT,'assets','site-tree.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)

@@ -1,0 +1,41 @@
+# Recovered pictures: Wayback addresses
+
+Downloaded 2026-12-26. Placement: `scripts/import-website-recovered.py`.
+
+- `abalonet-link-kgca.gif` - https://web.archive.org/web/20010705184119id_/http://www.abalonet.com:80/img/link/kgca.gif
+- `ttime-news-release-dispelbox.jpg` - https://web.archive.org/web/20010827230419id_/http://ttime.com.tw:80/news&release/dispelbox.jpg
+- `ttime-hotgame-dis.gif` - https://web.archive.org/web/20020811170851id_/http://ttime.com.tw:80/news&release/hotgame/dis.gif
+- `ttime-hotgame-dis.jpg` - https://web.archive.org/web/20030125230802id_/http://ttime.com.tw:80/news&release/hotgame/dis.jpg
+- `ttime-big-dispel.gif` - https://web.archive.org/web/20030107114437id_/http://ttime.com.tw:80/products/big/dispel.gif
+- `ttime-rpg-dispel.jpg` - https://web.archive.org/web/20021207150410id_/http://ttime.com.tw:80/products/rpg/dispel.jpg
+- `ttime-small-dispel.gif` - https://web.archive.org/web/20030108030556id_/http://ttime.com.tw:80/products/small/dispel.gif
+- `e2soft-english-dispel.psd` - https://web.archive.org/web/20011120205548id_/http://www.e2soft.com:80/e2/english/dispel.psd
+- `e2soft-con1-dispel.gif` - https://web.archive.org/web/20020224104501id_/http://e2soft.com:80/e2/image/content/con1/dispel.gif
+- `e2soft-con1-dispeltitle.gif` - https://web.archive.org/web/20011224051912id_/http://e2soft.com:80/e2/image/content/con1/dispeltitle.gif
+- `e2soft-con3-dispelinvert.gif` - https://web.archive.org/web/20020223182159id_/http://e2soft.com:80/e2/image/content/con3/dispelinvert.gif
+- `e2soft-con3-dispelt.gif` - https://web.archive.org/web/20010904060106id_/http://e2soft.com:80/e2/image/content/con3/dispelt.gif
+- `e2soft-con3-godispel.gif` - https://web.archive.org/web/20020223192319id_/http://e2soft.com:80/e2/image/content/con3/godispel.gif
+- `e2soft-right-dispel.gif` - https://web.archive.org/web/20010805160909id_/http://e2soft.com:80/e2/image/main/bot/right/dispel.gif
+- `e2soft-shop-dispel2.jpg` - https://web.archive.org/web/20011209173641id_/http://e2soft.com:80/e2/image/shop/dispel2.jpg
+- `e2soft-shop-dispelt.gif` - https://web.archive.org/web/20011209174000id_/http://e2soft.com:80/e2/image/shop/dispelt.gif
+- `e2soft-left-dispel.gif` - https://web.archive.org/web/20020112201916id_/http://e2soft.com:80/e2/image/sub/left/dispel.gif
+- `e2soft-images-dispel2.jpg` - https://web.archive.org/web/20010806111915id_/http://e2soft.com:80/images/dispel2.jpg
+- `e2soft-characterbig-kisa-b01.jpg` - https://web.archive.org/web/20030705050643id_/http://ns.e2soft.com:80/dispel/img/characterbig/kisa-b01.jpg
+- `e2soft-icon-systeminfo.gif` - https://web.archive.org/web/20030308045752id_/http://ns.e2soft.com:80/dispel/img/icon/systeminfo.gif
+- `e2soft-steelbig-game2-b.gif` - https://web.archive.org/web/20030705075303id_/http://ns.e2soft.com:80/dispel/img/steelbig/game2-b.gif
+- `e2soft-steelbig-game3-b.gif` - https://web.archive.org/web/20030705082324id_/http://ns.e2soft.com:80/dispel/img/steelbig/game3-b.gif
+- `e2soft-steelbig-game5-b.gif` - https://web.archive.org/web/20030705090248id_/http://ns.e2soft.com:80/dispel/img/steelbig/game5-b.gif
+- `free-magia4-efreeta.gif` - https://web.archive.org/web/20070120074041id_/http://free.of.pl:80/d/dispel/czary/magia4/efreeta.gif
+- `free-magia4-melowa.gif` - https://web.archive.org/web/20070120115330id_/http://free.of.pl:80/d/dispel/czary/magia4/melowa.gif
+- `free-magia4-obietnica.gif` - https://web.archive.org/web/20070120115854id_/http://free.of.pl:80/d/dispel/czary/magia4/obietnica.gif
+- `free-magia4-smutek.gif` - https://web.archive.org/web/20070120115340id_/http://free.of.pl:80/d/dispel/czary/magia4/smutek.gif
+- `free-magia4-stepniecie.gif` - https://web.archive.org/web/20070120074327id_/http://free.of.pl:80/d/dispel/czary/magia4/stepniecie.gif
+- `free-magia4-szpon.gif` - https://web.archive.org/web/20070120115250id_/http://free.of.pl:80/d/dispel/czary/magia4/szpon.gif
+- `free-magia4-taniec.gif` - https://web.archive.org/web/20070120115351id_/http://free.of.pl:80/d/dispel/czary/magia4/taniec.gif
+- `free-magia4-zyczenie.gif` - https://web.archive.org/web/20070120115640id_/http://free.of.pl:80/d/dispel/czary/magia4/zyczenie.gif
+
+## Pages added 2026-12-26
+
+- `archives/e2/faq/faq.htm` - https://web.archive.org/web/20010127074500/http://www.e2soft.com:80/e2/html/content/frame/sub/sub3-1.htm
+- `archives/e2/shop/shop.htm` - https://web.archive.org/web/20010123221400/http://e2soft.com:80/e2/html/content/frame/sub/sub6.htm
+- `archives/ttime/disbuy.htm` - https://web.archive.org/web/20020106151706/http://www.ttime.com.tw/disbuy.htm
