@@ -17,3 +17,14 @@ window.museumSkin=theme=>{
 };
 (()=>{let theme='win98';try{let saved=localStorage.getItem('dispel-museum-theme');if(saved==='classic')saved='archival'; // its name until 2026-12-24
   if(['archival','win98','xp'].includes(saved))theme=saved}catch{}museumSkin(theme)})();
+// Size of the main window on this page in the Windows looks, saved by window-size.js: {max, w, h, x, y}. Used by style.css.
+window.museumWindow={
+  key:'dispel-museum-window-'+(location.pathname.split('/').pop()||'index.html').replace('.html',''),
+  read(){try{return JSON.parse(localStorage.getItem(this.key))||{}}catch{return {}}},
+  apply(state){
+    const root=document.documentElement,sized=state.w>0&&state.h>0;
+    root.classList.toggle('win-max',!!state.max);root.classList.toggle('win-sized',sized);
+    for(const k of 'whxy')sized?root.style.setProperty('--win-'+k,(Number(state[k])||0)+'px'):root.style.removeProperty('--win-'+k);
+  }
+};
+museumWindow.apply(museumWindow.read());

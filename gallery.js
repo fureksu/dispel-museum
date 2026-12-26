@@ -2,9 +2,9 @@
 // Relies on globals from app.js: lang, $, escapeHTML.
 (()=>{
 const G={
-pl:{title:'Galeria',all:'Cała galeria',search:'Szukaj w galerii…',hasTr:'Z tłumaczeniem',anyTr:'Tłumaczenie: dowolne',items:'obiektów',empty:'Brak obiektów dla tych filtrów.',loadError:'Nie udało się wczytać galerii.',treeLabel:'Kategorie',close:'Zamknij',prev:'Poprzedni',next:'Następny',zoomIn:'Powiększ',zoomOut:'Pomniejsz',modeScan:'Oryginał',modeTr:'Tłumaczenie',modeBoth:'Obok siebie',noTr:'Brak tłumaczenia dla tego skanu.',fallback:'Brak tłumaczenia w tym języku - pokazano:',trLang:'Tłumaczenie',untitled:'Bez tytułu',issue:'nr',pageWord:'strona',source:'Źródło',resize:'Zmień wysokość okna',statusNote:'Galeria materiałów archiwalnych z miejscami ich pierwotnej publikacji i zweryfikowanymi źródłami.',descOrig:'Oryginał',descTr:'Tłumaczenie',expand:'Rozwiń okno na cały ekran',collapse:'Zwiń okno'},
-en:{title:'Gallery',all:'Entire gallery',search:'Search the gallery…',hasTr:'Translated into',anyTr:'Translation: any',items:'items',empty:'No items match these filters.',loadError:'Could not load the gallery.',treeLabel:'Categories',close:'Close',prev:'Previous',next:'Next',zoomIn:'Zoom in',zoomOut:'Zoom out',modeScan:'Original',modeTr:'Translation',modeBoth:'Side by side',noTr:'No translation for this scan.',fallback:'No translation in this language - showing:',trLang:'Translation',untitled:'Untitled',issue:'issue',pageWord:'page',source:'Source',resize:'Resize window height',statusNote:'A gallery of archival assets, each shown with its original place of publication and a verified source.',descOrig:'Original',descTr:'Translation',expand:'Expand to full screen',collapse:'Collapse window'},
-ko:{title:'갤러리',all:'전체 갤러리',search:'갤러리 검색…',hasTr:'번역 언어',anyTr:'번역: 전체',items:'개',empty:'조건에 맞는 항목이 없습니다.',loadError:'갤러리를 불러오지 못했습니다.',treeLabel:'카테고리',close:'닫기',prev:'이전',next:'다음',zoomIn:'확대',zoomOut:'축소',modeScan:'원본',modeTr:'번역',modeBoth:'나란히 보기',noTr:'이 스캔의 번역이 없습니다.',fallback:'이 언어의 번역이 없어 다음을 표시합니다:',trLang:'번역',untitled:'제목 없음',issue:'호',pageWord:'페이지',source:'출처',resize:'창 높이 조절',statusNote:'원래 게시된 곳과 검증된 출처를 함께 보여 주는 아카이브 자료 갤러리입니다.',descOrig:'원문',descTr:'번역',expand:'전체 화면으로 확대',collapse:'창 축소'}
+pl:{title:'Galeria',all:'Cała galeria',search:'Szukaj w galerii…',hasTr:'Z tłumaczeniem',anyTr:'Tłumaczenie: dowolne',items:'obiektów',empty:'Brak obiektów dla tych filtrów.',loadError:'Nie udało się wczytać galerii.',treeLabel:'Kategorie',close:'Zamknij',prev:'Poprzedni',next:'Następny',zoomIn:'Powiększ',zoomOut:'Pomniejsz',modeScan:'Oryginał',modeTr:'Tłumaczenie',modeBoth:'Obok siebie',noTr:'Brak tłumaczenia dla tego skanu.',fallback:'Brak tłumaczenia w tym języku - pokazano:',trLang:'Tłumaczenie',untitled:'Bez tytułu',issue:'nr',pageWord:'strona',source:'Źródło',statusNote:'Galeria materiałów archiwalnych z miejscami ich pierwotnej publikacji i zweryfikowanymi źródłami.',descOrig:'Oryginał',descTr:'Tłumaczenie',expand:'Rozwiń okno na cały ekran',collapse:'Zwiń okno'},
+en:{title:'Gallery',all:'Entire gallery',search:'Search the gallery…',hasTr:'Translated into',anyTr:'Translation: any',items:'items',empty:'No items match these filters.',loadError:'Could not load the gallery.',treeLabel:'Categories',close:'Close',prev:'Previous',next:'Next',zoomIn:'Zoom in',zoomOut:'Zoom out',modeScan:'Original',modeTr:'Translation',modeBoth:'Side by side',noTr:'No translation for this scan.',fallback:'No translation in this language - showing:',trLang:'Translation',untitled:'Untitled',issue:'issue',pageWord:'page',source:'Source',statusNote:'A gallery of archival assets, each shown with its original place of publication and a verified source.',descOrig:'Original',descTr:'Translation',expand:'Expand to full screen',collapse:'Collapse window'},
+ko:{title:'갤러리',all:'전체 갤러리',search:'갤러리 검색…',hasTr:'번역 언어',anyTr:'번역: 전체',items:'개',empty:'조건에 맞는 항목이 없습니다.',loadError:'갤러리를 불러오지 못했습니다.',treeLabel:'카테고리',close:'닫기',prev:'이전',next:'다음',zoomIn:'확대',zoomOut:'축소',modeScan:'원본',modeTr:'번역',modeBoth:'나란히 보기',noTr:'이 스캔의 번역이 없습니다.',fallback:'이 언어의 번역이 없어 다음을 표시합니다:',trLang:'번역',untitled:'제목 없음',issue:'호',pageWord:'페이지',source:'출처',statusNote:'원래 게시된 곳과 검증된 출처를 함께 보여 주는 아카이브 자료 갤러리입니다.',descOrig:'원문',descTr:'번역',expand:'전체 화면으로 확대',collapse:'창 축소'}
 };
 const g=k=>(G[lang]||G.en)[k]??G.en[k];
 const pick=v=>typeof v==='string'?v:(v&&(v[lang]||v.en||v.pl))||'';
@@ -179,21 +179,6 @@ async function showItem(){
   box.scrollTop=0;const sc=$('#gv-scan .gv-imgs');if(sc)sc.scrollTop=0;
 }
 
-// Resize the gallery window by dragging its bottom edge (double-click resets; Up/Down keys work too).
-(()=>{
-  const win=$('.gallery-window'),bar=$('#gresize'),KEY='dispel-museum-gallery-height',MIN=320,MAX=2400;
-  const clamp=h=>Math.min(MAX,Math.max(MIN,Math.round(h)));
-  const apply=h=>{win.style.height=clamp(h)+'px';win.style.minHeight='0'};
-  const save=()=>{try{localStorage.setItem(KEY,String(parseInt(win.style.height)))}catch{}};
-  try{const h=Number(localStorage.getItem(KEY));if(h)apply(h)}catch{}
-  let startY=0,startH=0,drag=false;
-  bar.addEventListener('pointerdown',e=>{e.preventDefault();drag=true;startY=e.clientY;startH=win.getBoundingClientRect().height;try{bar.setPointerCapture(e.pointerId)}catch{}});
-  bar.addEventListener('pointermove',e=>{if(drag)apply(startH+e.clientY-startY)});
-  const end=()=>{if(drag){drag=false;save()}};
-  bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end);
-  bar.addEventListener('dblclick',()=>{win.style.height='';win.style.minHeight='';try{localStorage.removeItem(KEY)}catch{}});
-  bar.addEventListener('keydown',e=>{if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;e.preventDefault();apply(win.getBoundingClientRect().height+(e.key==='ArrowDown'?30:-30));save()});
-})();
 $('#gv-close').addEventListener('click',closeViewer);
 $('#gallery-close').addEventListener('click',()=>{location.href='index.html'});
 $('#gv-expand').addEventListener('click',()=>setExpanded(!$('#gviewer').classList.contains('gv-expanded')));

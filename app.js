@@ -98,12 +98,12 @@ matchMedia('(max-width:750px)').addEventListener('change',render);
 (()=>{
   const win=$('#collection');if(!win)return;
   const closeBtn=win.querySelector('.window-title .info-window-buttons button:last-child');if(!closeBtn)return;
-  const mq=matchMedia('(max-width:750px)'),task=$('.task-active'),bar=closeBtn.parentElement;
+  const mq=matchMedia('(max-width:750px)'),task=$('.task-active');
   const setClosed=on=>{win.hidden=on;document.body.classList.toggle('museum-closed',on);if(task)task.setAttribute('aria-pressed',String(!on))};
   const sync=()=>{
     closeBtn.disabled=!mq.matches;closeBtn.tabIndex=mq.matches?0:-1;
     closeBtn.setAttribute('aria-label',text().close);
-    mq.matches?bar.removeAttribute('aria-hidden'):bar.setAttribute('aria-hidden','true');
+    mq.matches?closeBtn.removeAttribute('aria-hidden'):closeBtn.setAttribute('aria-hidden','true');
     if(!mq.matches)setClosed(false);
   };
   closeBtn.addEventListener('click',()=>{if(mq.matches)setClosed(true)});

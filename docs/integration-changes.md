@@ -16,6 +16,8 @@ Later museum changes (2026-11):
 - Abalon Studio: the language and resolution links were removed from the bottom of the left menu frames (`f_left.htm` and the four `right_frame.htm` pages, English and Korean). They are now two buttons at the top right of the header frame, styled like the Language / Appearance buttons of Abalon · Early Archive. They are added by `archives/abalonet/header-controls.js`, loaded from both `f_top.htm` files; the `main.htm` pages accept the resolution message from the header frame.
 - Added `news.html`, the Korean interface language, the site content tree (`assets/site-tree.json`, `scripts/build-tree.py`), per-site icons in `assets/`, and the Classic, Win-98 and Win-XP window styles.
 
+Main windows (2026-12-26): in the Win-98 and Win-XP looks the main window of every page (class `main-window`) can be maximized (button or double-click on the title bar) and resized by its edges and corners (`window-size.js`). The size is saved per page as `dispel-museum-window-<page>`; `theme.js` applies it before the first paint. On phones it can only be maximized.
+
 Recovered from the Internet Archive (2026-12-26, addresses in [recovered-pictures.md](research/recovered-pictures.md)):
 
 - Dispel RPG PRV: complete `download/shereg.zip` and `download/yam.zip` (the programs were missing), and the 8 original icons on `magia4.html`.

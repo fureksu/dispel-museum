@@ -259,8 +259,6 @@ html[data-theme=xp] .taskbar .lang button[aria-pressed=true]{background:linear-g
 /* Gallery: explorer window */
 .gallery-col{min-width:0}
 .gallery-window{position:relative}
-.gresize{position:absolute;left:0;right:0;bottom:-4px;height:10px;cursor:ns-resize;touch-action:none;z-index:3}
-.gresize:focus-visible{outline:2px dotted #fff;outline-offset:-3px}
 /* Default: fill the viewport between the top padding (38) and the taskbar area (32 + 48), so the page does not scroll */
 .gallery-window{display:flex;flex-direction:column;height:calc(100dvh - 118px);min-height:480px}
 .gbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:5px;border-bottom:1px solid #888}
@@ -366,7 +364,6 @@ html[data-theme=xp] .gbtn{border:1px solid #003c74;border-radius:3px;background:
 .gallery-window .gbody{flex:none;display:block;min-height:0}
 .gallery-window .gtree{max-height:190px;margin-bottom:4px}
 .gallery-window .ggrid{overflow:visible;min-height:160px}
-.gresize{display:none}
 }
 /* Phones, start page: with the Dispel Museum window closed the desktop icons are shown big. */
 @media(max-width:750px){
@@ -462,3 +459,49 @@ body:not(.theatre-mode) .screen-content:not(.zoom-120) iframe{height:70dvh}
 .picker-own::before{content:'';position:absolute;left:4px;right:4px;top:-5px;border-top:1px solid #808080;pointer-events:none}
 /* Parts of the Archiwalny look (archive.css, site-bar.js) */
 .site-bar,.page-title,.card-top,.card-desc,.card-foot{display:none}
+/* The main window of every page can be maximized and resized (window-size.js). The state is on <html>, set by theme.js before the first paint. */
+/* The maximize and restore symbols are drawn, not typed: the thin letter □ looked grey on some screens. */
+.win-max-btn,#info-maximize,#tree-maximize{position:relative;cursor:pointer;font-size:0!important}
+.win-max-btn::before,#info-maximize::before,#tree-maximize::before,html.win-max .win-max-btn::after,.info-maximized button[id$=-maximize]::after{content:"";position:absolute;box-sizing:border-box;border:1px solid;border-top-width:2px}
+.win-max-btn::before,#info-maximize::before,#tree-maximize::before{left:4px;top:3px;width:10px;height:10px}
+html[data-theme=xp] :is(.win-max-btn,#info-maximize,#tree-maximize)::before{left:4px;top:4px;width:11px;height:11px}
+html.win-max .win-max-btn.win-max-btn::before,.info-maximized button[id$=-maximize]::before{left:7px!important;top:3px!important;width:8px!important;height:7px!important;clip-path:polygon(0 0,100% 0,100% 100%,calc(100% - 2px) 100%,calc(100% - 2px) 3px,0 3px)}
+html.win-max .win-max-btn::after,.info-maximized button[id$=-maximize]::after{left:4px;top:7px;width:8px;height:7px}
+.main-window{position:relative}
+.main-window>.window-title{user-select:none}
+.win-edge,.win-grip{display:none}
+@media(min-width:751px){
+html:not(.blog-page) .main-window{overflow:visible}
+.win-edge{display:block;position:absolute;z-index:6;touch-action:none}
+.win-edge[data-edge=n],.win-edge[data-edge=s]{left:10px;right:10px;height:9px;cursor:ns-resize}
+.win-edge[data-edge=w],.win-edge[data-edge=e]{top:10px;bottom:10px;width:9px;cursor:ew-resize}
+.win-edge[data-edge*=n]{top:-6px}.win-edge[data-edge*=s]{bottom:-6px}.win-edge[data-edge*=w]{left:-6px}.win-edge[data-edge*=e]{right:-6px}
+.win-edge[data-edge=nw],.win-edge[data-edge=ne],.win-edge[data-edge=sw]{width:16px;height:16px;clip-path:polygon(0 0,100% 0,100% 9px,9px 9px,9px 100%,0 100%)}
+.win-edge[data-edge=nw]{cursor:nwse-resize}
+.win-edge[data-edge=ne]{cursor:nesw-resize;transform:scaleX(-1)}
+.win-edge[data-edge=sw]{cursor:nesw-resize;transform:scaleY(-1)}
+/* Ribbed grip in the bottom right corner */
+.win-grip{display:block;position:absolute;z-index:7;right:-3px;bottom:-3px;width:22px;height:22px;padding:0;border:0;cursor:nwse-resize;touch-action:none;background:repeating-linear-gradient(135deg,#808080 0 1px,#808080 1px 2px,#fff 2px 3px,transparent 3px 4px) 4px 4px/13px 13px no-repeat;clip-path:polygon(100% 0,100% 100%,0 100%)}
+html[data-theme=xp] .win-grip{background:radial-gradient(circle at 1px 1px,#8a8a80 1px,#fff 1.2px 1.7px,transparent 1.8px) 5px 5px/4px 4px;background-clip:content-box;padding:5px}
+.win-grip:focus-visible{clip-path:none;outline:2px dotted #111;outline-offset:-4px}
+.main-window>.statusbar{padding-right:20px}
+html.win-max .win-edge,html.win-max .win-grip,.blog-page .win-edge,.blog-page .win-grip,.theatre-mode .win-edge,.theatre-mode .win-grip{display:none}
+html.win-max .main-window>.statusbar{padding-right:5px}
+html.win-sized:not(.win-max):not(.blog-page) body:not(.theatre-mode) .main-window{position:fixed;z-index:6;
+  width:min(var(--win-w),100%);height:min(var(--win-h),calc(100dvh - 39px))!important;
+  left:max(0px,min(var(--win-x),calc(100% - var(--win-w))));top:max(0px,min(var(--win-y),calc(100dvh - 39px - var(--win-h))))}
+html.win-sized .cards,html.win-sized .own-pages{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+html.win-sized .fixes-app{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+html.win-max .cards,html.win-max .own-pages{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+html.win-max .fixes-app{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+:is(html.win-sized,html.win-max) :is(.fix-side,.fix-main){max-height:none;min-height:0}
+:is(html.win-sized,html.win-max) .post .post-body{max-width:125ch}
+}
+html.win-max:not(.blog-page) body:not(.theatre-mode){overflow:hidden}
+html.win-max:not(.blog-page) body:not(.theatre-mode) .main-window{position:fixed;z-index:6;inset:0 0 39px;width:auto;height:auto!important;border-radius:0!important;box-shadow:none!important}
+html.win-max[data-theme=xp] .main-window>.window-title{border-radius:0!important}
+:is(html.win-sized,html.win-max):not(.blog-page) body:not(.theatre-mode) .main-window{display:flex;flex-direction:column;max-width:none;min-width:0;min-height:0!important}
+:is(html.win-sized,html.win-max) body:not(.theatre-mode) .browser-screen>.screen-content.screen-content{flex:1 1 0;height:auto!important;min-height:0!important;overflow:auto}
+@media(max-width:750px){html.win-max .gallery-window{overflow:auto}html.win-max .fixes-app{flex:1;min-height:0;overflow:auto}}
+/* While dragging, an archived page in the frame must not take the pointer */
+.win-dragging iframe{pointer-events:none}.win-dragging{user-select:none}
