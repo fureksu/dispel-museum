@@ -18,6 +18,8 @@ Later museum changes (2026-11):
 
 Main windows (2026-12-26): in the Win-98 and Win-XP looks the main window of every page (class `main-window`) can be maximized (button or double-click on the title bar) and resized by its edges and corners (`window-size.js`). The size is saved per page as `dispel-museum-window-<page>`; `theme.js` applies it before the first paint. On phones it can only be maximized.
 
+Files page (2026-12-26): `files.html`. Korean patches 1.31, 1.41 and 1.42, the Russian patch 1.01 and E2 Soft's `dispel.psd` come from the Internet Archive (`files/`); their MD5 sums match the list of the [Dispel Preservation Project](https://github.com/TypedVoid/dispel-pc-game-preservation/blob/HEAD/found-media/mirror/manifest.tsv). The programs were not run while adding them.
+
 Recovered from the Internet Archive (2026-12-26, addresses in [recovered-pictures.md](research/recovered-pictures.md)):
 
 - Dispel RPG PRV: complete `download/shereg.zip` and `download/yam.zip` (the programs were missing), and the 8 original icons on `magia4.html`.

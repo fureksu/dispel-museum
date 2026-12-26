@@ -33,6 +33,19 @@ Downloaded 2026-12-26. Placement: `scripts/import-website-recovered.py`.
 - `free-magia4-szpon.gif` - https://web.archive.org/web/20070120115250id_/http://free.of.pl:80/d/dispel/czary/magia4/szpon.gif
 - `free-magia4-taniec.gif` - https://web.archive.org/web/20070120115351id_/http://free.of.pl:80/d/dispel/czary/magia4/taniec.gif
 - `free-magia4-zyczenie.gif` - https://web.archive.org/web/20070120115640id_/http://free.of.pl:80/d/dispel/czary/magia4/zyczenie.gif
+- `russobit-box.jpg` - https://web.archive.org/web/20020107011900id_/http://russobit-m.ru/rus/games/chern/shoots/box.jpg
+- `russobit-screenshot-1.gif` - https://web.archive.org/web/20030226161738id_/http://russobit-m.ru:80/rus/games/chern/shoots/1.gif
+- `russobit-screenshot-2.gif` - https://web.archive.org/web/20030126015141id_/http://russobit-m.ru:80/rus/games/chern/shoots/2.gif
+- `russobit-screenshot-3.gif` - https://web.archive.org/web/20030126015551id_/http://russobit-m.ru:80/rus/games/chern/shoots/3.gif
+- `russobit-screenshot-4.gif` - https://web.archive.org/web/20030126020410id_/http://russobit-m.ru:80/rus/games/chern/shoots/4.gif
+- `russobit-screenshot-5.gif` - https://web.archive.org/web/20030226163557id_/http://russobit-m.ru:80/rus/games/chern/shoots/5.gif
+- `russobit-screenshot-6.gif` - https://web.archive.org/web/20030226164014id_/http://russobit-m.ru:80/rus/games/chern/shoots/6.gif
+- `russobit-screenshot-7.gif` - https://web.archive.org/web/20030226164402id_/http://russobit-m.ru:80/rus/games/chern/shoots/7.gif
+- `russobit-screenshot-8.gif` - https://web.archive.org/web/20030226164719id_/http://russobit-m.ru:80/rus/games/chern/shoots/8.gif
+- `russobit-screenshot-9.gif` - https://web.archive.org/web/20030226165217id_/http://russobit-m.ru:80/rus/games/chern/shoots/9.gif
+- `russobit-screenshot-10.gif` - https://web.archive.org/web/20030126013245id_/http://russobit-m.ru:80/rus/games/chern/shoots/10.gif
+
+The full-size screenshots of Russobit-M (`1b.jpg`-`10b.jpg`, 640x480) have no saved copy.
 
 ## Pages added 2026-12-26
 

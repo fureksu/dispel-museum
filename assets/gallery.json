@@ -879,6 +879,192 @@
    "pixelated": true
   },
   {
+   "id": "recovered-russobit-box",
+   "category": "website",
+   "group": "Russobit-M/Box",
+   "title": {
+    "pl": "Pudełko, wydanie rosyjskie",
+    "en": "Box, Russian release",
+    "ko": "러시아판 패키지"
+   },
+   "sources": [
+    "Russobit-M",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/russobit-box.jpg",
+   "thumb": "gallery/thumbs/recovered-russobit-box.webp"
+  },
+  {
+   "id": "recovered-russobit-screenshot-1",
+   "category": "website",
+   "group": "Russobit-M/Screenshots",
+   "title": {
+    "pl": "Menu główne (miniatura)",
+    "en": "Main menu (small picture)",
+    "ko": "메인 메뉴 (작은 그림)"
+   },
+   "sources": [
+    "Russobit-M",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/russobit-screenshot-1.gif",
+   "thumb": "gallery/thumbs/recovered-russobit-screenshot-1.webp",
+   "pixelated": true
+  },
+  {
+   "id": "recovered-russobit-screenshot-2",
+   "category": "website",
+   "group": "Russobit-M/Screenshots",
+   "title": {
+    "pl": "Ekwipunek (miniatura)",
+    "en": "Equipment (small picture)",
+    "ko": "장비 창 (작은 그림)"
+   },
+   "sources": [
+    "Russobit-M",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/russobit-screenshot-2.gif",
+   "thumb": "gallery/thumbs/recovered-russobit-screenshot-2.webp",
+   "pixelated": true
+  },
+  {
+   "id": "recovered-russobit-screenshot-3",
+   "category": "website",
+   "group": "Russobit-M/Screenshots",
+   "title": {
+    "pl": "Rozmowa z królem (miniatura)",
+    "en": "Talk with the king (small picture)",
+    "ko": "왕과의 대화 (작은 그림)"
+   },
+   "sources": [
+    "Russobit-M",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/russobit-screenshot-3.gif",
+   "thumb": "gallery/thumbs/recovered-russobit-screenshot-3.webp",
+   "pixelated": true
+  },
+  {
+   "id": "recovered-russobit-screenshot-4",
+   "category": "website",
+   "group": "Russobit-M/Screenshots",
+   "title": {
+    "pl": "Wnętrze budynku (miniatura)",
+    "en": "Inside a building (small picture)",
+    "ko": "건물 내부 (작은 그림)"
+   },
+   "sources": [
+    "Russobit-M",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/russobit-screenshot-4.gif",
+   "thumb": "gallery/thumbs/recovered-russobit-screenshot-4.webp",
+   "pixelated": true
+  },
+  {
+   "id": "recovered-russobit-screenshot-5",
+   "category": "website",
+   "group": "Russobit-M/Screenshots",
+   "title": {
+    "pl": "Brama miasta (miniatura)",
+    "en": "City gate (small picture)",
+    "ko": "도시 성문 (작은 그림)"
+   },
+   "sources": [
+    "Russobit-M",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/russobit-screenshot-5.gif",
+   "thumb": "gallery/thumbs/recovered-russobit-screenshot-5.webp",
+   "pixelated": true
+  },
+  {
+   "id": "recovered-russobit-screenshot-6",
+   "category": "website",
+   "group": "Russobit-M/Screenshots",
+   "title": {
+    "pl": "Walka (miniatura)",
+    "en": "Fight (small picture)",
+    "ko": "전투 (작은 그림)"
+   },
+   "sources": [
+    "Russobit-M",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/russobit-screenshot-6.gif",
+   "thumb": "gallery/thumbs/recovered-russobit-screenshot-6.webp",
+   "pixelated": true
+  },
+  {
+   "id": "recovered-russobit-screenshot-7",
+   "category": "website",
+   "group": "Russobit-M/Screenshots",
+   "title": {
+    "pl": "Mapa świata (miniatura)",
+    "en": "World map (small picture)",
+    "ko": "월드맵 (작은 그림)"
+   },
+   "sources": [
+    "Russobit-M",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/russobit-screenshot-7.gif",
+   "thumb": "gallery/thumbs/recovered-russobit-screenshot-7.webp",
+   "pixelated": true
+  },
+  {
+   "id": "recovered-russobit-screenshot-8",
+   "category": "website",
+   "group": "Russobit-M/Screenshots",
+   "title": {
+    "pl": "Panel boczny (miniatura)",
+    "en": "Side panel (small picture)",
+    "ko": "사이드 패널 (작은 그림)"
+   },
+   "sources": [
+    "Russobit-M",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/russobit-screenshot-8.gif",
+   "thumb": "gallery/thumbs/recovered-russobit-screenshot-8.webp",
+   "pixelated": true
+  },
+  {
+   "id": "recovered-russobit-screenshot-9",
+   "category": "website",
+   "group": "Russobit-M/Screenshots",
+   "title": {
+    "pl": "Okno z tekstem (miniatura)",
+    "en": "Text box (small picture)",
+    "ko": "텍스트 창 (작은 그림)"
+   },
+   "sources": [
+    "Russobit-M",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/russobit-screenshot-9.gif",
+   "thumb": "gallery/thumbs/recovered-russobit-screenshot-9.webp",
+   "pixelated": true
+  },
+  {
+   "id": "recovered-russobit-screenshot-10",
+   "category": "website",
+   "group": "Russobit-M/Screenshots",
+   "title": {
+    "pl": "Rozmowa w budynku (miniatura)",
+    "en": "Talk indoors (small picture)",
+    "ko": "실내 대화 (작은 그림)"
+   },
+   "sources": [
+    "Russobit-M",
+    "Wayback Machine"
+   ],
+   "image": "gallery/website/recovered/russobit-screenshot-10.gif",
+   "thumb": "gallery/thumbs/recovered-russobit-screenshot-10.webp",
+   "pixelated": true
+  },
+  {
    "id": "recovered-abalon-game-school",
    "category": "website",
    "group": "Abalon Studio/Link banners",

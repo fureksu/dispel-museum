@@ -16,7 +16,7 @@ OUT = ROOT / 'gallery' / 'website' / 'recovered'
 THUMBS = ROOT / 'gallery' / 'thumbs'
 JSON = ROOT / 'assets' / 'gallery.json'
 PREFIX = 'recovered-'
-E2, TT, AB = 'E2 Soft', 'T-TIME', 'Abalon Studio'
+E2, TT, AB, RU = 'E2 Soft', 'T-TIME', 'Abalon Studio', 'Russobit-M'
 def L(pl, en, ko): return {'pl': pl, 'en': en, 'ko': ko}
 def shot(n): return L(f'Zrzut ekranu {n}, pełny rozmiar', f'Screenshot {n}, full size', f'스크린샷 {n}, 원본 크기')
 
@@ -37,6 +37,11 @@ ITEMS = [
     ('ttime-box-small', TT, 'T-TIME Dispel/Box', L('Pudełko, miniatura', 'Box, small picture', '패키지 (작은 그림)'), 'ttime-small-dispel.gif'),
     ('ttime-logo', TT, 'T-TIME Dispel/Logos', L('Logo 1', 'Logo 1', '로고 1'), 'ttime-hotgame-dis.jpg'),
     ('ttime-logo-2', TT, 'T-TIME Dispel/Logos', L('Logo 2', 'Logo 2', '로고 2'), 'ttime-hotgame-dis.gif'),
+    ('russobit-box', RU, 'Russobit-M/Box', L('Pudełko, wydanie rosyjskie', 'Box, Russian release', '러시아판 패키지'), 'russobit-box.jpg'),
+    *[(f'russobit-screenshot-{n}', RU, 'Russobit-M/Screenshots', L(f'{pl} (miniatura)', f'{en} (small picture)', f'{ko} (작은 그림)'), f'russobit-screenshot-{n}.gif') for n, (pl, en, ko) in enumerate([
+        ('Menu główne', 'Main menu', '메인 메뉴'), ('Ekwipunek', 'Equipment', '장비 창'), ('Rozmowa z królem', 'Talk with the king', '왕과의 대화'),
+        ('Wnętrze budynku', 'Inside a building', '건물 내부'), ('Brama miasta', 'City gate', '도시 성문'), ('Walka', 'Fight', '전투'),
+        ('Mapa świata', 'World map', '월드맵'), ('Panel boczny', 'Side panel', '사이드 패널'), ('Okno z tekstem', 'Text box', '텍스트 창'), ('Rozmowa w budynku', 'Talk indoors', '실내 대화')], 1)],
     ('abalon-game-school', AB, 'Abalon Studio/Link banners', L('Baner szkoły tworzenia gier', 'Game school banner', '게임스쿨 배너'), 'abalonet-link-kgca.gif'),
 ]
 

@@ -2,7 +2,7 @@
 // Runs before app.js, which then translates them and wires the language and look buttons.
 (()=>{
   const page=location.pathname.split('/').pop()||'index.html';
-  const links=[['index.html','museum','Muzeum'],['blog.html','','Blog'],['news.html','shortcutNews','Aktualności'],['gallery.html','shortcutGallery','Galeria'],['fixes.html','shortcutFixes','Poprawki gry']];
+  const links=[['index.html','museum','Muzeum'],['blog.html','','Blog'],['news.html','shortcutNews','Aktualności'],['gallery.html','shortcutGallery','Galeria'],['fixes.html','shortcutFixes','Poprawki gry'],['files.html','shortcutDownloads','Pliki']];
   const here=page==='viewer.html'?'index.html':page;
   const icon=d=>`<svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const bar=document.createElement('header');bar.className='site-bar';
@@ -13,7 +13,7 @@
 <div class="site-look"><button type="button" class="site-btn" id="site-gear" data-aria="appearance" aria-label="Wygląd" aria-expanded="false" aria-controls="site-looks">${icon('<circle cx="8" cy="8" r="2.2"/><path d="M8 1.6v2M8 12.4v2M1.6 8h2M12.4 8h2M3.5 3.5l1.4 1.4M11.1 11.1l1.4 1.4M12.5 3.5l-1.4 1.4M4.9 11.1l-1.4 1.4"/><circle cx="8" cy="8" r="4.6"/>')}</button><div class="site-looks" id="site-looks" role="group" data-aria="appearance" hidden><button type="button" data-theme="archival" data-t="themeArchival">Archiwalny</button><button type="button" data-theme="win98">Win-98</button><button type="button" data-theme="xp">Win-XP</button></div></div>
 <button type="button" class="site-btn site-more" data-aria="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-fold">${icon('<path d="M2 4h12M2 8h12M2 12h12"/>')}</button></div>`;
   document.querySelector('.skip').after(bar);
-  const titles={'news.html':'shortcutNews','gallery.html':'shortcutGallery','fixes.html':'shortcutFixes'};
+  const titles={'news.html':'shortcutNews','gallery.html':'shortcutGallery','fixes.html':'shortcutFixes','files.html':'shortcutDownloads'};
   if(titles[page]){const h=document.createElement('h1');h.className='page-title';h.dataset.t=titles[page];document.querySelector('.news-col,.gallery-col').prepend(h)}
 
   const gear=bar.querySelector('#site-gear'),looks=bar.querySelector('#site-looks'),more=bar.querySelector('.site-more'),dark=bar.querySelector('#site-dark'),root=document.documentElement;

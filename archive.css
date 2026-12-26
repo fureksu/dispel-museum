@@ -81,6 +81,35 @@ option{background:var(--card)}
 .post-sep{margin:26px 0;border:0;border-top:1px solid var(--line)}
 html[lang=en] .lang-pl,html[lang=ko] .lang-pl,html[lang=pl] .lang-ko,html[lang=en] .lang-ko,html[lang=ko] .lang-en,html[lang=pl] .lang-en{display:none}
 
+/* Pliki */
+.flist table{width:100%;border-collapse:collapse}
+.flist thead th{padding:0;text-align:left;font-weight:400;border-bottom:3px double var(--rule)}
+.flist thead button{padding:6px 8px;border:0;background:none;color:var(--muted);font-size:14px;white-space:nowrap}
+.flist thead i{margin-left:6px;font-size:10px;font-style:normal}
+.fgroup th{padding:22px 8px 6px;text-align:left;font:700 18px/1.3 var(--serif);border-bottom:1px solid var(--line)}
+.flist td{padding:0 8px;height:40px;border-bottom:1px solid var(--line);white-space:nowrap}
+.flist tr[data-id]{cursor:pointer}
+.flist .c-name{width:42%;padding-left:0}
+.flist td.c-name button{width:100%;min-height:40px;padding:4px 8px;border:0;background:none;color:inherit;font:16px/1.35 var(--serif);text-align:left}
+.flist td img{display:none}
+.flist tr[data-id]:hover td{background:var(--tint)}
+.flist tr.lost td{color:var(--muted)}.flist tr.lost .c-name button{font-style:italic}
+.flist tr.on td{background:var(--card);color:var(--red)}
+.flist .fdet-row td{padding:0;height:auto;white-space:normal}
+.fdet{display:flex;justify-content:space-between;gap:28px;padding:16px 20px 20px;background:var(--card);border-left:3px solid var(--rule);font-size:15px;line-height:1.5}
+.fdet h2{margin:0;font:700 19px/1.3 var(--serif)}.fdet p{margin:4px 0 0;max-width:70ch}
+.fdet ul{margin:6px 0 0;padding-left:22px}
+.fdet dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 16px;margin:12px 0 0;font-size:14px}.fdet dt{color:var(--muted)}.fdet dd{margin:0;overflow-wrap:anywhere}
+.fdet-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:12px;max-width:230px}
+.fdet-side img{display:block!important;max-width:100%}
+.fget{padding:8px 18px;border:1px solid var(--red);color:var(--red);font-weight:600;text-align:center;text-decoration:none}
+.fget:hover{background:var(--tint)}
+@media(max-width:750px){
+  .flist .c-file,.flist .c-date,.flist .c-lang{display:none}
+  .flist .c-name{width:auto}.flist td.c-name{white-space:normal}
+  .fdet,.fdet dl{display:block}.fdet-side{align-items:flex-start;margin-top:14px;max-width:none}.fdet dd{margin-bottom:6px}
+}
+
 /* Poprawki gry */
 .fixes-app{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start}
 .fix-side{position:sticky;top:calc(var(--bar-h) + 24px);max-height:calc(100dvh - var(--bar-h) - 48px);overflow:auto;padding-right:18px;border-right:1px solid var(--line)}

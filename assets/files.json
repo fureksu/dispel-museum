@@ -1,0 +1,602 @@
+{
+ "categories": [
+  {
+   "id": "pl",
+   "name": {
+    "pl": "Łatki polskie",
+    "en": "Polish patches",
+    "ko": "폴란드어판 패치"
+   }
+  },
+  {
+   "id": "ko",
+   "name": {
+    "pl": "Łatki koreańskie",
+    "en": "Korean patches",
+    "ko": "한국어판 패치"
+   }
+  },
+  {
+   "id": "ru",
+   "name": {
+    "pl": "Łatka rosyjska",
+    "en": "Russian patch",
+    "ko": "러시아어판 패치"
+   }
+  },
+  {
+   "id": "tools",
+   "name": {
+    "pl": "Narzędzia",
+    "en": "Tools",
+    "ko": "도구"
+   }
+  },
+  {
+   "id": "extras",
+   "name": {
+    "pl": "Dodatki",
+    "en": "Extras",
+    "ko": "기타"
+   }
+  }
+ ],
+ "files": [
+  {
+   "id": "pl-142",
+   "cat": "pl",
+   "name": "Dispel PL 1.42",
+   "desc": {
+    "pl": "Polska łatka. Według Dispel RPG PRV usuwa wyjście z gry przy rozmowie z Yassem o wisiorku i większość błędnych nazw. Uruchom program z archiwum. Gdy to nie zadziała, skopiuj pliki ręcznie: Dispel.exe do folderu gry, a STORE.DB do podfolderu CharacterInGame.",
+    "en": "Polish patch. According to Dispel RPG PRV it stops the game from closing when you talk to Yass about the pendant, and corrects most wrong names. Run the program in the archive. If that fails, copy the files by hand: Dispel.exe to the game folder and STORE.DB to its CharacterInGame subfolder.",
+    "ko": "폴란드어판 패치. Dispel RPG PRV에 따르면 목걸이 문제로 야스헨과 대화할 때 게임이 종료되던 문제와 잘못된 이름 대부분을 고쳤습니다. 압축 안의 프로그램을 실행하세요. 되지 않으면 Dispel.exe는 게임 폴더에, STORE.DB는 CharacterInGame 하위 폴더에 직접 복사하세요."
+   },
+   "path": "archives/prv/download/dispelpatch142.zip",
+   "date": "2001-04-16",
+   "lang": "pl",
+   "contents": [
+    "Data/Dispel.exe",
+    "Data/STORE.DB",
+    "Patch.exe",
+    "ReadMe.txt"
+   ],
+   "source": {
+    "name": {
+     "pl": "Dispel RPG PRV, dział Download",
+     "en": "Dispel RPG PRV, Download page",
+     "ko": "Dispel RPG PRV 다운로드 페이지"
+    },
+    "url": "viewer.html?site=prv&page=download.html"
+   },
+   "size": 272957,
+   "sha256": "c9f0ce98646754c8c40aecfdd046cc1069b55733b32b88e7d4e218e0f4da61fe"
+  },
+  {
+   "id": "pl-143",
+   "cat": "pl",
+   "name": "Dispel PL 1.43",
+   "desc": {
+    "pl": "Polska łatka. Opis zmian się nie zachował. Oprócz programu gry i bazy sklepów zawiera skrypt zdarzenia 91.",
+    "en": "Polish patch. No list of changes survives. Besides the game program and the shop file it holds the script of event 91.",
+    "ko": "폴란드어판 패치. 변경 내용 설명은 남아 있지 않습니다. 게임 실행 파일과 상점 파일 외에 91번 이벤트 스크립트가 들어 있습니다."
+   },
+   "path": "archives/prv/download/dispelpatch143.zip",
+   "date": "2001-06-18",
+   "lang": "pl",
+   "contents": [
+    "Data/Dispel.exe",
+    "Data/Event0091.scr",
+    "Data/STORE.DB",
+    "Patch.exe"
+   ],
+   "source": {
+    "name": {
+     "pl": "Dispel RPG PRV, dział Download",
+     "en": "Dispel RPG PRV, Download page",
+     "ko": "Dispel RPG PRV 다운로드 페이지"
+    },
+    "url": "viewer.html?site=prv&page=download.html"
+   },
+   "size": 273355,
+   "sha256": "6a3aa5b5b155e05ea34f21e3e49335e78ed7f0de036afdc21b7eaa45e4a1aa6d"
+  },
+  {
+   "id": "pl-144",
+   "cat": "pl",
+   "name": "Dispel PL 1.44",
+   "desc": {
+    "pl": "Ostatnia znana polska łatka. Według Dispel RPG PRV naprawia błąd Góry Kardia. Opisy w dziale Poprawki gry dotyczą właśnie tej wersji.",
+    "en": "The last known Polish patch. According to Dispel RPG PRV it fixes the Mount Kardia bug. The Game fixes section describes this version.",
+    "ko": "알려진 마지막 폴란드어판 패치. Dispel RPG PRV에 따르면 카르디아 산 버그를 고칩니다. 게임 수정 페이지는 이 버전을 기준으로 합니다."
+   },
+   "path": "archives/prv/download/dispelpatch144.zip",
+   "date": "2001-08-21",
+   "lang": "pl",
+   "contents": [
+    "DispelPLPatch144.exe"
+   ],
+   "source": {
+    "name": {
+     "pl": "Dispel RPG PRV, dział Download",
+     "en": "Dispel RPG PRV, Download page",
+     "ko": "Dispel RPG PRV 다운로드 페이지"
+    },
+    "url": "viewer.html?site=prv&page=download.html"
+   },
+   "size": 30580,
+   "sha256": "e06a1fa11d41a8937644d778dfb63c47efb5bb1ede4f1c06e3c326b3bc4f5444"
+  },
+  {
+   "id": "ko-12x",
+   "cat": "ko",
+   "name": "Dispel 1.2x",
+   "desc": {
+    "pl": "Zaginiona koreańska łatka. Zachował się tylko wpis na liście plików serwera E2 Soft: patch.zip, 445k, 2000-05-23.",
+    "en": "Lost Korean patch. Only its entry in the file list of the E2 Soft server survives: patch.zip, 445k, 2000-05-23.",
+    "ko": "사라진 한국어판 패치. E2 소프트 서버의 파일 목록에만 기록이 남아 있습니다: patch.zip, 445k, 2000-05-23."
+   },
+   "file": "patch.zip",
+   "date": "2000-05-23",
+   "lang": "ko",
+   "missing": true,
+   "original": "www.e2soft.com/dispel/dispatch/patch.zip",
+   "source": {
+    "name": {
+     "pl": "Lista plików na serwerze E2 Soft, Internet Archive",
+     "en": "File list of the E2 Soft server, Internet Archive",
+     "ko": "E2 소프트 서버의 파일 목록, Internet Archive"
+    },
+    "url": "https://web.archive.org/web/2001/http://www.e2soft.com/dispel/dispatch/"
+   }
+  },
+  {
+   "id": "ko-122",
+   "cat": "ko",
+   "name": "Dispel 1.22",
+   "desc": {
+    "pl": "Zaginiona koreańska łatka. Zachował się tylko wpis na liście plików serwera E2 Soft: Patch122.zip, 446k, 2000-05-24.",
+    "en": "Lost Korean patch. Only its entry in the file list of the E2 Soft server survives: Patch122.zip, 446k, 2000-05-24.",
+    "ko": "사라진 한국어판 패치. E2 소프트 서버의 파일 목록에만 기록이 남아 있습니다: Patch122.zip, 446k, 2000-05-24."
+   },
+   "file": "Patch122.zip",
+   "date": "2000-05-24",
+   "lang": "ko",
+   "missing": true,
+   "original": "www.e2soft.com/dispel/dispatch/Patch122.zip",
+   "source": {
+    "name": {
+     "pl": "Lista plików na serwerze E2 Soft, Internet Archive",
+     "en": "File list of the E2 Soft server, Internet Archive",
+     "ko": "E2 소프트 서버의 파일 목록, Internet Archive"
+    },
+    "url": "https://web.archive.org/web/2001/http://www.e2soft.com/dispel/dispatch/"
+   }
+  },
+  {
+   "id": "ko-123",
+   "cat": "ko",
+   "name": "Dispel 1.23",
+   "desc": {
+    "pl": "Zaginiona koreańska łatka. Zachował się tylko wpis na liście plików serwera E2 Soft: Patch123.zip, 446k, 2000-05-27.",
+    "en": "Lost Korean patch. Only its entry in the file list of the E2 Soft server survives: Patch123.zip, 446k, 2000-05-27.",
+    "ko": "사라진 한국어판 패치. E2 소프트 서버의 파일 목록에만 기록이 남아 있습니다: Patch123.zip, 446k, 2000-05-27."
+   },
+   "file": "Patch123.zip",
+   "date": "2000-05-27",
+   "lang": "ko",
+   "missing": true,
+   "original": "www.e2soft.com/dispel/dispatch/Patch123.zip",
+   "source": {
+    "name": {
+     "pl": "Lista plików na serwerze E2 Soft, Internet Archive",
+     "en": "File list of the E2 Soft server, Internet Archive",
+     "ko": "E2 소프트 서버의 파일 목록, Internet Archive"
+    },
+    "url": "https://web.archive.org/web/2001/http://www.e2soft.com/dispel/dispatch/"
+   }
+  },
+  {
+   "id": "ko-131",
+   "cat": "ko",
+   "name": "Dispel 1.31",
+   "desc": {
+    "pl": "Koreańska łatka z 29 poprawkami, między innymi:",
+    "en": "Korean patch with 29 fixes, among them:",
+    "ko": "29가지를 수정한 한국어판 패치. 주요 내용:"
+   },
+   "path": "files/Patch131.exe",
+   "date": "2000-06-30",
+   "lang": "ko",
+   "notes": {
+    "pl": [
+     "przedmioty nie psują się po wczytaniu gry",
+     "założenie tarczy nie zawiesza gry",
+     "sklep nie skupuje tego samego przedmiotu bez końca",
+     "otwarcie dziennika po spotkaniu z Kasanem nie kończy gry",
+     "pojawia się brakujący Klejnot Światła",
+     "działają ołtarze wskrzeszenia w Shereg i Yam",
+     "usunięto zdarzenie Spooky Corn w Yam",
+     "nowość: regulacja głośności muzyki ([ i ]) oraz efektów (< i >)"
+    ],
+    "en": [
+     "items are no longer damaged after loading a game",
+     "equipping a shield no longer freezes the game",
+     "a shop no longer buys the same item endlessly",
+     "opening the diary after meeting Kasan no longer closes the game",
+     "the missing Jewel of Light appears",
+     "the resurrection altars in Shereg and Yam work",
+     "the Spooky Corn event in Yam was removed",
+     "new: volume control for music ([ and ]) and effects (< and >)"
+    ],
+    "ko": [
+     "로딩 시 아이템이 이상해지는 현상 수정",
+     "방패 장착 시 다운되는 현상 수정",
+     "상점에서 아이템이 무한대로 팔리는 현상 수정",
+     "카산을 만난 후 다이어리를 열면 튕기는 버그 수정",
+     "나오지 않던 빛의 보석 수정",
+     "쉐레그와 얌의 부활의 제단 수정",
+     "얌의 스푸키 콘 이벤트 삭제",
+     "추가: 배경음([ ])과 효과음(< >) 음량 조절"
+    ]
+   },
+   "more": {
+    "name": {
+     "pl": "Pełna lista zmian",
+     "en": "Full list of changes",
+     "ko": "전체 변경 목록"
+    },
+    "url": "viewer.html?site=e2&page=patch/dispel%20patch%20%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C.htm"
+   },
+   "contents_note": {
+    "pl": "108 plików: Dispel.exe, skrypty zdarzeń, rozmieszczenie potworów, grafika",
+    "en": "108 files: Dispel.exe, event scripts, monster placement, graphics",
+    "ko": "파일 108개: Dispel.exe, 이벤트 스크립트, 몬스터 배치, 그래픽"
+   },
+   "source": {
+    "name": {
+     "pl": "E2 Soft, kopia z Internet Archive",
+     "en": "E2 Soft, copy from the Internet Archive",
+     "ko": "E2 Soft, Internet Archive 보존본"
+    },
+    "url": "https://web.archive.org/web/20010307165003/http://www.e2soft.com/dispel/dispatch/Patch131.exe"
+   },
+   "size": 614912,
+   "sha256": "7780b8b2b9a23b48d8c3c00a7a5de8e2e55ab1310dddb73ce1d44ee67d9ce884"
+  },
+  {
+   "id": "ko-140",
+   "cat": "ko",
+   "name": "Dispel 1.40",
+   "desc": {
+    "pl": "Zaginiona koreańska łatka. Zachował się tylko odnośnik na stronie E2 Soft; szybko zastąpiła ją wersja 1.41.",
+    "en": "Lost Korean patch. Only the link on the E2 Soft page survives; version 1.41 soon replaced it.",
+    "ko": "사라진 한국어판 패치. E2 소프트 페이지에 링크만 남아 있으며 곧 1.41 버전으로 대체되었습니다."
+   },
+   "file": "Patch140.exe",
+   "date": "",
+   "sort": "2001-03-20",
+   "lang": "ko",
+   "missing": true,
+   "original": "www.e2soft.com/patch/Patch140.exe",
+   "source": {
+    "name": {
+     "pl": "Strona E2 Soft w muzeum",
+     "en": "E2 Soft page in the museum",
+     "ko": "박물관의 E2 소프트 페이지"
+    },
+    "url": "viewer.html?site=e2"
+   }
+  },
+  {
+   "id": "ko-141",
+   "cat": "ko",
+   "name": "Dispel 1.41",
+   "desc": {
+    "pl": "Koreańska łatka. Usuwa wyjście z gry przy ulepszaniu broni; poza tym jest taka sama jak 1.40. Nie wymaga wcześniejszych łatek. Program pyta o folder gry.",
+    "en": "Korean patch. Stops the game from closing while a weapon is being modified; otherwise the same as 1.40. It does not need any earlier patch. The program asks for the game folder.",
+    "ko": "한국어판 패치. 무기 에디팅 시 윈도우로 튕기는 문제를 고쳤으며 그 외에는 1.40과 같습니다. 이전 패치 없이 설치할 수 있습니다. 프로그램이 게임 폴더를 묻습니다."
+   },
+   "path": "files/Patch141.exe",
+   "date": "2001-03-29",
+   "lang": "ko",
+   "contents_note": {
+    "pl": "108 plików: Dispel.exe, skrypty zdarzeń, rozmieszczenie potworów, grafika",
+    "en": "108 files: Dispel.exe, event scripts, monster placement, graphics",
+    "ko": "파일 108개: Dispel.exe, 이벤트 스크립트, 몬스터 배치, 그래픽"
+   },
+   "source": {
+    "name": {
+     "pl": "Abalon, kopia z Internet Archive",
+     "en": "Abalon, copy from the Internet Archive",
+     "ko": "Abalon, Internet Archive 보존본"
+    },
+    "url": "https://web.archive.org/web/20010419153851/http://www.abalonet.com/Patch141.exe"
+   },
+   "size": 568241,
+   "sha256": "b0da58103ac4e2f3e7656544a1e08006cc21a7af35762e98b24801b68b97668e"
+  },
+  {
+   "id": "ko-142",
+   "cat": "ko",
+   "name": "Dispel 1.42",
+   "desc": {
+    "pl": "Ostatnia znana koreańska łatka. Usuwa wyjście z gry przy rozmowie z Yassem Henem; poza tym jest taka sama jak 1.41. Nie wymaga wcześniejszych łatek. Program pyta o folder gry.",
+    "en": "The last known Korean patch. Stops the game from closing when you talk to Yass Hen; otherwise the same as 1.41. It does not need any earlier patch. The program asks for the game folder.",
+    "ko": "알려진 마지막 한국어판 패치. 야스헨과의 대화 시 윈도우로 튕기는 문제를 고쳤으며 그 외에는 1.41과 같습니다. 이전 패치 없이 설치할 수 있습니다. 프로그램이 게임 폴더를 묻습니다."
+   },
+   "path": "files/Patch142.exe",
+   "date": "2001-05-17",
+   "lang": "ko",
+   "contents_note": {
+    "pl": "108 plików: Dispel.exe, skrypty zdarzeń, rozmieszczenie potworów, grafika",
+    "en": "108 files: Dispel.exe, event scripts, monster placement, graphics",
+    "ko": "파일 108개: Dispel.exe, 이벤트 스크립트, 몬스터 배치, 그래픽"
+   },
+   "more": {
+    "name": {
+     "pl": "Oryginalny opis (koreański)",
+     "en": "Original notes (Korean)",
+     "ko": "원문 안내"
+    },
+    "url": "https://web.archive.org/web/20010625224539/http://www.e2soft.com/patch/dispel/Patch142.txt"
+   },
+   "source": {
+    "name": {
+     "pl": "Abalon, kopia z Internet Archive",
+     "en": "Abalon, copy from the Internet Archive",
+     "ko": "Abalon, Internet Archive 보존본"
+    },
+    "url": "https://web.archive.org/web/20010703114117/http://www.abalonet.com/Patch142.exe"
+   },
+   "size": 569856,
+   "sha256": "21a23413be6b982eaf5ff3686bd212bda7b49c603fc9abbc229a9104cf64e61c"
+  },
+  {
+   "id": "save-editor",
+   "cat": "tools",
+   "name": "Dispel Save Editor",
+   "desc": {
+    "pl": "Edytor zapisanych gier. Autorzy strony uprzedzali, że wymaga dodatkowej biblioteki .dll, ale nie wiedzieli której.",
+    "en": "Saved game editor. The authors of the site warned that it needs an extra .dll library, but did not know which one.",
+    "ko": "세이브 파일 편집기. 사이트 제작자는 추가 .dll 라이브러리가 필요하다고 했지만 어떤 것인지는 알지 못했습니다."
+   },
+   "path": "archives/prv/download/editor.zip",
+   "date": "2001-07-24",
+   "lang": "pl",
+   "contents": [
+    "dispeledit.exe",
+    "Read_mnie.txt"
+   ],
+   "source": {
+    "name": {
+     "pl": "Dispel RPG PRV, dział Download",
+     "en": "Dispel RPG PRV, Download page",
+     "ko": "Dispel RPG PRV 다운로드 페이지"
+    },
+    "url": "viewer.html?site=prv&page=download.html"
+   },
+   "size": 49152,
+   "sha256": "b9fa4bb7518d1e83cba0249864fa1a4169b2bf2fbd77e8c77055d962e3d970d6"
+  },
+  {
+   "id": "e2-psd",
+   "cat": "extras",
+   "name": {
+    "pl": "Projekt strony E2 Soft",
+    "en": "E2 Soft page design",
+    "ko": "E2 소프트 페이지 디자인"
+   },
+   "desc": {
+    "pl": "Projekt angielskiej strony o Dispel w programie Photoshop, 800x600, z warstwami. Z niego pochodzi odtworzone tło menu w archiwum E2 Soft · English.",
+    "en": "Photoshop design of the English Dispel page, 800x600, with layers. The menu background of the E2 Soft · English archive was restored from it.",
+    "ko": "영문 디스펠 페이지의 포토샵 디자인, 800x600, 레이어 포함. E2 Soft · English 보존본의 메뉴 배경을 이 파일에서 복원했습니다."
+   },
+   "path": "files/dispel.psd",
+   "date": "",
+   "sort": "2001-11-20",
+   "lang": "en",
+   "source": {
+    "name": {
+     "pl": "E2 Soft, kopia z Internet Archive",
+     "en": "E2 Soft, copy from the Internet Archive",
+     "ko": "E2 Soft, Internet Archive 보존본"
+    },
+    "url": "https://web.archive.org/web/20011120205548/http://www.e2soft.com/e2/english/dispel.psd"
+   },
+   "size": 1740621,
+   "sha256": "8fe6eb35e6f1e1245eeff5176a3ec962b263554bd01c194d31dd1434157fcb88"
+  },
+  {
+   "id": "ad-video",
+   "cat": "extras",
+   "name": {
+    "pl": "Reklama wideo Dispel",
+    "en": "Dispel advertising video",
+    "ko": "디스펠 광고 동영상"
+   },
+   "desc": {
+    "pl": "Zaginiony film reklamowy, około 13 MB. Prowadził do niego odnośnik na wczesnej stronie Abalon.",
+    "en": "Lost advertising film, about 13 MB. The early Abalon site linked to it.",
+    "ko": "사라진 광고 동영상, 약 13MB. 초기 아발론 사이트에 링크가 있었습니다."
+   },
+   "file": "dispel_ad4.zip",
+   "date": "",
+   "sort": "1999-11-11",
+   "lang": "ko",
+   "missing": true,
+   "original": "www.abalonet.com/dispel_ad4.zip",
+   "source": {
+    "name": "Dispel Preservation Project",
+    "url": "https://github.com/TypedVoid/dispel-pc-game-preservation"
+   }
+  },
+  {
+   "id": "en-demo",
+   "cat": "extras",
+   "name": {
+    "pl": "Angielskie demo",
+    "en": "English demo",
+    "ko": "영문 데모"
+   },
+   "desc": {
+    "pl": "Zaginione demo, 349 MB, udostępnione przez E2 Soft we wrześniu 2001. Szuka go też Dispel Preservation Project.",
+    "en": "Lost demo, 349 MB, offered by E2 Soft in September 2001. The Dispel Preservation Project is looking for it too.",
+    "ko": "사라진 데모, 349MB, 2001년 9월 E2 소프트가 공개했습니다. Dispel Preservation Project에서도 찾고 있습니다."
+   },
+   "file": "Dispel_Eng_Demo.exe",
+   "date": "2001-09-25",
+   "lang": "en",
+   "missing": true,
+   "source": {
+    "name": "Dispel Preservation Project",
+    "url": "https://github.com/TypedVoid/dispel-pc-game-preservation"
+   }
+  },
+  {
+   "id": "ru-101",
+   "cat": "ru",
+   "name": "Чернокнижник 1.01",
+   "desc": {
+    "pl": "Łatka wydawcy Russobit-M do rosyjskiej wersji gry. Zawiera większość poprawek z wersji 1.43, między innymi:",
+    "en": "Patch of the publisher Russobit-M for the Russian version. It includes most of the fixes from version 1.43, among them:",
+    "ko": "러시아어판 퍼블리셔 Russobit-M의 패치. 1.43 버전의 수정 사항 대부분을 포함합니다. 주요 내용:"
+   },
+   "path": "files/patch101-ru.exe",
+   "file": "patch101.exe",
+   "date": "",
+   "sort": "2002-01-10",
+   "lang": "ru",
+   "notes": {
+    "pl": [
+     "działają czary Zjawienie Dżina i Polimorf oraz Kamień Runiczny",
+     "naprawiono osiem zadań, między innymi Kostka Diabła, Legendarny Topór i Szalony Yeti",
+     "dołączające postacie zdobywają poziomy i walczą",
+     "poprawiono dialogi, dziennik i nazwy",
+     "gra działa w Windows XP",
+     "instalator pyta o klucz: wydawca podał go na swojej stronie (odnośnik niżej)"
+    ],
+    "en": [
+     "the Djinn and Polymorph spells and the Rune Stone work",
+     "eight quests fixed, among them Devil's Cube, Legendary Axe and Mad Yeti",
+     "characters who join you gain levels and fight",
+     "dialogues, journal and names corrected",
+     "the game runs on Windows XP",
+     "the installer asks for a key: the publisher gave it on its page (link below)"
+    ],
+    "ko": [
+     "지니 및 폴리모프 마법과 룬스톤이 정상 작동",
+     "악마의 큐브, 전설의 도끼, 미친 예티 등 퀘스트 8개 수정",
+     "합류한 동료가 레벨을 올리고 전투에 참여",
+     "대화, 일지, 이름 수정",
+     "윈도우 XP에서 실행 가능",
+     "설치 시 키 필요: 퍼블리셔 페이지에 안내되어 있음(아래 링크)"
+    ]
+   },
+   "source": {
+    "name": {
+     "pl": "Russobit-M, kopia z Internet Archive",
+     "en": "Russobit-M, copy from the Internet Archive",
+     "ko": "Russobit-M, Internet Archive 보존본"
+    },
+    "url": "https://web.archive.org/web/20020110042327/http://www.russobit-m.ru/rus/downloads/patch/patch101.exe"
+   },
+   "more": {
+    "name": {
+     "pl": "Strona łatki z kluczem (rosyjska)",
+     "en": "Patch page with the key (Russian)",
+     "ko": "키가 있는 패치 페이지(러시아어)"
+    },
+    "url": "https://web.archive.org/web/20020815103828/http://www.russobit-m.ru/rus/games/chern/download.shtml"
+   },
+   "size": 10578625,
+   "sha256": "226587c3eec5e85378e049e87c552a528d804b11e34b45953300276d78adb12a"
+  },
+  {
+   "id": "wall-1-800",
+   "cat": "extras",
+   "name": {
+    "pl": "Tapeta tajwańska 1, 800x600",
+    "en": "Taiwanese wallpaper 1, 800x600",
+    "ko": "대만판 배경화면 1, 800x600"
+   },
+   "desc": {
+    "pl": "Tapeta na pulpit ze strony T-TIME, tajwańskiego wydawcy gry.",
+    "en": "Desktop wallpaper from the site of T-TIME, the Taiwanese publisher.",
+    "ko": "대만 퍼블리셔 T-TIME 사이트의 바탕화면입니다."
+   },
+   "path": "archives/ttime/d-01(800).bmp",
+   "date": "",
+   "sort": "2001-08-25",
+   "lang": "",
+   "source": {
+    "name": {
+     "pl": "Archiwum T-TIME w muzeum",
+     "en": "T-TIME archive in the museum",
+     "ko": "박물관의 T-TIME 보존본"
+    },
+    "url": "viewer.html?site=ttime"
+   },
+   "preview": "gallery/thumbs/website-ttime-d-01-800.webp",
+   "size": 1440056,
+   "sha256": "ea76ddca272eb2042d1b6e05dad7e6ce4e0d9a60e2cf7b9398603a75f6e38dff"
+  },
+  {
+   "id": "wall-1-1024",
+   "cat": "extras",
+   "name": {
+    "pl": "Tapeta tajwańska 1, 1024x768",
+    "en": "Taiwanese wallpaper 1, 1024x768",
+    "ko": "대만판 배경화면 1, 1024x768"
+   },
+   "desc": {
+    "pl": "Tapeta na pulpit ze strony T-TIME, tajwańskiego wydawcy gry.",
+    "en": "Desktop wallpaper from the site of T-TIME, the Taiwanese publisher.",
+    "ko": "대만 퍼블리셔 T-TIME 사이트의 바탕화면입니다."
+   },
+   "path": "archives/ttime/d-01(1024).bmp",
+   "date": "",
+   "sort": "2001-08-25",
+   "lang": "",
+   "source": {
+    "name": {
+     "pl": "Archiwum T-TIME w muzeum",
+     "en": "T-TIME archive in the museum",
+     "ko": "박물관의 T-TIME 보존본"
+    },
+    "url": "viewer.html?site=ttime"
+   },
+   "preview": "gallery/thumbs/website-ttime-d-01-1024.webp",
+   "size": 2359352,
+   "sha256": "c13ffd47b68c977f7766f6e764b9868b6f26bad6cfd2f3fdca5c263d094a9853"
+  },
+  {
+   "id": "wall-2-1024",
+   "cat": "extras",
+   "name": {
+    "pl": "Tapeta tajwańska 2, 1024x768",
+    "en": "Taiwanese wallpaper 2, 1024x768",
+    "ko": "대만판 배경화면 2, 1024x768"
+   },
+   "desc": {
+    "pl": "Tapeta na pulpit ze strony T-TIME, tajwańskiego wydawcy gry.",
+    "en": "Desktop wallpaper from the site of T-TIME, the Taiwanese publisher.",
+    "ko": "대만 퍼블리셔 T-TIME 사이트의 바탕화면입니다."
+   },
+   "path": "archives/ttime/d-02(1024).bmp",
+   "date": "",
+   "sort": "2001-08-25",
+   "lang": "",
+   "source": {
+    "name": {
+     "pl": "Archiwum T-TIME w muzeum",
+     "en": "T-TIME archive in the museum",
+     "ko": "박물관의 T-TIME 보존본"
+    },
+    "url": "viewer.html?site=ttime"
+   },
+   "preview": "gallery/thumbs/website-ttime-d-02-1024.webp",
+   "size": 2359352,
+   "sha256": "ae8497474380b573df4935d9609b915a0261d0dc28090b166ea428574fa60e4c"
+  }
+ ]
+}

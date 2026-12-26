@@ -505,3 +505,40 @@ html.win-max[data-theme=xp] .main-window>.window-title{border-radius:0!important
 @media(max-width:750px){html.win-max .gallery-window{overflow:auto}html.win-max .fixes-app{flex:1;min-height:0;overflow:auto}}
 /* While dragging, an archived page in the frame must not take the pointer */
 .win-dragging iframe{pointer-events:none}.win-dragging{user-select:none}
+/* Files page (files.js): the Gallery window with a sortable list and a description pane at the bottom */
+.files-page .gbody{grid-template-rows:minmax(0,1fr) auto}
+.flist,.fdet{background:#fff;color:#111;border:2px solid;border-color:#808080 #fff #fff #808080;overflow:auto;min-height:0;min-width:0}
+.flist table{width:100%;border-collapse:collapse}
+.flist thead th{position:sticky;top:0;z-index:1;padding:0;background:#c0c0c0;text-align:left;font-weight:normal}
+.flist thead button{display:block;width:100%;padding:4px 8px;border:1px solid;border-color:#fff #808080 #808080 #fff;background:none;color:inherit;text-align:left;white-space:nowrap}
+.flist thead button:active{border-color:#808080 #fff #fff #808080}
+.flist thead i{margin-left:6px;font-size:9px;font-style:normal}
+.fgroup th{padding:12px 8px 4px;color:#000080;text-align:left;border-bottom:1px solid #c0c0c0}
+.flist td{padding:0 8px;height:26px;white-space:nowrap}
+.flist tr[data-id]{cursor:pointer;scroll-margin:28px 0 4px}
+.flist .c-name{width:42%;padding-left:0}
+.flist td.c-name button{display:flex;align-items:center;gap:7px;width:100%;min-height:26px;padding:2px 8px;border:0;background:none;color:inherit;text-align:left;outline-offset:-3px}
+.flist td img{width:16px;height:16px;flex:none}
+.flist tr[data-id]:hover td{background:#e4e4f4}
+.flist tr.lost td{color:#6e6e6e}.flist tr.lost img{filter:grayscale(1) opacity(.5)}
+.flist tr.on td,.flist tr.on:hover td{background:#000080;color:#fff}.flist tr.lost.on td{color:#d0d0e0}
+.flist .gempty{padding:12px}
+.fdet{grid-column:1/-1;display:flex;justify-content:space-between;gap:24px;max-height:min(38vh,290px);padding:12px 14px;line-height:1.5}
+.fdet-text{min-width:0}.fdet h2{margin:0;font-size:15px}.fdet p{margin:3px 0 0;max-width:95ch}.fdet .fdet-hint{color:#666;margin:0}
+.fdet ul{margin:4px 0 0;padding-left:20px}
+.fdet dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 14px;margin:8px 0 0}.fdet dt{color:#666}.fdet dd{margin:0;overflow-wrap:anywhere}.fdet dd code{font-size:12px}
+.fdet dd a{color:#000080}
+.fdet-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:230px}.fdet-side img{max-width:100%;max-height:150px;object-fit:contain}
+.fget{padding:6px 16px;background:#c0c0c0;color:#111;border:2px solid;border-color:#fff #555 #555 #fff;outline:1px solid #111;font-weight:bold;text-align:center;text-decoration:none}
+.fget:active{border-color:#555 #fff #fff #555}.fget-have{font-weight:normal}
+html[data-theme=xp] .flist thead th{background:#ece9d8}html[data-theme=xp] .flist thead button{border-color:#fff #c5c2b2 #c5c2b2 #fff}
+html[data-theme=xp] .flist tr.on td{background:#316ac5}html[data-theme=xp] .flist tr.lost.on td{color:#e4ebf8}
+html[data-theme=xp] .fget{background:linear-gradient(#fff,#ecebe5 80%,#d6d0c5);border:1px solid #003c74;border-radius:3px;outline:0}
+@media(max-width:750px){
+.flist{overflow:visible}.flist .c-file,.flist .c-date,.flist .c-lang{display:none}
+.flist .c-name{width:auto}.flist td{white-space:normal}.flist td.c-size{white-space:nowrap}.flist td.c-name button{min-height:38px}
+.flist .fdet-row td{height:auto;padding:0}
+.flist .fdet{display:block;max-height:none;border:0;border-bottom:1px solid #808080;background:#f1f1ea}
+.fdet-side{align-items:flex-start;margin-top:12px;max-width:none}
+.files-page .fdet dl{display:block}.fdet dd{margin-bottom:6px}
+}
