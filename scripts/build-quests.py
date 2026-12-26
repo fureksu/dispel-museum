@@ -2,7 +2,7 @@
 """Build the Zadania section of blog.html from scripts/quests.py, with the rewards read from the event scripts.
 
 Writes between quests:start / quests:end. Run after build-maps.py:
-python3 scripts/build-quests.py /path/to/Dispel /path/to/2001-patch-files /path/to/fan-patch/_Data [-v]
+python3 scripts/build-quests.py /path/to/Dispel /path/to/2001-patch-files /path/to/fan-patch/_Data /path/to/CD-version [-v]
 A script known only from the fan patch stops the build: write that reward by hand from a 2001 source, or as quests.NONE, and move the quest to OPEN.
 """
 import collections, html, importlib.util, re, sys
@@ -13,7 +13,6 @@ from quests import FILES, MAIN, OPEN, SIDE
 spec = importlib.util.spec_from_file_location('commands', Path(__file__).with_name('build-commands.py'))
 cmd = importlib.util.module_from_spec(spec); spec.loader.exec_module(cmd)
 arm, e = cmd.arm, html.escape
-NAMES = {'Smocza zbroja 2': 'Czerwona smocza zbroja łuskowa'}   # as in Zbrojownia
 UNITS = ['szt. złota', 'PD', 'morale']
 
 
@@ -29,7 +28,7 @@ def reward(parts, scripts, item):
         source = scripts(part)
         for a, b, n in re.findall(r'(?i)addskilltochar\(\s*\w+\s*,\s*(1[234])()\s*,\s*(-?\d+)\s*\)', source): sums[{'12': 'morale', '13': 'PD', '14': 'szt. złota'}[a]] += int(n)
         got = [(int(k), int(i)) for k, i in re.findall(r'(?i)getitem\(\s*(\d+)\s*,\s*(\d+)', source)] + [divmod(int(n), 256) for n in re.findall(r'(?i)drawitem\(\s*(\d+)', source)]
-        for key in got: things[NAMES.get(item[key], item[key])] += 1
+        for key in got: things[item[key]] += 1
     gold = [f'{sums["szt. złota"]} szt. złota'] if sums['szt. złota'] > 0 else []
     return ', '.join(gold + [n + (f' ×{c}' if c > 1 else '') for n, c in things.items()] + ([f'{sums["PD"]} PD'] if sums['PD'] else []) + ([f'{sums["morale"]:+d} morale'] if sums['morale'] else []))
 

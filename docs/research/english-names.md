@@ -15,14 +15,14 @@ The game was made in Korean, but its authors named files in English, and the `Di
 
 - **English** columns are a cleaned-up spelling. `Code style` marks the exact text in the files.
 - Words in brackets are ours: they explain a file name that says too little.
-- "Polish 1.44" is the name in the Polish game, to help find the item.
+- "Polish 1.41" is the name in the Polish game, to help find the item.
 - Not found in English anywhere: dungeon and town names (levels are only numbered, `dun01` to `dun25`), quests and dialogs.
 
 ## Monsters
 
 Names from `Monster.ini` and the picture files. All 36 monsters have one.
 
-| No. | English | Picture file | Sound files | Korean (Monster.db) | Polish 1.44 |
+| No. | English | Picture file | Sound files | Korean (Monster.db) | Polish 1.41 |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Goblin | `Goblin.spr` | `Goblin` | 고블린 | Goblin |
 | 2 | Claw Goblin | `Claw-Goblin.spr` | `Claw` | 크로우고블린 | Pełzający Goblin |
@@ -79,7 +79,7 @@ The picture files only give a type and a number (`9i_sword5.spr`), so the names 
 
 ### Armour
 
-| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.44 |
+| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.41 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Leather Armor | translated | 가죽 갑옷 | `1i_armor1.spr` | `armor1.spr` | Skórzana zbroja |
 | 1 | Ring Mail | English word | 링 메일 | `1i_armor2.spr` | `armor3.spr` | Zbroja pierścieniowa |
@@ -90,7 +90,7 @@ The picture files only give a type and a number (`9i_sword5.spr`), so the names 
 
 ### Trousers
 
-| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.44 |
+| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.41 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 6 | Leather Trousers | translated | 가죽 바지 | `2i_trousers1.spr` | `trousers1.spr` | Skórzane spodnie |
 | 7 | Cloth Trousers | translated | 천 바지 | `2i_trousers2.spr` | `trousers2.spr` | Spodnie |
@@ -98,14 +98,14 @@ The picture files only give a type and a number (`9i_sword5.spr`), so the names 
 
 ### Wrists and gloves
 
-| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.44 |
+| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.41 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 9 | Wrist Guard | translated | 손목 보호대 | `3i_wrist1.spr` | `wrist.spr` | Nadgarstniki |
 | 10 | Gauntlet | English word | 건틀릿 | `3i_wrist2.spr` | `guntlet.spr` | Rękawice |
 
 ### Boots
 
-| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.44 |
+| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.41 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 11 | Leather Boots | English word | 가죽 부츠 | `4i_boot1.spr` | `boot.spr` | Lekkie buty |
 | 12 | Cloth Boots | English word | 천 부츠 | `4i_boot2.spr` | `boot.spr` | Wygodne buty |
@@ -114,7 +114,7 @@ The picture files only give a type and a number (`9i_sword5.spr`), so the names 
 
 ### Robes
 
-| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.44 |
+| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.41 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 15 | Robe | English word | 로브 | `5i_robe1.spr` | `robe.spr` | Toga |
 | 16 | Battle Robe | English word | 배틀 로브 | `5i_robe2.spr` | `robe.spr` | Bitewna toga |
@@ -124,7 +124,7 @@ The picture files only give a type and a number (`9i_sword5.spr`), so the names 
 
 ### Plate armour
 
-| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.44 |
+| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.41 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 20 | Plate Armor | English word | 플레이트 아머 | `6i_plarmor1.spr` | `armor3.spr` | Zbroja płytowa |
 | 21 | Ancient Armor | translated | 고대의 갑옷 | `6i_plarmor2.spr` | `armor3.spr` | Starożytna zbroja |
@@ -133,7 +133,7 @@ The picture files only give a type and a number (`9i_sword5.spr`), so the names 
 
 ### Helmets
 
-| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.44 |
+| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.41 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 24 | Leather Cap | English word | 가죽 캡 | `7i_cap1.spr` | `cap.spr` | Skórzany szyszak |
 | 25 | Metal Cap | English word | 금속 캡 | `7i_cap2.spr` | `cap.spr` | Żelazny szyszak |
@@ -144,7 +144,7 @@ The picture files only give a type and a number (`9i_sword5.spr`), so the names 
 
 ### Badges
 
-| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.44 |
+| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.41 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 30 | Black Eagle Badge | translated | 독수리 검정 휘장 | `8i_badge1.spr` | `badge.spr` | Emblemat czarnego orła |
 | 31 | Black Lion Badge | translated | 사자 검정 휘장 | `8i_badge2.spr` | `badge.spr` | Emblemat czarnego lwa |
@@ -158,7 +158,7 @@ The picture files only give a type and a number (`9i_sword5.spr`), so the names 
 
 ### Swords
 
-| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.44 |
+| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.41 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 39 | Dagger | translated | 단검 | `9i_sword1.spr` | `sword.spr` | Sztylet |
 | 40 | Long Sword | English word | 롱소드 | `9i_sword2.spr` | `sword.spr` | Długi miecz |
@@ -170,7 +170,7 @@ The picture files only give a type and a number (`9i_sword5.spr`), so the names 
 
 ### Shields
 
-| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.44 |
+| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.41 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 46 | Small Shield | English word | 스몰 쉴드 | `ai_shield1.spr` | `shield.spr` | Mała tarcza |
 | 47 | Round Shield | English word | 라운드 쉴드 | `ai_shield2.spr` | `shield.spr` | Okrągła tarcza |
@@ -181,7 +181,7 @@ The picture files only give a type and a number (`9i_sword5.spr`), so the names 
 
 ### Axes, maces and scythe
 
-| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.44 |
+| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.41 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 52 | Axe | English word | 엑스 | `bi_axe1.spr` | `axe.spr` | Topór |
 | 53 | Great Axe | English word | 그레이트 엑스 | `bi_axe2.spr` | `axe.spr` | Duży topór |
@@ -193,7 +193,7 @@ The picture files only give a type and a number (`9i_sword5.spr`), so the names 
 
 ### Spears and polearms
 
-| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.44 |
+| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.41 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 59 | Spear | English word | 스피어 | `bi_spear1.spr` | `spear.spr` | Włócznia |
 | 60 | Dragon Spear | English word | 드래곤 스피어 | `bi_spear2.spr` | `spear.spr` | Smocza włócznia |
@@ -205,7 +205,7 @@ The picture files only give a type and a number (`9i_sword5.spr`), so the names 
 
 ### Bows
 
-| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.44 |
+| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.41 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 66 | Short Bow | English word | 쇼트 보우 | `bi_bow1.spr` | `bow.spr` | Krótki łuk |
 | 67 | Long Bow | English word | 롱 보우 | `bi_bow2.spr` | `bow.spr` | Długi łuk |
@@ -217,7 +217,7 @@ The picture files only give a type and a number (`9i_sword5.spr`), so the names 
 
 ### Staffs
 
-| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.44 |
+| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.41 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 73 | Staff | English word | 스태프 | `bi_staff1.spr` | `staff.spr` | Laska 1 |
 | 74 | Arc Staff | English word | 아크스태프 | `bi_staff2.spr` | `staff.spr` | Laska 2 |
@@ -229,11 +229,11 @@ The picture files only give a type and a number (`9i_sword5.spr`), so the names 
 
 ### Special items
 
-| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.44 |
+| No. | English | Korean name is | Korean (2001) | Inventory picture | Ground picture | Polish 1.41 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 80 | Chakra's Gauntlet | English word | 챠크라의 건틀릿 | `3i_wrist2.spr` | `guntlet.spr` | Rękawica Chakry |
-| 81 | Dragon Armor | English word | 드래곤 아머 | `1i_armor4.spr` | `armor3.spr` | Smocza zbroja 1 |
-| 82 | Red Dragon Armor | English word | 레드 드래곤 아머 | `1i_armor4.spr` | `armor3.spr` | Smocza zbroja 2 |
+| 81 | Dragon Armor | English word | 드래곤 아머 | `1i_armor4.spr` | `armor3.spr` | Smocza zbroja łuskowa |
+| 82 | Red Dragon Armor | English word | 레드 드래곤 아머 | `1i_armor4.spr` | `armor3.spr` | Czerwona smocza zbroja łuskow |
 | 83 | Horus's Bow | English word | 호러스의 보우 | `bi_bow7.spr` | `bow.spr` | Łowczy Łuk Horusa |
 | 84 | Robe of Possibility | English word | 가능성의 로브 | `5i_robe1.spr` | `robe.spr` | Toga Możliwości |
 | 85 | Abel Staff | English word | 아벨스태프 | `bi_staff1.spr` | `staff.spr` | Laska 8 |
@@ -241,7 +241,7 @@ The picture files only give a type and a number (`9i_sword5.spr`), so the names 
 
 ## Healing items
 
-| No. | English | Picture file | Polish 1.44 |
+| No. | English | Picture file | Polish 1.41 |
 | --- | --- | --- | --- |
 | 0 | Herb | `1_herb.spr` | Zioło |
 | 1 | Heal Potion | `2_healpotion.spr` | Mikstura lecznicza |
@@ -253,7 +253,7 @@ The picture files only give a type and a number (`9i_sword5.spr`), so the names 
 
 ## Upgrade items
 
-| No. | English | Picture file | Korean (2001) | Polish 1.44 |
+| No. | English | Picture file | Korean (2001) | Polish 1.41 |
 | --- | --- | --- | --- | --- |
 | 0 | Blood Moss | `1_moss.spr` | 피이끼 | Krwawy mech |
 | 1 | Leb Seed | `2_lebseed.spr` | 레브의 씨앗 | Nasiona Leb |
@@ -266,7 +266,7 @@ The picture files only give a type and a number (`9i_sword5.spr`), so the names 
 | 8 | Roc's Feather | `9_roc.spr` | 록의 깃털 | Pióro Roka |
 | 9 | Serpent's Head | `a_serpent.spr` | 독사의 머리 | Głowa Węża |
 | 10 | Mandrake Root | `b_mandrake.spr` | 맨드레이크의 뿌리 | Korzeń Mandragory |
-| 11 | Bat's Fang | `c_bat.spr` | 박쥐의 송곳니 | Kły Nietoperza |
+| 11 | Bat's Fang | `c_bat.spr` | 박쥐의 송곳니 | Kły Nietoperzy |
 | 12 | Fire Worm Larva | `d_fireworm.spr` | 파이어 웜의 유충 | Larwa Ognistego Robaka |
 | 13 | Firming Potion | `e_firming.spr` | 퍼밍 포션 | Mocny Napój |
 | 14 | Solvent (the file says bond) | `f_bond.spr` | 용매 | Rozpuszczalnik |
@@ -275,7 +275,7 @@ The picture files only give a type and a number (`9i_sword5.spr`), so the names 
 
 Numbers 15 to 55 are the spell scrolls, listed under Spells.
 
-| No. | English | Picture file | Polish 1.44 |
+| No. | English | Picture file | Polish 1.41 |
 | --- | --- | --- | --- |
 | 0 | Gold | `gold.spr` | Monety |
 | 1 | Master Key | `masterkey.spr` | Wytrych |
@@ -299,7 +299,7 @@ Numbers are those of `Magic.db`. The program writes the names in capitals withou
 
 ### Normal magic
 
-| No. | English | In the program | Scroll picture | Polish 1.44 (scroll, cut off by the file) |
+| No. | English | In the program | Scroll picture | Polish 1.41 (scroll, cut off by the file) |
 | --- | --- | --- | --- | --- |
 | 1 | Fire Bolt | `FIREBOLT` | `1_firebolt.spr` | Ognisty Pio |
 | 2 | Magic Arrow | `MAGICARROW` | `3_magicarrow.spr` | Magiczna strzała |
@@ -317,7 +317,7 @@ Numbers are those of `Magic.db`. The program writes the names in capitals withou
 
 ### Holy magic
 
-| No. | English | In the program | Scroll picture | Polish 1.44 (scroll, cut off by the file) |
+| No. | English | In the program | Scroll picture | Polish 1.41 (scroll, cut off by the file) |
 | --- | --- | --- | --- | --- |
 | 14 | Bless | `BLESS` | `3_bless.spr` | Błogosławieństwo |
 | 15 | Holy Grab | `HOLYGRAB` | `2_holygrab.spr` | Święte przejęcie |
@@ -332,7 +332,7 @@ Numbers are those of `Magic.db`. The program writes the names in capitals withou
 
 ### Dark magic
 
-| No. | English | In the program | Scroll picture | Polish 1.44 (scroll, cut off by the file) |
+| No. | English | In the program | Scroll picture | Polish 1.41 (scroll, cut off by the file) |
 | --- | --- | --- | --- | --- |
 | 24 | Curse | `CURSE` | `1_curse.spr` | Klątwa |
 | 25 | Bloodlust | `BLOODLUST` | `5_bloodlust.spr` | Żądza krwi |
@@ -347,7 +347,7 @@ Numbers are those of `Magic.db`. The program writes the names in capitals withou
 
 ### Spiritual magic
 
-| No. | English | In the program | Scroll picture | Polish 1.44 (scroll, cut off by the file) |
+| No. | English | In the program | Scroll picture | Polish 1.41 (scroll, cut off by the file) |
 | --- | --- | --- | --- | --- |
 | 34 | Salamander | `SALAMANDAR` | `3_salamandar.spr` | Szpon Salamandara |
 | 35 | Efreet | `EFREET` | `9_efreet.spr` | Gniew Efreeta |
@@ -366,20 +366,20 @@ Only in multiplayer (`DispelMulti.exe`): `CONCENTRATION`, `WINDYARMOR`, `INFRAVI
 
 Names from the picture files `ev_*.spr`. The files are often shortened, so the Blog completes some of them: that part of the name is ours.
 
-| No. | English | In the Blog | Picture file | Polish 1.44 |
+| No. | English | In the Blog | Picture file | Polish 1.41 |
 | --- | --- | --- | --- | --- |
-| 0 | Book | Master's Book | `ev_book.spr` | Księga mistrza |
-| 1 | Rich Key | Rich Man's Key | `ev_richkey.spr` | Klucz bogacza |
+| 0 | Book | Master's Book | `ev_book.spr` | Księga Mędrców |
+| 1 | Rich Key | Rich Man's Key | `ev_richkey.spr` | Klucz Bogactwa |
 | 2 | Letter | Uncle's Letter | `ev_letter.spr` | List wuja |
-| 3 | Necklace | Rich Man's Necklace | `ev_necklace.spr` | Naszyjnik bogacza |
+| 3 | Necklace | Rich Man's Necklace | `ev_necklace.spr` | Naszyjnik Bogactwa |
 | 4 | Bandit Key | Bandit Key | `ev_banditkey.spr` | Klucz bandytów |
 | 5 | Hammer | Craftsman's Hammer | `ev_hammer.spr` | Młotek rzemieślnika |
 | 6 | Orchid | Orchid of the Gods | `ev_orchid.spr` | Orchidea Bogów |
 | 7 | Papal (court card) | Papal Court Card | `ev_papal.spr` | Karta papieskiego dworu |
 | 8 | "capmark" (palace mark) | Shereg Palace Mark | `ev_capmark.spr` | Znak pałacu Shereg |
 | 9 | Pendant | Jusen's Pendant | `ev_pendant.spr` | Wisiorek Jusena |
-| 10 | Bara (Vara's spirit stone) | Vara's Spirit Stone | `ev_bara.spr` | Kamień Ducha Vary |
-| 11 | Numa (spirit stone) | Numa's Spirit Stone | `ev_numa.spr` | Kamień Ducha Numy |
+| 10 | Bara (Vara's spirit stone) | Vara's Spirit Stone | `ev_bara.spr` | Kamień Duchów Vary |
+| 11 | Numa (spirit stone) | Numa's Spirit Stone | `ev_numa.spr` | Kamień Duchów Numy |
 | 12 | Haras (spirit stone) | Harass's Spirit Stone | `ev_haras.spr` | Kamień Ducha Harassa |
 | 13 | Sky (gem) | Sky Gem | `ev_sky.spr` | Klejnot Nieba |
 | 14 | Earth (gem) | Earth Gem | `ev_earth.spr` | Klejnot Ziemi |
@@ -389,10 +389,10 @@ Names from the picture files `ev_*.spr`. The files are often shortened, so the B
 | 18 | Horseshoes | Best Horseshoes | `ev_hshoes.spr` | Najlepsza podkowa |
 | 19 | Fish | Pirapi Fish | `ev_fish.spr` | Ryba Pirapi |
 | 20 | Rum | Slime Rum | `ev_rum.spr` | Szlamowy Rum |
-| 21 | Elder Key | Elder's House Key | `ev_elderkey.spr` | Klucz do domu Starszego |
+| 21 | Elder Key | Elder's House Key | `ev_elderkey.spr` | Klucz do domu seniora |
 | 22 | Stone | Ebony Stone | `ev_stone.spr` | Hebanowy Kamień |
-| 23 | Medal | Earth Medal | `ev_medal.spr` | Medal Ziemi |
-| 24 | Dman (chronicle) | Dman Chronicle | `ev_dman.spr` | Kronika Dman |
+| 23 | Medal | Earth Medal | `ev_medal.spr` | Ziemski medal |
+| 24 | Dman (chronicle) | Dman Chronicle | `ev_dman.spr` | Księga historyczna Dman |
 | 25 | Pack | Mhudin's Pack | `ev_pack.spr` | Plecak Mhudina |
 | 26 | "eorchid" (fake orchid) | Fake Orchid | `ev_eorchid.spr` | Fałszywa orchidea |
 | 27 | Gem 1 | Light Gem 1 | `ev_gem1.spr` | Klejnot Światła 1 |
@@ -407,22 +407,22 @@ Names from the picture files `ev_*.spr`. The files are often shortened, so the B
 | 36 | Dog Tooth | Wolf's Tooth | `ev_dogtooth.spr` | Wilczy Kieł |
 | 37 | Snow | Eternal Snow | `ev_snow.spr` | Wieczny Śnieg |
 | 38 | Mask | Mask of Maim | `ev_mask.spr` | Maska Maim |
-| 39 | Minstrel (lute) | Minstrel's Lute | `ev_minstrel.spr` | Lutnia barda |
+| 39 | Minstrel (lute) | Minstrel's Lute | `ev_minstrel.spr` | Wędrowny minstrel Ryutt |
 | 40 | Shatra (leaf) | Shatra Leaf | `ev_shatra.spr` | Liść Shatry |
-| 41 | Ashes | Ashes | `ev_ashes.spr` | Prochy |
+| 41 | Ashes | Ashes | `ev_ashes.spr` | Piopioły |
 | 42 | Orgel (letter) | Orgel's Letter | `ev_orgel.spr` | List Orgela |
-| 43 | Scale | White Dragon Scale | `ev_scale.spr` | Łuska Białego Smoka |
+| 43 | Scale | White Dragon Scale | `ev_scale.spr` | Łuska Smoka |
 | 44 | Sahban (diary) | Savan's Diary | `ev_sahban.spr` | Dziennik Savana |
-| 45 | Heart | Frozen Heart | `ev_heart.spr` | Zamarznięte Serce |
+| 45 | Heart | Frozen Heart | `ev_heart.spr` | Zaginione serce |
 | 46 | Light Tarot | Light Tarot | `ev_ltallot.spr` | Karta Śmierci Tarota |
 | 47 | Death Tarot | Death Tarot | `ev_dtallot.spr` | Karta Światła Tarota |
 | 48 | Red Scale | Red Dragon Scale | `ev_rscale.spr` | Łuska Czerwonego Smoka |
-| 49 | Dyeing (dye) | Dyes | `ev_dyeing.spr` | Eliksiry |
-| 50 | Magic Dyeing (dye) | Magic Dyes | `ev_mdyeing.spr` | Magiczne eliksiry |
+| 49 | Dyeing (dye) | Dyes | `ev_dyeing.spr` | Barwiąca pigułka |
+| 50 | Magic Dyeing (dye) | Magic Dyes | `ev_mdyeing.spr` | Magiczna barwiona pigułka |
 | 51 | "cletter" (tailor's letter) | Tailor's Letter | `ev_cletter.spr` | List krawca |
 | 52 | Wisdom Potion | Wisdom Potion | `ev_wpotion.spr` | Lek Mądrości |
-| 53 | Prince's Necklace | Prince's Necklace | `ev_pnecklace.spr` | Naszyjnik księcia |
-| 54 | Mud | Mud | `ev_mud.spr` | Borowina |
+| 53 | Prince's Necklace | Prince's Necklace | `ev_pnecklace.spr` | Naszyjnik księżniczki |
+| 54 | Mud | Mud | `ev_mud.spr` | Lecznicze błoto |
 | 55 | Kindling | Kindling | `ev_kindling.spr` | Pochodzenie duchów |
 | 56 | Ice Pendant | Ice Pendant | `ev_ipendant.spr` | Lodowy Wisiorek |
 | 57 | Devil's Cube | Devil's Cube | `ev_dcuve.spr` | Kostka Diabła |
@@ -433,11 +433,11 @@ Names from the picture files `ev_*.spr`. The files are often shortened, so the B
 | 62 | Will (testament) | Beth Yam's Will | `ev_will.spr` | Testament Beth Yam |
 | 63 | "fnote" (fishery note) | Fishery Note | `ev_fnote.spr` | Dokument zarządcy łowiska |
 | 64 | "cring" (royal ring) | Royal Family Ring | `ev_cring.spr` | Pierścień rodziny królewskiej |
-| 65 | Bear Sole | White Bear Paws | `ev_bearsole.spr` | Łapy białego niedźwiedzia |
+| 65 | Bear Sole | White Bear Paws | `ev_bearsole.spr` | Podeszwa stopy białego niedźw |
 | 66 | Vane | Wind Spirit Vane | `ev_vane.spr` | Wskaźnik Duchów Wiatru |
 | 67 | Undead Arm | Undead Arm | `ev_uarm.spr` | Ręka Ożywieńca |
 | 68 | Snow Crystal | Snow Crystal | `ev_scrystal.spr` | Śniegowy Kryształ |
-| 69 | Medical Stuff | Medical Supplies | `ev_mstuff.spr` | Medykamenty |
+| 69 | Medical Stuff | Medical Supplies | `ev_mstuff.spr` | Przedmioty medyczne |
 | 70 | Creation Key | Creation Key | `ev_ckey.spr` | Klucz Tworzenia |
 | 71 | Keep Key | Keep Key | `ev_kkey.spr` | Klucz Ochotników |
 | 72 | Destruction Key | Destruction Key | `ev_dkey.spr` | Klucz Zniszczenia |
@@ -454,8 +454,8 @@ Names from the picture files `ev_*.spr`. The files are often shortened, so the B
 | 83 | Rib | Rib | `ev_rib.spr` | Mięso |
 | 84 | Rusty Sickle | Rusty Sickle | `ev_rsicle.spr` | Zardzewiały sierp |
 | 85 | Rusty Sword | Rusty Sword | `ev_rsword.spr` | Zardzewiały miecz |
-| 86 | Beast Eye | Beast Eyes | `ev_beye.spr` | Oczy bestii |
-| 87 | Dead Man Key | Dead Man's Key | `ev_dmkey.spr` | Klucz posłańca |
+| 86 | Beast Eye | Beast Eyes | `ev_beye.spr` | Oczy bestii (oczy na trzecim |
+| 87 | Dead Man Key | Dead Man's Key | `ev_dmkey.spr` | Klucz posłańca (klucz na trze |
 
 ## People
 
@@ -666,7 +666,7 @@ From the 2001 `Dispel.exe`:
 
 Short forms used in the 2001 item descriptions:
 
-| English | Polish 1.44 | Meaning |
+| English | Polish 1.41 | Meaning |
 | --- | --- | --- |
 | `HP` | `PZ` | Hit points |
 | `MP` | `PM` | Magic points |
@@ -706,7 +706,7 @@ Others: `Necromencer` = Necromancer, `ev_dcuve.spr` = Devil's Cube, `ev_dtallot.
 
 Where the English file name or the Korean name says something else than the Polish game:
 
-| Polish 1.44 | English in the files | Note |
+| Polish 1.41 | English in the files | Note |
 | --- | --- | --- |
 | Hiena | Blink Dog | Korean 블링크독 is also "Blink Dog" |
 | Minotaur | Minotaur | The Korean name in `Monster.db` is 켄타로스, "Centaurus" |
@@ -715,7 +715,8 @@ Where the English file name or the Korean name says something else than the Poli
 | Buława | Bulova ? | Korean 블로바; `b_axe6.spr` puts it among the axes |
 | Partyzana | Pole Axe | Korean 폴 엑스 |
 | Nadziak | Lancer | Korean 랜서 |
-| Eliksiry, magiczne eliksiry | Dyeing, Magic Dyeing | The files speak of dye, not potions |
+| Barwiąca pigułka, magiczna barwiona pigułka | Dyeing, Magic Dyeing | The files speak of dye only, not pills |
+| Wędrowny minstrel Ryutt | Minstrel | The item is a lute. The Polish dialogs call it Rhoot |
 | Mięso | Rib | The altar it goes to is `FleshAltar.spr` |
 | Pochodzenie duchów | Kindling | `Extra.ini` calls the matching pillar 정령의 불씨, "spirit ember" |
 | Karta Śmierci Tarota, Karta Światła Tarota | Light Tarot, Death Tarot | The two Polish names are swapped in `EventItem.db`: item 46 (`ev_ltallot.spr`) is the Light card, item 47 (`ev_dtallot.spr`) the Death card. See fix 23 |

@@ -7,7 +7,7 @@ Event.ini and Ref/Event*.scr. Event descriptions are the comments of Event.ini, 
 Original game only: events that had no script in 2001 (NULL_2001) are left out, and what a script does is left out when the
 fan patch changed it and no 2001 copy is known.
 Writes between commands:start / commands:end.
-Run after build-maps.py: python3 scripts/build-commands.py /path/to/Dispel /path/to/Patch565 /path/to/fan-patch/_Data [-v]
+Run after build-maps.py: python3 scripts/build-commands.py /path/to/Dispel /path/to/Patch565 /path/to/fan-patch/_Data /path/to/CD-version [-v]
 """
 import html, importlib.util, re, struct, sys
 from pathlib import Path
@@ -15,7 +15,7 @@ from pathlib import Path
 spec = importlib.util.spec_from_file_location('spells', Path(__file__).with_name('build-spells.py'))
 magic = importlib.util.module_from_spec(spec); spec.loader.exec_module(magic)
 arm = magic.arm
-GAME, ORIGINAL, FAN = (Path(a) for a in sys.argv[1:4])
+GAME, ORIGINAL, FAN, CD = (Path(a) for a in sys.argv[1:5])   # CD: clean PL 1.41, the source of item and diary names
 e = html.escape
 
 CODES = [
@@ -78,7 +78,7 @@ NULL_2001 = {661, 666}
 GROUPS = {1: 'Start gry i przejścia między krainami', 6: 'Zamki i dwór papieski', 14: 'Lochy w Aesh', 30: 'Lochy w Shereg', 44: 'Lochy w Yam', 58: 'Loch Pieczęci (Harass)',
           70: 'Główny wątek', 201: None, 801: 'Duchy żywiołów', 901: 'Drużyna', 1001: 'Ogólne', 1031: 'Loch Pieczęci', 1095: 'Loch Wilka', 1111: 'Loch Mainamaia', 1121: 'Loch Yeti',
           1131: 'Loch Halroma', 1171: 'Loch Białego Smoka', 1181: 'Loch Czerwonego Smoka', 1191: 'Loch Balroka', 1201: 'Loch Kościejów', 1251: 'Handel: Śniegowy Kryształ',
-          1281: 'Handel: Wieczny Śnieg', 1311: 'Handel: medykamenty', 1341: 'Handel: Szlamowy Rum', 1371: 'Handel: ryba Pirapi', 1401: 'Handel: borowina',
+          1281: 'Handel: Wieczny Śnieg', 1311: 'Handel: przedmioty medyczne', 1341: 'Handel: Szlamowy Rum', 1371: 'Handel: ryba Pirapi', 1401: 'Handel: lecznicze błoto',
           1441: 'Nauka targowania się', 1466: 'Nauka percepcji', 1491: 'Nauka rozbrajania pułapek', 1516: 'Nauka kieszonkowstwa', 1541: 'Nauka włamywania', 1571: 'Mistrzowie umiejętności'}
 STALE = {534, 535, 536, 537, 538, 548, 549, 819}   # the comment above belongs to an earlier event
 SWAPPED = {954: 955, 955: 954, 964: 965, 965: 964}   # their two comments are the wrong way round
@@ -101,25 +101,34 @@ WORDS = {
     'aby uzyskać boski kamień Haras': 'Kamień Ducha Harassa', 'aby wejść do ogrodu światła': 'wejście do Ogrodu Światła', 'aby zablokować pałac papieski': 'blokada pałacu papieskiego',
     'aby uniemożliwić wejście...': 'blokada wejścia', 'Lochy Balroga po teleporcie, 2. piętro': 'po teleporcie, 2 poziom', 'Loch Harrasa, 1. piętro': '1 poziom',
 }
+# the comments use the item names of the fan patch; the Blog has those of the CD version
+CD_WORDS = [('naszyjnik bogacza', 'Naszyjnik Bogactwa'), ('naszyjnika księcia', 'naszyjnika księżniczki'), ('naszyjnik księcia', 'naszyjnik księżniczki'), ('klucz do domu Starszego', 'klucz do domu seniora'),
+            ('masz kronikę', 'masz księgę historyczną'), ('masz lutnię', 'masz Rhoot'), ('masz prochy', 'masz piopioły'), ('magicznych eliksirów', 'magicznej barwionej pigułki'), ('magiczne eliksiry', 'magiczną barwioną pigułkę'),
+            ('masz eliksiry', 'masz barwiącą pigułkę'), ('masz łapy niedźwiedzia', 'masz podeszwę stopy niedźwiedzia')]
 SKILLS = ['kieszonkowstwo', 'włamywanie', 'targowanie się', 'percepcja', 'rozbrajanie pułapek', 'broń krawędziowa', 'broń obuchowa', 'łuki', 'broń drzewcowa', 'magia prosta', 'magia święta', 'czarna magia']
 text = lambda path: path.read_bytes().decode('cp1250', 'replace').replace('\r', '')
 files = lambda folder: {f.name.lower(): f for f in sorted(folder.iterdir(), reverse=True)}
 big = lambda s: s[:1].upper() + s[1:]
 
 
+# names longer than the 30 letters of the file
+FULL = {(0, 82): 'Czerwona smocza zbroja łuskowa', (4, 65): 'Podeszwa stopy białego niedźwiedzia', (4, 86): 'Oczy bestii', (4, 87): 'Klucz posłańca'}
+
+
 def items():
     out = {}
     for file, kind, size, picture, _ in ITEMS:
-        b = arm.read(f'CharacterInGame/{file}.db')
+        b = files(CD / 'CharacterInGame')[f'{file}.db'.lower()].read_bytes()
         for i in range(struct.unpack_from('<i', b)[0]): out[kind, i] = big(arm.dec(b[4 + size * i:][:30]))
     out[4, 46], out[4, 47] = out[4, 47], out[4, 46]   # Tarot cards: the Polish file has the two names the wrong way round (fix 23)
+    out.update(FULL)
     names = [name for _, _, spells in magic.SCHOOLS for name, _, _ in spells]
     for n, name in enumerate(names): out[3, magic.FIRST + n] = f'Zwój: {name}'   # the names in the file are cut off
     return out
 
 
 def diary():
-    rows = [l.split('|') for l in text(files(GAME / 'ExtraInGame')['quest.scr']).split('\n') if l[:1].isdigit()]
+    rows = [l.split('|') for l in text(files(CD / 'ExtraInGame')['quest.scr']).split('\n') if l[:1].isdigit()]
     return {int(r[0]): r[2].strip() for r in rows if len(r) > 2 and r[2].strip() not in ('', 'null')}
 
 
@@ -166,8 +175,9 @@ def events(item, quest, party):
         if line.startswith(';'):
             t = re.sub(r'^-->\s*', '', line[1:].strip().rstrip(', ')).strip()
             mission = re.match(r'Misja (\d+)\s*-\s*"?(.*?)"?$', t)
-            if mission and int(mission[1]) < 150: name, word = 'Zadanie: ' + mission[2].replace('"', ''), ''
-            else: word = mission[2] if mission else WORDS.get(t, t)
+            if mission and int(mission[1]) < 150: name, word = 'Zadanie: ' + quest.get(int(mission[1]), mission[2].replace('"', '')), ''
+            else: word = quest.get(int(mission[1]), mission[2]) if mission else WORDS.get(t, t)
+            for a, b in CD_WORDS: word = re.sub(re.escape(a), b, word, flags=re.I)
             if t in party.values(): who = t
             continue
         r = line.strip().split(',')

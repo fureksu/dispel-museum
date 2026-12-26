@@ -2,7 +2,7 @@
 """Write docs/research/english-names.md, the English names that Dispel's own files already hold, and blog-names.js, the names the English Blog shows.
 
 File names, program text, Korean names and Polish names are read from the files; the English readings below are ours.
-Run: python3 scripts/build-english-names.py /path/to/Dispel /path/to/Patch565
+Run: python3 scripts/build-english-names.py /path/to/CD-version /path/to/Patch565   (CD version: clean Polish game, PL 1.41)
 """
 import importlib.util, json, re, struct, sys
 from pathlib import Path
@@ -69,7 +69,8 @@ BLOG_HEAL = HEAL[:5] + ['Basilisk Sting', 'Truth Mirror']
 BLOG_EDIT = EDIT[:14] + ['Solvent']
 BLOG_MISC = MISC[:6] + ['Sextant'] + [f'Soul Gem ({n})' for n in ('Unks', 'Shass', 'Badal', 'Jin', 'Palchen', 'Haren', 'Hakk', 'Hara')]
 BLOG_ALSO = {'Bandyta': 'Bandit', 'Szkielet': 'Skeleton', 'Klejnoty gałki ocznej': 'Eye Gems', 'klejnot gałki ocznej': 'Eye Gem', 'Kamień Runiczny': 'Runestone', 'Biały smok': 'White Dragon',
-             'Karta Światła': 'Light Tarot', 'Karta Śmierci': 'Death Tarot'}   # map legends, quest items and quests
+             'Karta Światła': 'Light Tarot', 'Karta Śmierci': 'Death Tarot',
+             'Czerwona smocza zbroja łuskowa': 'Red Dragon Armor', 'Podeszwa stopy białego niedźwiedzia': 'White Bear Paws', 'Oczy bestii': 'Beast Eyes', 'Klucz posłańca': "Dead Man's Key"}   # map legends, quest items and quests
 NPCS = {9: 'Aesh soldier', 10: 'Shereg soldier', 11: 'Yam soldier', 13: 'Papal guard', 14: 'Papal guard captain', 15: 'Yam knights', 16: 'King of Aesh', 17: 'King of Shereg', 18: 'King of Yam', 19: 'Pope Piach', 20: 'Pope Piach',
         21: 'Hen', 22: 'Hen 2', 23: 'Cow', 24: 'Puppy', 25: 'Horse 1', 26: 'Horse 2', 27: 'Horse 3', 28: 'Cow', 31: 'Grandfather', 32: 'Pot-bellied father', 33: 'Village woman, pink skirt', 34: 'Village woman, blue skirt',
         35: 'Village woman, green skirt', 36: 'Village woman, dark red', 37: 'Village woman, maid', 38: 'Woman', 39: 'Middle-aged man', 40: 'Young man 1', 41: 'Young man 2', 42: 'Boy', 43: 'Girl', 44: 'Drunk',
@@ -118,7 +119,7 @@ def main():
             w = WEAPONS[i]; basis = 'translated' if w.endswith(' t') else 'uncertain' if w.endswith(' ?') else 'English word'
             pics = [dec(exe[0x90fa4 + 45 * (3 * i + j):][:45]).split('\\')[-1] for j in (1, 2)]
             rows.append((i, re.sub(r' [t?]$', '', w), basis, wko[i], code(pics[0]), code(pics[1]), big(wpl[i])))
-        gear += f'### {title}\n\n' + table(['No.', 'English', 'Korean name is', 'Korean (2001)', 'Inventory picture', 'Ground picture', 'Polish 1.44'], rows) + '\n'
+        gear += f'### {title}\n\n' + table(['No.', 'English', 'Korean name is', 'Korean (2001)', 'Inventory picture', 'Ground picture', 'Polish 1.41'], rows) + '\n'
     # ---- items, from the order in which the program loads their pictures (last to first)
     pics = [m[0].decode().split('\\')[-1] for m in re.finditer(rb'(?i)inter\\item_consumption\\[^\0]+', exe)][::-1]
     heal, edit, misc, event = (names(GAME, f, s) for f, s in (('HealItem', 252), ('EditItem', 268), ('MiscItem', 256), ('EventItem', 240)))
@@ -139,7 +140,7 @@ def main():
     assert sorted(SCROLLS) == list(range(1, 42))
     starts = [s for s, _ in SCHOOLS] + [42]
     for (s, title), end in zip(SCHOOLS, starts[1:]):
-        spells += f'### {title}\n\n' + table(['No.', 'English', 'In the program', 'Scroll picture', 'Polish 1.44 (scroll, cut off by the file)'], [(n, SPELLS[n], code(magic[n]), code(scroll[n][0]), big(re.sub(r'^.*?\(|\)$', '', scroll[n][1]))) for n in range(s, end)]) + '\n'
+        spells += f'### {title}\n\n' + table(['No.', 'English', 'In the program', 'Scroll picture', 'Polish 1.41 (scroll, cut off by the file)'], [(n, SPELLS[n], code(magic[n]), code(scroll[n][0]), big(re.sub(r'^.*?\(|\)$', '', scroll[n][1]))) for n in range(s, end)]) + '\n'
     # ---- people and objects
     npc = {int(r[0]): (r[1].strip(), r[2].strip()) for r in rows_of(GAME / 'Npc.ini', 'cp949') if r[1].strip() != 'null' and len(r) > 2}
     party = rows_of(GAME / 'Ref/PartyRef.ref', 'cp1250'); jobs = {'Mag': 'Magician', 'Łucznik': 'Archer', 'Rycerz': 'Knight', 'Wojownik': 'Warrior'}
@@ -172,14 +173,14 @@ The game was made in Korean, but its authors named files in English, and the `Di
 
 - **English** columns are a cleaned-up spelling. `Code style` marks the exact text in the files.
 - Words in brackets are ours: they explain a file name that says too little.
-- "Polish 1.44" is the name in the Polish game, to help find the item.
+- "Polish 1.41" is the name in the Polish game, to help find the item.
 - Not found in English anywhere: dungeon and town names (levels are only numbered, `dun01` to `dun25`), quests and dialogs.
 
 ## Monsters
 
 Names from `Monster.ini` and the picture files. All {len(beasts)} monsters have one.
 
-{table(['No.', 'English', 'Picture file', 'Sound files', 'Korean (Monster.db)', 'Polish 1.44'], beasts)}
+{table(['No.', 'English', 'Picture file', 'Sound files', 'Korean (Monster.db)', 'Polish 1.41'], beasts)}
 Files of monsters that are not in `Monster.ini`; `wave.ini` lists the sounds of all three as added for multiplayer:
 
 {table(['English', 'Picture file'], [(n, code(n.lower() + '.spr')) for n in ('Cyclops', 'Lizardman', 'Specter')])}
@@ -193,15 +194,15 @@ The picture files only give a type and a number (`9i_sword5.spr`), so the names 
 
 {gear}## Healing items
 
-{table(['No.', 'English', 'Picture file', 'Polish 1.44'], [(i, HEAL[i], code(heal_p[i]), big(heal[i])) for i in range(7)])}
+{table(['No.', 'English', 'Picture file', 'Polish 1.41'], [(i, HEAL[i], code(heal_p[i]), big(heal[i])) for i in range(7)])}
 ## Upgrade items
 
-{table(['No.', 'English', 'Picture file', 'Korean (2001)', 'Polish 1.44'], [(i, EDIT[i], code(edit_p[i]), eko[i], big(edit[i])) for i in range(15)])}
+{table(['No.', 'English', 'Picture file', 'Korean (2001)', 'Polish 1.41'], [(i, EDIT[i], code(edit_p[i]), eko[i], big(edit[i])) for i in range(15)])}
 ## Other items
 
 Numbers 15 to 55 are the spell scrolls, listed under Spells.
 
-{table(['No.', 'English', 'Picture file', 'Polish 1.44'], [(i, MISC[i], code(misc_p[i]), big(misc[i])) for i in range(15)])}
+{table(['No.', 'English', 'Picture file', 'Polish 1.41'], [(i, MISC[i], code(misc_p[i]), big(misc[i])) for i in range(15)])}
 ## Spells
 
 Numbers are those of `Magic.db`. The program writes the names in capitals without spaces; the 2001 `Dispel.exe` shows them to the player. The school names come from its button texts ("Normal Magic Button" and so on).
@@ -214,7 +215,7 @@ Only in multiplayer (`DispelMulti.exe`): {', '.join(code(s) for s in online if s
 
 Names from the picture files `ev_*.spr`. The files are often shortened, so the Blog completes some of them: that part of the name is ours.
 
-{table(['No.', 'English', 'In the Blog', 'Picture file', 'Polish 1.44'], [(i, EVENT[i], BLOG_EVENT[i], code(event_p[i]), big(event[i])) for i in range(88)])}
+{table(['No.', 'English', 'In the Blog', 'Picture file', 'Polish 1.41'], [(i, EVENT[i], BLOG_EVENT[i], code(event_p[i]), big(event[i])) for i in range(88)])}
 ## People
 
 ### Party members
@@ -242,7 +243,7 @@ From the 2001 `Dispel.exe`:
 
 Short forms used in the 2001 item descriptions:
 
-{table(['English', 'Polish 1.44', 'Meaning'], [(code(a), code(b) if b != '-' else b, c) for a, b, c in STATS])}
+{table(['English', 'Polish 1.41', 'Meaning'], [(code(a), code(b) if b != '-' else b, c) for a, b, c in STATS])}
 ## Sounds
 
 Groups in `wave.ini` that are not monster names, without their numbers and the M/F for male and female voices:
@@ -264,7 +265,7 @@ Others: `Necromencer` = Necromancer, `ev_dcuve.spr` = Devil's Cube, `ev_dtallot.
 
 Where the English file name or the Korean name says something else than the Polish game:
 
-| Polish 1.44 | English in the files | Note |
+| Polish 1.41 | English in the files | Note |
 | --- | --- | --- |
 | Hiena | Blink Dog | Korean 블링크독 is also "Blink Dog" |
 | Minotaur | Minotaur | The Korean name in `Monster.db` is 켄타로스, "Centaurus" |
@@ -273,7 +274,8 @@ Where the English file name or the Korean name says something else than the Poli
 | Buława | Bulova ? | Korean 블로바; `b_axe6.spr` puts it among the axes |
 | Partyzana | Pole Axe | Korean 폴 엑스 |
 | Nadziak | Lancer | Korean 랜서 |
-| Eliksiry, magiczne eliksiry | Dyeing, Magic Dyeing | The files speak of dye, not potions |
+| Barwiąca pigułka, magiczna barwiona pigułka | Dyeing, Magic Dyeing | The files speak of dye only, not pills |
+| Wędrowny minstrel Ryutt | Minstrel | The item is a lute. The Polish dialogs call it Rhoot |
 | Mięso | Rib | The altar it goes to is `FleshAltar.spr` |
 | Pochodzenie duchów | Kindling | `Extra.ini` calls the matching pillar 정령의 불씨, "spirit ember" |
 | Karta Śmierci Tarota, Karta Światła Tarota | Light Tarot, Death Tarot | The two Polish names are swapped in `EventItem.db`: item 46 (`ev_ltallot.spr`) is the Light card, item 47 (`ev_dtallot.spr`) the Death card. See fix 23 |

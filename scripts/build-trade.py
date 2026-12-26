@@ -7,7 +7,7 @@ that start them. None of these scripts was changed by the fan patch; the build s
 What a skill does and the haggling steps were read from Dispel.exe PL 1.41 (haggling: 0x44af4f). The game's own
 descriptions of some upgrades give a wrong "Oporność"; the values here are the ones it uses.
 Writes between trade:start / trade:end. Run after build-maps.py:
-python3 scripts/build-trade.py /path/to/Dispel /path/to/2001-patch-files /path/to/fan-patch/_Data [-v]
+python3 scripts/build-trade.py /path/to/Dispel /path/to/2001-patch-files /path/to/fan-patch/_Data /path/to/CD-version [-v]
 """
 import collections, html, importlib.util, math, re, struct, sys
 from pathlib import Path
@@ -26,7 +26,7 @@ SKILLS = [
     (0, 'Kieszonkowstwo', 'Szansa na kradzież wynosi od 11% na poziomie 0 do 86% na poziomie 100. Każda próba kosztuje 1 morale'),
 ]
 HAGGLE = [('0-29', 4), ('30-44', 7), ('45-54', 10), ('55-64', 13), ('65-74', 16), ('75-84', 19), ('85-100', 21)]
-GOODS = [(19, 'Ryba Pirapi'), (20, 'Szlamowy Rum'), (54, 'Borowina'), (68, 'Śniegowy Kryształ'), (69, 'Medykamenty'), (37, 'Wieczny Śnieg')]   # names as in Przedmioty z zadań
+GOODS = [(19, 'Ryba Pirapi'), (20, 'Szlamowy Rum'), (54, 'Lecznicze błoto'), (68, 'Śniegowy Kryształ'), (69, 'Przedmioty medyczne'), (37, 'Wieczny Śnieg')]   # names as in Przedmioty z zadań
 EVENTS = range(1251, 1594)
 STATS = ['PZ', 'PM', 'SIŁ', 'ZW', 'MM', 'TF', 'UN', 'TRF', 'ATK', 'OBR', 'PGM']   # EditItem.db bonuses from byte 240, labels as in Zbrojownia
 HEAL = {4: 'Leczy zatrucie', 5: 'Leczy paraliż', 6: 'Leczy polimorfię'}

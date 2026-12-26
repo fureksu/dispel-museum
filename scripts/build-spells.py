@@ -42,9 +42,9 @@ STARTER = {15}   # every new character knows it
 # Checked against the event scripts and the 2001 walkthrough (archives/prv/solucja.html).
 FIRE = 'Shereg, na wsch. od Lawy: Ożywiony ogień, za pochodzenie duchów'
 WATER = 'Wodna Wyspa: Mantis, za Maskę Maim'
-EARTH = 'Yam, na płd.-zach. od Tamu: Schody Ziemi, za Medal Ziemi'
+EARTH = 'Yam, na płd.-zach. od Tamu: Schody Ziemi, za Ziemski medal'
 WIND = 'Yam, na płn. od Nahashi: Filar Ducha Wiatru, za Wskaźnik Duchów Wiatru'
-QUESTS = {16: 'Aesh, na wsch. od Jaken: Roken, za Księgę Mistrza', 48: FIRE, 49: FIRE, 50: WATER, 51: WATER, 52: EARTH, 53: EARTH, 54: WIND, 55: WIND}
+QUESTS = {16: 'Aesh, na wsch. od Jaken: Roken, za Księgę Mędrców', 48: FIRE, 49: FIRE, 50: WATER, 51: WATER, 52: EARTH, 53: EARTH, 54: WIND, 55: WIND}
 UNHITTABLE = {30, 38}   # summons: no target, so no hit roll
 
 
