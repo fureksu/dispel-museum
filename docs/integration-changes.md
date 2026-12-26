@@ -39,3 +39,11 @@ Recovered from the Internet Archive (2026-12-26, addresses in [recovered-picture
 - Other recovered pictures are only in the Gallery (`scripts/import-website-recovered.py`).
 
 Restoration gaps described by the original projects remain, including four full-size E2 Soft screenshots and the T-TIME D12 image. The historic websites may contain external links and downloads. The museum viewer tracks supported Abalon main and nested game-content routes. The English Dispel story route and refresh were checked in a browser. A gallery popup could not be verified through the available browser interface; other popup and nested routes remain unverified.
+
+Korean patch 1.31 (2026-12-26): the patch from `files/Patch131.exe` was compared with the Korean CD version 1.00, data files record by record and `Dispel.exe` function by function. Results are in `fixes-data.js` (`1.31KO`). Polish 1.41 already contains its chests, monsters, conversation tables and event scripts. Byte 52 of a monster record is the respawn flag: note 27 of the patch changes exactly this field.
+
+Korean patch 1.41 (2026-12-26): its data files are identical to those of 1.31. `Dispel.exe` was compared with a copy of the 1.40 program; the repair is one instruction in the weapon upgrade animation (`1.41KO`).
+
+Korean 1.40 (2026-12-26): `Patch140.exe` is still lost, but the Dispel Colosseum CD holds the 1.40 `Dispel.exe` (`1.40KO`). It adds running with Alt, which is also in Polish 1.41. Its data files were compared with 1.00 + 1.31; differences may belong to Colosseum only. The Files page offers that program as `files/Dispel140.zip` (only `Dispel.exe`), with the CD as its source.
+
+Korean patch 1.42 (2026-12-26): compared with 1.41 (`1.42KO`). One script and three places in `Dispel.exe` differ. The repair of jumps without a target is not in any Polish version. The package also contains the Polish patch 1.42 by mistake.

@@ -1,0 +1,48 @@
+KOREAN 1.42 AND POLISH 1.44 COMPARED
+The last official versions of Dispel
+
+Compared installs
+  Korean: CD 1.00 + patch 1.42 (17 May 2001)
+  Polish: CD 1.41 + patches 1.42, 1.43, 1.44, with STORE.DB from 1.42
+  Patch 1.44 PL has no program of its own, so its Dispel.exe is 1.43.
+  2,406 files are identical. 250 differ, mostly in language.
+
+THE SAME IN BOTH
+  - item values, shop prices, chests
+  - monster stats and places, maps
+  - what the event scripts do
+  - repairs: talk with Yass Hen, weapon upgrade, the hero's answers
+  - running with Alt
+
+ONLY THE POLISH VERSION HAS THESE FAULTS
+  - 23 area and summoning spells do not work as they should, because the
+    translated names are compared with English ones (see #21).
+  - A Hiena (Blink Dog) that jumps without a target uses map position 0, 0.
+    Korean 1.42 keeps it where it is (see #1.42KO).
+  - Road signs (ExtraInGame/Message.scr):
+      row 23  no direction to ILLEM (south)
+      row 24  blank; Korean: LAWA north, KOKAF east (see #16)
+      row 30  no direction to KOHALE (west)
+      row 31  no direction to YALE (north)
+    Row 20 has one direction more than the Korean one: ILEM south.
+  - Journal entry 274 has no text (ExtraInGame/Quest.scr). Korean: Troli in
+    Yale, Yam, buys Slime Rum for 250 gold.
+
+DIFFERENT, NEITHER CLEARLY BETTER
+  - Other pictures of five monsters: Balrog, Demon, Goblin King, Minotaur,
+    Red Dragon; and two ending pictures, cap6.spr and red2.spr. The Polish
+    ones are the same as on the Dispel Colosseum CD.
+  - 94 sound files, all of them voices. The short companion lines 1-3 are
+    swapped between sets 1 and 2, 5 and 6, 7 and 8 (Wave/PartyXY.snf).
+    In the order of PartyRef.ref these are Unks and Shass, Palchen and
+    Haren, Hak and Hara; this order was not confirmed in the program.
+    Which version is right is not known.
+  - Texts, fonts, menu and prologue pictures are translated.
+  - DirectX 7 is on the Korean CD, DirectX 8 on the Polish one.
+
+HOW IT WAS CHECKED
+  Files were compared byte by byte, item, chest, shop and NPC files record
+  by record. The two programs were compared function by function; 166
+  still differ after setting moved addresses aside. The larger ones were
+  read: translated texts, compiler changes and the faults above.
+  Neither version was played for this comparison.

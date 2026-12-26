@@ -60,6 +60,7 @@
     "Patch.exe",
     "ReadMe.txt"
    ],
+   "from": "Dispel RPG PRV",
    "source": {
     "name": {
      "pl": "Dispel RPG PRV, dział Download",
@@ -89,6 +90,7 @@
     "Data/STORE.DB",
     "Patch.exe"
    ],
+   "from": "Dispel RPG PRV",
    "source": {
     "name": {
      "pl": "Dispel RPG PRV, dział Download",
@@ -115,6 +117,7 @@
    "contents": [
     "DispelPLPatch144.exe"
    ],
+   "from": "Dispel RPG PRV",
    "source": {
     "name": {
      "pl": "Dispel RPG PRV, dział Download",
@@ -140,6 +143,7 @@
    "lang": "ko",
    "missing": true,
    "original": "www.e2soft.com/dispel/dispatch/patch.zip",
+   "from": "E2 Soft",
    "source": {
     "name": {
      "pl": "Lista plików na serwerze E2 Soft, Internet Archive",
@@ -163,6 +167,7 @@
    "lang": "ko",
    "missing": true,
    "original": "www.e2soft.com/dispel/dispatch/Patch122.zip",
+   "from": "E2 Soft",
    "source": {
     "name": {
      "pl": "Lista plików na serwerze E2 Soft, Internet Archive",
@@ -186,6 +191,7 @@
    "lang": "ko",
    "missing": true,
    "original": "www.e2soft.com/dispel/dispatch/Patch123.zip",
+   "from": "E2 Soft",
    "source": {
     "name": {
      "pl": "Lista plików na serwerze E2 Soft, Internet Archive",
@@ -252,6 +258,7 @@
     "en": "108 files: Dispel.exe, event scripts, monster placement, graphics",
     "ko": "파일 108개: Dispel.exe, 이벤트 스크립트, 몬스터 배치, 그래픽"
    },
+   "from": "E2 Soft, archive.org",
    "source": {
     "name": {
      "pl": "E2 Soft, kopia z Internet Archive",
@@ -268,24 +275,31 @@
    "cat": "ko",
    "name": "Dispel 1.40",
    "desc": {
-    "pl": "Zaginiona koreańska łatka. Zachował się tylko odnośnik na stronie E2 Soft; szybko zastąpiła ją wersja 1.41.",
-    "en": "Lost Korean patch. Only the link on the E2 Soft page survives; version 1.41 soon replaced it.",
-    "ko": "사라진 한국어판 패치. E2 소프트 페이지에 링크만 남아 있으며 곧 1.41 버전으로 대체되었습니다."
+    "pl": "Program gry w koreańskiej wersji 1.40, z płyty Dispel Colosseum. Sama łatka Patch140.exe zaginęła. Wymaga koreańskiej gry z łatką 1.31: zachowaj kopię swojego Dispel.exe i wypakuj ten plik do folderu gry. Uwaga: gra może się zamknąć przy ulepszaniu broni; naprawia to wersja 1.41.",
+    "en": "The game program of Korean version 1.40, from the Dispel Colosseum CD. The patch itself, Patch140.exe, is lost. It needs the Korean game with patch 1.31: keep a copy of your Dispel.exe and unpack this file to the game folder. Warning: the game may close while a weapon is being upgraded; version 1.41 repairs this.",
+    "ko": "디스펠 콜로세움 CD에 들어 있던 한국어판 1.40 버전 게임 실행 파일입니다. 패치 파일 Patch140.exe는 사라졌습니다. 1.31 패치를 설치한 한국어판 게임이 필요합니다. 기존 Dispel.exe를 백업한 뒤 이 파일을 게임 폴더에 풀어 주세요. 주의: 무기를 에디팅할 때 게임이 종료될 수 있으며, 1.41 버전에서 수정되었습니다."
    },
-   "file": "Patch140.exe",
-   "date": "",
-   "sort": "2001-03-20",
+   "path": "files/Dispel140.zip",
+   "date": "2001-03-02",
    "lang": "ko",
-   "missing": true,
-   "original": "www.e2soft.com/patch/Patch140.exe",
+   "contents": [
+    "Dispel.exe"
+   ],
+   "from": {
+    "pl": "Colosseum CD",
+    "en": "Colosseum CD",
+    "ko": "콜로세움 CD"
+   },
    "source": {
     "name": {
-     "pl": "Strona E2 Soft w muzeum",
-     "en": "E2 Soft page in the museum",
-     "ko": "박물관의 E2 소프트 페이지"
+     "pl": "Płyta Dispel Colosseum (zobacz Poprawki gry, #1.40KO)",
+     "en": "Dispel Colosseum CD (see Game fixes, #1.40KO)",
+     "ko": "디스펠 콜로세움 CD (게임 수정 #1.40KO 참고)"
     },
-    "url": "viewer.html?site=e2"
-   }
+    "url": "fixes.html#fix-1.40KO"
+   },
+   "size": 252364,
+   "sha256": "5809c34e49185c3dab5da66f6fea28f263d24aa38d7eec5b7ca6925310bfd08b"
   },
   {
    "id": "ko-141",
@@ -304,6 +318,7 @@
     "en": "108 files: Dispel.exe, event scripts, monster placement, graphics",
     "ko": "파일 108개: Dispel.exe, 이벤트 스크립트, 몬스터 배치, 그래픽"
    },
+   "from": "Abalon, archive.org",
    "source": {
     "name": {
      "pl": "Abalon, kopia z Internet Archive",
@@ -320,9 +335,9 @@
    "cat": "ko",
    "name": "Dispel 1.42",
    "desc": {
-    "pl": "Ostatnia znana koreańska łatka. Usuwa wyjście z gry przy rozmowie z Yassem Henem; poza tym jest taka sama jak 1.41. Nie wymaga wcześniejszych łatek. Program pyta o folder gry.",
-    "en": "The last known Korean patch. Stops the game from closing when you talk to Yass Hen; otherwise the same as 1.41. It does not need any earlier patch. The program asks for the game folder.",
-    "ko": "알려진 마지막 한국어판 패치. 야스헨과의 대화 시 윈도우로 튕기는 문제를 고쳤으며 그 외에는 1.41과 같습니다. 이전 패치 없이 설치할 수 있습니다. 프로그램이 게임 폴더를 묻습니다."
+    "pl": "Ostatnia znana koreańska łatka. Usuwa wyjście z gry przy rozmowie z Yassem Henem. Poprawia też wyświetlanie odpowiedzi bohatera i skoki postaci bez celu. Nie wymaga wcześniejszych łatek. Program pyta o folder gry.",
+    "en": "The last known Korean patch. Stops the game from closing when you talk to Yass Hen. It also corrects how the hero's answers are shown and jumps of characters without a target. It does not need any earlier patch. The program asks for the game folder.",
+    "ko": "알려진 마지막 한국어판 패치. 야스헨과의 대화 시 윈도우로 튕기는 문제를 고쳤습니다. 주인공의 대답 표시와 대상이 없는 캐릭터의 점프도 수정되었습니다. 이전 패치 없이 설치할 수 있습니다. 프로그램이 게임 폴더를 묻습니다."
    },
    "path": "files/Patch142.exe",
    "date": "2001-05-17",
@@ -340,6 +355,7 @@
     },
     "url": "https://web.archive.org/web/20010625224539/http://www.e2soft.com/patch/dispel/Patch142.txt"
    },
+   "from": "Abalon, archive.org",
    "source": {
     "name": {
      "pl": "Abalon, kopia z Internet Archive",
@@ -367,6 +383,7 @@
     "dispeledit.exe",
     "Read_mnie.txt"
    ],
+   "from": "Dispel RPG PRV",
    "source": {
     "name": {
      "pl": "Dispel RPG PRV, dział Download",
@@ -395,6 +412,7 @@
    "date": "",
    "sort": "2001-11-20",
    "lang": "en",
+   "from": "E2 Soft, archive.org",
    "source": {
     "name": {
      "pl": "E2 Soft, kopia z Internet Archive",
@@ -425,6 +443,7 @@
    "lang": "ko",
    "missing": true,
    "original": "www.abalonet.com/dispel_ad4.zip",
+   "from": "Abalon",
    "source": {
     "name": "Dispel Preservation Project",
     "url": "https://github.com/TypedVoid/dispel-pc-game-preservation"
@@ -447,6 +466,7 @@
    "date": "2001-09-25",
    "lang": "en",
    "missing": true,
+   "from": "E2 Soft",
    "source": {
     "name": "Dispel Preservation Project",
     "url": "https://github.com/TypedVoid/dispel-pc-game-preservation"
@@ -492,6 +512,7 @@
      "설치 시 키 필요: 퍼블리셔 페이지에 안내되어 있음(아래 링크)"
     ]
    },
+   "from": "Russobit-M, archive.org",
    "source": {
     "name": {
      "pl": "Russobit-M, kopia z Internet Archive",
@@ -528,6 +549,7 @@
    "date": "",
    "sort": "2001-08-25",
    "lang": "",
+   "from": "T-TIME",
    "source": {
     "name": {
      "pl": "Archiwum T-TIME w muzeum",
@@ -557,6 +579,7 @@
    "date": "",
    "sort": "2001-08-25",
    "lang": "",
+   "from": "T-TIME",
    "source": {
     "name": {
      "pl": "Archiwum T-TIME w muzeum",
@@ -586,6 +609,7 @@
    "date": "",
    "sort": "2001-08-25",
    "lang": "",
+   "from": "T-TIME",
    "source": {
     "name": {
      "pl": "Archiwum T-TIME w muzeum",
@@ -617,6 +641,11 @@
    "contents": [
     "Music/Track02.ogg - Music/Track13.ogg"
    ],
+   "from": {
+    "pl": "CD 2 polskiej wersji",
+    "en": "CD 2, Polish version",
+    "ko": "폴란드어판 CD 2"
+   },
    "source": {
     "name": {
      "pl": "Płyta CD 2 polskiej wersji (zobacz instalację w Poprawkach gry, #1.45PL)",

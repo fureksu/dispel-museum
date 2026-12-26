@@ -89,7 +89,7 @@ html[lang=en] .lang-pl,html[lang=ko] .lang-pl,html[lang=pl] .lang-ko,html[lang=e
 .fgroup th{padding:22px 8px 6px;text-align:left;font:700 18px/1.3 var(--serif);border-bottom:1px solid var(--line)}
 .flist td{padding:0 8px;height:40px;border-bottom:1px solid var(--line);white-space:nowrap}
 .flist tr[data-id]{cursor:pointer}
-.flist .c-name{width:42%;padding-left:0}
+.flist .c-name{width:28%;padding-left:0}
 .flist td.c-name button{width:100%;min-height:40px;padding:4px 8px;border:0;background:none;color:inherit;font:16px/1.35 var(--serif);text-align:left}
 .flist td img{display:none}
 .flist tr[data-id]:hover td{background:var(--tint)}
@@ -105,7 +105,7 @@ html[lang=en] .lang-pl,html[lang=ko] .lang-pl,html[lang=pl] .lang-ko,html[lang=e
 .fget{padding:8px 18px;border:1px solid var(--red);color:var(--red);font-weight:600;text-align:center;text-decoration:none}
 .fget:hover{background:var(--tint)}
 @media(max-width:750px){
-  .flist .c-file,.flist .c-date,.flist .c-lang{display:none}
+  .flist .c-file,.flist .c-date,.flist .c-lang,.flist .c-from{display:none}
   .flist .c-name{width:auto}.flist td.c-name{white-space:normal}
   .fdet,.fdet dl{display:block}.fdet-side{align-items:flex-start;margin-top:14px;max-width:none}.fdet dd{margin-bottom:6px}
 }

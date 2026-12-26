@@ -26,7 +26,8 @@ Text is English. Every line break (`\n`) starts a new paragraph.
 
 | Field | Content |
 |---|---|
-| `id` | Number. Never reuse or renumber: `fixes.html#fix-8` is a permanent link. 4, 6, 7 and 11 are retired. Official patches use their version instead, such as `"1.42PL"`, and come first; `"PRV"` (the pentagram fix from RPG.PRV) `"2.03"` (the fan patch) and `"1.45PL"` (the community exe, formerly 0; `#fix-0` still opens it) follow them |
+| `id` | Number. Never reuse or renumber: `fixes.html#fix-8` is a permanent link. 4, 6, 7 and 11 are retired. Official patches use their version instead, such as `"1.42PL"`, and come first; `"PRV"` (the pentagram fix from RPG.PRV) `"2.03"` (the fan patch) `"1.45PL"` (the community exe, formerly 0; `#fix-0` still opens it) `"1.31KO"`, `"1.40KO"`, `"1.41KO"` and `"1.42KO"` (official Korean patches, each compared with the version before it) follow them |
+| `doc` | Optional. Path of a text file on this site, shown in its own box, such as `docs/documentation1.txt` (Korean 1.42 and Polish 1.44 compared; used by both entries) |
 | `cat` | A category id from `FIX_CATEGORIES`. Empty categories are hidden |
 | `status` | `tested`, `partial`, `untested` or `reference` |
 | `optional` | `true` adds the "Optional" badge |
@@ -62,7 +63,7 @@ Text is English. Every line break (`\n`) starts a new paragraph.
 
 ## Current state
 
-- 25 public entries: 19 fixes and six reference entries (1.42PL, 1.43PL, 1.44PL, PRV, 2.03, 1.45PL).
+- 29 public entries: 19 fixes and ten reference entries (1.42PL, 1.43PL, 1.44PL, PRV, 2.03, 1.45PL, 1.31KO, 1.40KO, 1.41KO, 1.42KO).
 - No fix has been tested in PL 1.41 yet.
 - Changed files are prepared for 12, 19 and 20. The others are proposals.
 - Files shared by several fixes: `Dispel.exe` (2, 8, 10, 13, 21), `Map.ini` (1, 9), `MiscItem.db` (5, 14), `EventItem.db` (14, 23), `Extdun13.ref` (12, 18), `Extmap1.ref` (12, 17), `Extmap3.ref` (12, 19).

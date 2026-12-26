@@ -46,8 +46,17 @@
     var b = el('tbody'); d.rows.forEach(function (row) { var tr = el('tr'); row.forEach(function (c) { tr.appendChild(el('td', null, c)); }); b.appendChild(tr); });
     tb.appendChild(b); wrap.appendChild(tb); box.appendChild(wrap); return box;
   }
+  // A text file from this site shown in its own box; the file name is a link
+  var docs = {};
+  function docBox(path) {
+    var s = el('section', 'fix-block'), h = el('h3'), a = el('a', null, path.split('/').pop()), pre = el('pre', 'fix-code fix-doc');
+    a.href = path; h.appendChild(a); s.appendChild(h); pre.tabIndex = 0; s.appendChild(pre);
+    docs[path] = docs[path] || fetch(path).then(function (r) { if (!r.ok) throw Error(); return r.text(); });
+    docs[path].then(function (x) { pre.textContent = x; }, function () { delete docs[path]; pre.remove(); });
+    return s;
+  }
   function catOf(f) { return window.FIX_CATEGORIES.filter(function (c) { return c.id === f.cat; })[0]; }
-  function fromHash() { var m = /^#fix-(\d+\.\d+(?:PL)?|PRV|\d+|[A-Z])$/.exec(location.hash); if (m && m[1] === '0') return '1.45PL'; /* old address */ return m ? (/^\d+$/.test(m[1]) ? +m[1] : m[1]) : null; }
+  function fromHash() { var m = /^#fix-(\d+\.\d+(?:PL|KO)?|PRV|\d+|[A-Z])$/.exec(location.hash); if (m && m[1] === '0') return '1.45PL'; /* old address */ return m ? (/^\d+$/.test(m[1]) ? +m[1] : m[1]) : null; }
   function find(id) { return window.FIXES.filter(function (f) { return f.id === id; })[0]; }
   function badge(f, L) { var b = el('span', 'fix-status st-' + f.status, window.FIX_STATUS[f.status][L]); return b; }
 
@@ -106,6 +115,7 @@
       var ul = el('ul', 'fix-files'); f.files.forEach(function (p) { var li = el('li'); li.appendChild(el('code', null, p)); ul.appendChild(li); });
       fs.appendChild(ul); var note = sharedNote(f, t); if (note) fs.appendChild(note); [].concat(f.table || []).forEach(function (x) { fs.appendChild(tableOf(x)); }); body.appendChild(fs);
       }
+      if (f.doc) body.appendChild(docBox(f.doc));
       section(body, t.verified, f.verified);
       section(body, t.limits, f.limits);
       section(body, t.credit, f.credit);

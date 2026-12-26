@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fill in "size" and "sha256" in assets/files.json for the Files page and check every local file.
 
-Add an entry by hand (id, cat, name, desc, path, date, lang, source), then run: python3 scripts/build-files.py
+Add an entry by hand (id, cat, name, desc, path, date, lang, from, source; "from" is the short text of the Source column), then run: python3 scripts/build-files.py
 A lost file has "missing": true and "file" instead of "path".
 """
 import hashlib

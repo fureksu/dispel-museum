@@ -420,6 +420,7 @@ body:not(.theatre-mode) .screen-content:not(.zoom-120) iframe{height:70dvh}
 .fix-block p{margin:4px 0;line-height:1.5}
 .fix-caption,.fix-muted,.fix-note{color:#555;font-size:12px}
 .fix-code{background:#202834;color:#e5edf5;padding:12px;margin:6px 0;overflow:auto;font:12px/1.5 "Courier New",Consolas,monospace;white-space:pre;tab-size:4}
+.fix-doc{white-space:pre-wrap;background:#fff;color:#111;border:1px solid #aaa}
 .fix-files{margin:4px 0;padding-left:20px}
 .fix-files li{margin:3px 0}
 .fix-shared{background:#b3261e;color:#fff;padding:8px 12px;margin:8px 0;line-height:1.5}
@@ -516,7 +517,7 @@ html.win-max[data-theme=xp] .main-window>.window-title{border-radius:0!important
 .fgroup th{padding:12px 8px 4px;color:#000080;text-align:left;border-bottom:1px solid #c0c0c0}
 .flist td{padding:0 8px;height:26px;white-space:nowrap}
 .flist tr[data-id]{cursor:pointer;scroll-margin:28px 0 4px}
-.flist .c-name{width:42%;padding-left:0}
+.flist .c-name{width:28%;padding-left:0}
 .flist td.c-name button{display:flex;align-items:center;gap:7px;width:100%;min-height:26px;padding:2px 8px;border:0;background:none;color:inherit;text-align:left;outline-offset:-3px}
 .flist td img{width:16px;height:16px;flex:none}
 .flist tr[data-id]:hover td{background:#e4e4f4}
@@ -535,7 +536,7 @@ html[data-theme=xp] .flist thead th{background:#ece9d8}html[data-theme=xp] .flis
 html[data-theme=xp] .flist tr.on td{background:#316ac5}html[data-theme=xp] .flist tr.lost.on td{color:#e4ebf8}
 html[data-theme=xp] .fget{background:linear-gradient(#fff,#ecebe5 80%,#d6d0c5);border:1px solid #003c74;border-radius:3px;outline:0}
 @media(max-width:750px){
-.flist{overflow:visible}.flist .c-file,.flist .c-date,.flist .c-lang{display:none}
+.flist{overflow:visible}.flist .c-file,.flist .c-date,.flist .c-lang,.flist .c-from{display:none}
 .flist .c-name{width:auto}.flist td{white-space:normal}.flist td.c-size{white-space:nowrap}.flist td.c-name button{min-height:38px}
 .flist .fdet-row td{height:auto;padding:0}
 .flist .fdet{display:block;max-height:none;border:0;border-bottom:1px solid #808080;background:#f1f1ea}
