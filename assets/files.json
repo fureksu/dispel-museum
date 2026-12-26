@@ -666,9 +666,9 @@
     "ko": "글자 없는 그래픽 (SPR)"
    },
    "desc": {
-    "pl": "89 przerobionych plików graficznych menu i okien gry z usuniętymi napisami, na podstawie koreańskiej wersji 1.42. To nie są oryginalne pliki gry. Podgląd:",
-    "en": "89 modified graphics files of the game's menus and windows with the lettering removed, based on the Korean version 1.42. These are not original game files. Preview:",
-    "ko": "한국어판 1.42를 바탕으로 게임 메뉴와 창의 글자를 지운 수정 그래픽 파일 89개입니다. 원본 게임 파일이 아닙니다. 미리 보기:"
+    "pl": "90 przerobionych plików graficznych menu, okien i map gry z usuniętymi napisami, na podstawie koreańskiej wersji 1.42. To nie są oryginalne pliki gry. Podgląd:",
+    "en": "90 modified graphics files of the game's menus, windows and maps with the lettering removed, based on the Korean version 1.42. These are not original game files. Preview:",
+    "ko": "한국어판 1.42를 바탕으로 게임 메뉴, 창, 지도의 글자를 지운 수정 그래픽 파일 90개입니다. 원본 게임 파일이 아닙니다. 미리 보기:"
    },
    "link": {
     "name": {
@@ -699,13 +699,14 @@
    "date": "2026-12-26",
    "lang": "",
    "contents": [
+    "ExtraInGame/",
     "Inter/",
     "Main/",
     "Menu/"
    ],
    "from": "Dispel Museum",
-   "size": 11576364,
-   "sha256": "7a017be1404a165eb029b33b1c6b3f3a369ac1278267784c3fdf1dc680bf22ea"
+   "size": 13067355,
+   "sha256": "377b3f87079e9b600d6eb037457aef0f4228673e00974abc0d5690bfeca57c77"
   }
  ]
 }

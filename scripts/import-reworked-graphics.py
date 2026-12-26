@@ -3,9 +3,10 @@
 
 Usage: python3 scripts/import-reworked-graphics.py [TEXTLESS_PROJECT]   (default: ~/Projects/dispel-textless)
 Reads the finished .spr files in TEXTLESS_PROJECT/output with its own tools/spr.py, writes PNG files to
-gallery/reworked/ and thumbnails, and replaces the "reworked" category in assets/gallery.json. Safe to re-run.
+gallery/reworked/ and thumbnails, replaces the "reworked" category in assets/gallery.json and packs the .spr files into
+files/dispel-textless-spr.zip (then run scripts/build-files.py). Safe to re-run.
 """
-import json, shutil, sys
+import json, shutil, sys, zipfile
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -22,9 +23,9 @@ JSON = ROOT / 'assets' / 'gallery.json'
 CAT = 'reworked'
 NAME = {'pl': 'Przerobione grafiki', 'en': 'Reworked graphics', 'ko': '수정한 그래픽'}
 TEXT = {
-    'pl': 'Grafiki menu i okien gry z usuniętymi napisami. Podstawą jest koreańska wersja 1.42; miejsca po literach wypełniono wzorem kamienia z gry, sąsiednimi fragmentami obrazu i fragmentami z innych wersji językowych, a część przycisków i ozdób odtworzono. To przeróbki, a nie oryginalne pliki gry.',
-    'en': "Menu and window graphics of the game with the lettering removed. They are based on the Korean version 1.42; the places left by the letters were filled with the game's own stone pattern, neighbouring parts of the picture and parts of other language versions, and some buttons and ornaments were redrawn. These are modified pictures, not original game files.",
-    'ko': '글자를 지운 게임 메뉴와 창 그래픽입니다. 한국어판 1.42를 바탕으로 했으며, 글자가 있던 자리는 게임의 돌무늬, 그림의 주변 부분, 다른 언어판의 일부로 채웠고 일부 버튼과 장식은 다시 그렸습니다. 원본 게임 파일이 아니라 수정한 그림입니다.',
+    'pl': 'Grafiki menu i okien gry z usuniętymi napisami. Podstawą jest koreańska wersja 1.42; miejsca po literach wypełniono wzorem kamienia z gry, sąsiednimi fragmentami obrazu i fragmentami z innych wersji językowych, a część przycisków i ozdób odtworzono. Symbole na zakładkach dziennika pochodzą z wersji rosyjskiej. Brakujące ściany Labiryntu Ciemności dorysowano według mapy z gry. „Legowisko Białego Smoka ALT” to nowy rysunek: posąg sfinksa, który w grze stoi przy wejściu do legowiska. To przeróbki, a nie oryginalne pliki gry.',
+    'en': "Menu and window graphics of the game with the lettering removed. They are based on the Korean version 1.42; the places left by the letters were filled with the game's own stone pattern, neighbouring parts of the picture and parts of other language versions, and some buttons and ornaments were redrawn. The symbols on the journal bookmarks come from the Russian version. The missing walls of the Maze of Darkness were drawn from the level map in the game. \"White dragon's lair ALT\" is a new drawing: the sphinx statue that stands at the entrance of the lair in the game. These are modified pictures, not original game files.",
+    'ko': '글자를 지운 게임 메뉴와 창 그래픽입니다. 한국어판 1.42를 바탕으로 했으며, 글자가 있던 자리는 게임의 돌무늬, 그림의 주변 부분, 다른 언어판의 일부로 채웠고 일부 버튼과 장식은 다시 그렸습니다. 일지 책갈피의 기호는 러시아어판에서 가져왔습니다. 어둠의 미로에서 빠진 벽은 게임 속 맵을 보고 그려 넣었습니다. "White dragon\'s lair ALT"는 게임에서 화이트 드래곤의 던젼 입구에 있는 스핑크스 석상을 새로 그린 그림입니다. 원본 게임 파일이 아니라 수정한 그림입니다.',
 }
 TILE = 'Stone tile'
 TILE_TEXT = {
@@ -32,7 +33,9 @@ TILE_TEXT = {
     'en': 'This is a reconstruction, not a file from the game. The game windows use one repeating stone pattern (about 322 × 287 pixels). It was rebuilt by overlaying the stone areas of many screens from the Korean, Polish and Russian versions. About 92% of the pattern was recovered; the flat grey spots are the missing 8%, covered in every window used. The picture shows only the stone detail in grey, without the colours and brightness of the game.',
     'ko': '게임 파일이 아니라 복원한 그림입니다. 게임의 창은 반복되는 하나의 돌무늬(약 322 × 287픽셀)를 사용합니다. 한국어판, 폴란드어판, 러시아어판 여러 화면의 돌 부분을 겹쳐서 복원했습니다. 무늬의 약 92%를 되살렸으며, 평평한 회색 부분은 사용한 모든 창에서 가려져 있던 나머지 8%입니다. 게임의 색과 밝기 없이 돌의 세부 무늬만 회색으로 보여 줍니다.',
 }
-C, M, W, B = 'Character creation', 'Main menu and multiplayer', 'Game windows', 'Buttons'
+C, M, W, B, J = 'Character creation', 'Main menu and multiplayer', 'Game windows', 'Buttons', 'Maps and journal'
+Q = 'extraingame/quest.spr'
+ALT = 'alt/' + Q          # TEXTLESS_PROJECT/output-alt: new drawings, not in the archive
 # (group, file, frame, Polish, English, Korean); pictures that differ only in invisible details are listed once
 FILES = [
     (C, 'inter/menu/name.spr', 0, 'Imię', 'Name', '이름'),
@@ -68,21 +71,55 @@ FILES = [
     (B, 'main/button/donebtn.spr', 0, 'Owalny przycisk', 'Oval button', '타원형 버튼'),
     (B, 'menu/multibtn.spr', 0, 'Okrągły przycisk', 'Round button', '원형 버튼'),
     *[(B, 'menu/mbutton.spr', n, f'Przycisk gry wieloosobowej {n + 1}', f'Multiplayer button {n + 1}', f'멀티플레이 버튼 {n + 1}') for n in range(3)],
+    (J, Q, 0, "Mapa - Aesh (region)", "Map - Aesh (region)", "지도 - 에쉬 (지역)"),
+    (J, Q, 1, "Mapa - Yam (region)", "Map - Yam (region)", "지도 - 얌 (지역)"),
+    (J, Q, 2, "Mapa - Shereg (region)", "Map - Shereg (region)", "지도 - 쉐레그 (지역)"),
+    # location pictures; titles as written on the Polish map and on the Korean one, which is in English
+    (J, Q, 8, "Szczątki bogów", "Remains of gods", "Remains of gods"),
+    (J, Q, 9, "Jaskinia goblinów", "Gnome's cave", "Gnome's cave"),
+    (J, Q, 10, "Ogród światła", "Garden of light", "Garden of light"),
+    (J, Q, 11, "Ołtarz Vary", "Vara's altar", "Vara's altar"),
+    (J, Q, 12, "Loch pieczęci", "Dungeon of seals", "Dungeon of seals"),
+    (J, Q, 13, "Jaskinia Nhom", "Goblins' cave", "Goblins' cave"),
+    (J, Q, 14, "Jaskinia bandytów", "Bandits' cave", "Bandits' cave"),
+    (J, Q, 31, "Legowisko Białego Smoka", "White dragon's lair", "White dragon's lair"),
+    (J, ALT, 31, "Legowisko Białego Smoka ALT", "White dragon's lair ALT", "White dragon's lair ALT"),
+    (J, Q, 32, "Mistyczna statua", "Mystic statues", "Mystic statues"),
+    (J, Q, 33, "Ołtarz Numy", "Numa's altar", "Numa's altar"),
+    (J, Q, 34, "Opuszczona kopalnia", "Abandoned mine", "Abandoned mine"),
+    (J, Q, 35, "Jaskinia Haloma", "Halom's cave", "Halom's cave"),
+    (J, Q, 36, "Jaskinia wilków", "Wolve's cave", "Wolve's cave"),
+    (J, Q, 37, "Jama Yeti", "Yeti's cave", "Yeti's cave"),
+    (J, Q, 38, "Dom Yassa", "Yas's house", "Yas's house"),
+    (J, Q, 39, "Opuszczone miasto", "Abandoned town", "Abandoned town"),
+    (J, Q, 40, "Jaskinia Mainomaia", "Mainomai's cave", "Mainomai's cave"),
+    (J, Q, 41, "Czerwony Smok", "Reddragon's lair", "Reddragon's lair"),
+    (J, Q, 42, "Sanktuarium Conrnów", "Cones' sanctuary", "Cones' sanctuary"),
+    (J, Q, 43, "Jama Kąsających Robaków", "Biteworm's cave", "Biteworm's cave"),
+    (J, Q, 44, "Ołtarz Harassa", "Haras's altar", "Haras's altar"),
+    (J, Q, 45, "Jama Minotaura", "Minotaur's cave", "Minotaur's cave"),
+    (J, Q, 46, "Labirynt Ciemności", "Maze of darkness", "Maze of darkness"),
+    (J, Q, 47, "Wzgórze Ziemi", "Hill of earth", "Hill of earth"),
+    (J, Q, 19, 'Zakładki dziennika 1', 'Journal bookmarks 1', '일지 책갈피 1'),
+    (J, Q, 20, 'Zakładki dziennika 2', 'Journal bookmarks 2', '일지 책갈피 2'),
+    (J, Q, 21, 'Zakładki dziennika 3', 'Journal bookmarks 3', '일지 책갈피 3'),
 ]
 
 def main():
     index = {p.relative_to(SRC / 'output').as_posix().lower(): p for p in (SRC / 'output').rglob('*') if p.is_file()}
+    alt = {'alt/' + p.relative_to(SRC / 'output-alt').as_posix().lower(): p for p in (SRC / 'output-alt').rglob('*') if p.is_file()}
     shutil.rmtree(OUT, ignore_errors=True); OUT.mkdir(parents=True)
     for old in THUMBS.glob(f'{CAT}-*.webp'):
         old.unlink()
     items, seen = [], {}
     for group, key, n, pl, en, ko in FILES:
-        frames = spr.read(str(index[key]))[1]
+        frames = spr.read(str((index | alt)[key]))[1]
         px = frames[n].px; rgb = spr.rgb(px, spr.is555(frames)).astype(np.uint8)
         if px.tobytes() in seen:
             print('same picture:', en, '=', seen[px.tobytes()]); continue
         seen[px.tobytes()] = en
-        slug = key.split('/')[-1][:-4] + (f'-{n}' if n or key == 'menu/background.spr' else '')
+        slug = key.split('/')[-1][:-4] + (f'-{n}' if n or key in ('menu/background.spr', Q) else '')
+        if key == ALT: slug += '-alt'
         alpha = np.where(px == 0, 0, 255).astype(np.uint8)
         im = Image.fromarray(np.dstack([rgb, alpha]) if 'interface' in key else rgb)   # the rest is shown on black, its darkest pixels are black too
         im.save(OUT / f'{slug}.png', optimize=True)
@@ -103,5 +140,11 @@ def main():
     data['descriptions'][f'{CAT}:{TILE}'] = {'text': TILE_TEXT}
     JSON.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(len(items), 'pictures')
+    with zipfile.ZipFile(ROOT / 'files' / 'dispel-textless-spr.zip', 'w') as z:
+        names = sorted((p for p in index.values() if p.suffix.lower() == '.spr'), key=lambda p: str(p).lower())
+        for p in names:
+            i = zipfile.ZipInfo(p.relative_to(SRC / 'output').as_posix(), (2026, 12, 26, 0, 0, 0)); i.compress_type = zipfile.ZIP_DEFLATED; i.external_attr = 0o644 << 16
+            z.writestr(i, p.read_bytes(), compresslevel=9)
+    print(len(names), 'files in the archive')
 
 main()
