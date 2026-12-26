@@ -5761,9 +5761,9 @@
    "category": "reworked",
    "group": "Maps and journal",
    "title": {
-    "pl": "Mapa - Yam (region)",
-    "en": "Map - Yam (region)",
-    "ko": "지도 - 얌 (지역)"
+    "pl": "Mapa - Shereg (region)",
+    "en": "Map - Shereg (region)",
+    "ko": "지도 - 쉐레그 (지역)"
    },
    "image": "gallery/reworked/quest-1.png",
    "thumb": "gallery/thumbs/reworked-quest-1.webp",
@@ -5775,9 +5775,9 @@
    "category": "reworked",
    "group": "Maps and journal",
    "title": {
-    "pl": "Mapa - Shereg (region)",
-    "en": "Map - Shereg (region)",
-    "ko": "지도 - 쉐레그 (지역)"
+    "pl": "Mapa - Yam (region)",
+    "en": "Map - Yam (region)",
+    "ko": "지도 - 얌 (지역)"
    },
    "image": "gallery/reworked/quest-2.png",
    "thumb": "gallery/thumbs/reworked-quest-2.webp",
@@ -5803,7 +5803,7 @@
    "category": "reworked",
    "group": "Maps and journal",
    "title": {
-    "pl": "Jaskinia goblinów",
+    "pl": "Jaskinia gnomów",
     "en": "Gnome's cave",
     "ko": "Gnome's cave"
    },
@@ -5859,7 +5859,7 @@
    "category": "reworked",
    "group": "Maps and journal",
    "title": {
-    "pl": "Jaskinia Nhom",
+    "pl": "Jaskinia goblinów",
     "en": "Goblins' cave",
     "ko": "Goblins' cave"
    },
@@ -5915,7 +5915,7 @@
    "category": "reworked",
    "group": "Maps and journal",
    "title": {
-    "pl": "Mistyczna statua",
+    "pl": "Mistyczne posągi",
     "en": "Mystic statues",
     "ko": "Mystic statues"
    },
@@ -5957,7 +5957,7 @@
    "category": "reworked",
    "group": "Maps and journal",
    "title": {
-    "pl": "Jaskinia Haloma",
+    "pl": "Jaskinia Halroma",
     "en": "Halom's cave",
     "ko": "Halom's cave"
    },
@@ -6027,7 +6027,7 @@
    "category": "reworked",
    "group": "Maps and journal",
    "title": {
-    "pl": "Jaskinia Mainomaia",
+    "pl": "Jaskinia Mainamaia",
     "en": "Mainomai's cave",
     "ko": "Mainomai's cave"
    },
@@ -6041,7 +6041,7 @@
    "category": "reworked",
    "group": "Maps and journal",
    "title": {
-    "pl": "Czerwony Smok",
+    "pl": "Legowisko Czerwonego Smoka",
     "en": "Reddragon's lair",
     "ko": "Reddragon's lair"
    },
@@ -6055,7 +6055,7 @@
    "category": "reworked",
    "group": "Maps and journal",
    "title": {
-    "pl": "Sanktuarium Conrnów",
+    "pl": "Sanktuarium Rożców",
     "en": "Cones' sanctuary",
     "ko": "Cones' sanctuary"
    },

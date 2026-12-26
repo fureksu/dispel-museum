@@ -707,6 +707,61 @@
    "from": "Dispel Museum",
    "size": 13067355,
    "sha256": "377b3f87079e9b600d6eb037457aef0f4228673e00974abc0d5690bfeca57c77"
+  },
+  {
+   "id": "english-texts",
+   "cat": "extras",
+   "name": {
+    "pl": "Angielskie teksty gry",
+    "en": "English game texts",
+    "ko": "영어 게임 텍스트"
+   },
+   "desc": {
+    "pl": "Nieoficjalne angielskie tłumaczenie rozmów, zadań, nazw i opisów, na podstawie plików polskiej wersji 1.44. Tłumaczenie: Pi-coo. Poprawki: Dispel Museum.",
+    "en": "Unofficial English translation of the conversations, quests, names and descriptions, based on the files of the Polish version 1.44. English translation: Pi-coo. Revision: Dispel Museum.",
+    "ko": "폴란드어판 1.44 파일을 바탕으로 한 대화, 퀘스트, 이름, 설명의 비공식 영어 번역입니다. 영어 번역: Pi-coo. 수정: Dispel Museum."
+   },
+   "notes": {
+    "pl": [
+     "Co poprawiono: rozmowy, zadania i teksty sklepów porównano z wersją polską, a w miejscach niejasnych lub błędnych także z koreańską. Ponad 700 dłuższych tekstów napisano od nowa.",
+     "Nazwy osób, miejsc, potworów, przedmiotów i czarów są zgodne z angielskimi nazwami z wersji koreańskiej, np. Rehem, Barajel, Papal Court, Lich, Blink Dog.",
+     "W kilku rozmowach kwestie były poprzesuwane; wróciły na swoje miejsca. Tytuły zadań są zgodne z wersją koreańską, poprawiono też błędnych kupców, miasta i ceny.",
+     "Wuj bohatera, Ron, i arcykapłan Ronin Galuc to znów dwie osoby. Polska wersja obu nazywa Ronin.",
+     "Instalacja: zrób kopię folderu gry w wersji 1.44, rozpakuj do niej archiwum i zastąp pliki.",
+     "W działającej grze sprawdzono tylko początek (Rehem: rozmowy, dziennik, dwa sklepy, drogowskaz, zapis i odczyt, pobliskie potwory). Menu, grafiki i komunikaty zapisane w Dispel.exe pozostają polskie. Program porównuje kilka nazw (koń, pies, kura, zmutowana kura) z plikami gry, dlatego te stworzenia mogą zachowywać się inaczej."
+    ],
+    "en": [
+     "What was improved: the conversations, quests and shop texts were compared with the Polish version and, where that was unclear or wrong, with the Korean one. More than 700 longer texts were rewritten.",
+     "Names of people, places, monsters, items and spells follow the English words found in the Korean version, such as Rehem, Barajel, Papal Court, Lich and Blink Dog.",
+     "Some conversations had their lines in the wrong places; they were put back in order. Quest titles follow the Korean version, and wrong merchants, towns and prices were corrected.",
+     "The hero's uncle Ron and the high priest Ronin Galuc are two people again. The Polish version calls both of them Ronin.",
+     "Installation: make a copy of the game folder, version 1.44, unpack the archive into it and replace the files.",
+     "Only the beginning was tested in the running game (Rehem: conversations, journal, two shops, a road sign, saving and loading, monsters nearby). Menus, graphics and the messages stored in Dispel.exe stay Polish. The program compares a few names (horse, dog, chicken, Polymorphed Chicken) with the game files, so those creatures may behave differently."
+    ],
+    "ko": [
+     "개선 내용: 대화, 퀘스트, 상점 텍스트를 폴란드어판과 비교하고, 불분명하거나 틀린 부분은 한국어판과도 비교했습니다. 긴 텍스트 700개 이상을 새로 썼습니다.",
+     "인물, 장소, 몬스터, 아이템, 마법의 이름은 한국어판에 나오는 영어 표기를 따릅니다. 예: Rehem, Barajel, Papal Court, Lich, Blink Dog.",
+     "일부 대화에서 어긋나 있던 대사를 제자리로 옮겼습니다. 퀘스트 제목은 한국어판을 따르며, 잘못된 상인, 마을, 가격도 고쳤습니다.",
+     "주인공의 백부 론과 수석 사제 로닌 갤럭을 다시 두 사람으로 구분했습니다. 폴란드어판에서는 둘 다 Ronin으로 나옵니다.",
+     "설치: 1.44 버전 게임 폴더를 복사한 다음, 복사본에 압축을 풀고 파일을 덮어쓰세요.",
+     "실제 게임에서는 초반부만 확인했습니다(레헴: 대화, 일지, 상점 두 곳, 이정표, 저장과 불러오기, 주변 몬스터). 메뉴, 그래픽, Dispel.exe에 들어 있는 메시지는 폴란드어로 남습니다. 프로그램이 몇몇 이름(말, 개, 닭, 변형닭)을 게임 파일과 비교하므로 해당 동물과 몬스터가 다르게 동작할 수 있습니다."
+    ]
+   },
+   "path": "files/dispel-english-texts.zip",
+   "date": "2026-12-26",
+   "lang": "en",
+   "contents": [
+    "CharacterInGame/",
+    "ExtraInGame/",
+    "NpcInGame/",
+    "Ref/",
+    "AllMap.ini",
+    "Monster.ini",
+    "README.txt"
+   ],
+   "from": "Pi-coo, Dispel Museum",
+   "size": 245933,
+   "sha256": "80ed303a6163976bd7de318ce551a587714b088073c81ad3cd689b283a7efc9d"
   }
  ]
 }
