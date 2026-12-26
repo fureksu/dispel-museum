@@ -3,7 +3,7 @@
 
 Usage: python3 scripts/import-item-icons.py /path/to/Dispel [/path/to/dispel-extractor]
 The extractor (Projects/dispel-extractor) turns .spr into .png. Which picture belongs to which item is read from Dispel.exe
-(Polish 1.44): weapons from a table of 45-byte names, quest items from the loader's file names, which run from item 87 down to 0.
+(Polish 1.41): weapons from a table of 45-byte names, quest items from the loader's file names, which run from item 87 down to 0.
 Writes w00.png-w86.png (weaponItem.db index), e00.png-e87.png (EventItem.db index)
 and s15.png-s55.png (scroll's MiscItem.db index; the spell book icons run in the same order). Safe to re-run.
 All these pictures are RGB565, but the extractor takes a dark one that never sets the top bit for RGB555 and tints it

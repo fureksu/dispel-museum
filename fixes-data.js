@@ -1,4 +1,4 @@
-/* Game fixes records. Base version: Dispel.exe PL 1.44 and its data files.
+/* Game fixes records. Base version: Dispel.exe PL 1.41 and its data files.
    Text is English; the page chrome is localized. Do not state a fix as tested beyond the "verified" field. */
 window.FIX_CATEGORIES = [
   { id: "audio", icon: "🎵", en: "Audio", pl: "Dźwięk", ko: "오디오" },
@@ -17,16 +17,145 @@ window.FIX_STATUS = {
 };
 window.FIXES = [
   {
-    id: 0,
+    id: "1.42PL",
+    cat: "reference",
+    status: "reference",
+    title: "Official patch 1.42 PL (April 2001)",
+    summary: "The first Polish patch after the CD release. It changes two things: one conversation window routine and one innkeeper's greeting.",
+    warning: ["For the full, playable game you need all three patches and the STORE.DB repair: install 1.42, 1.43 and 1.44 in this order, then copy STORE.DB from the 1.42 archive to CharacterInGame again.", "Keep the STORE.DB file from this patch. Patch 1.43 replaces it with an older one."],
+    problem: "Reference only. It documents what the official patch changes compared with the Polish CD version, 1.41.\nInn text: the greeting of Pantote, the innkeeper in Yale (Yam), was too long. The shop window has room for 10 lines and the text needed about 12, so the end, with the price and the question, did not fit.\nConversations: when the hero's answers did not fit under the other person's text, they moved to a page of their own. The game still counted one line of text on that empty page, so the answers started one line too low, and answers of exactly 6 lines could never appear.",
+    cause: "The routine at 0x00419a9e set the line counter to 1 before checking whether the page has any text.",
+    fix: "Dispel.exe: the counter now starts at 0 and becomes 1 only when there is text to show. The answers start on the first line and can use all 6. The version in the main menu changes from 1.41 to 1.42. Nothing else in the exe differs in function.\nCharacterInGame/STORE.DB: the greeting in record 36 is rewritten, from 363 characters to 250. It now takes about 9 lines. The price stays 24 gold. No other record changes.",
+    code: {"caption": "The line counter in Dispel.exe, and the greeting in STORE.DB (file offset 0x8608)", "text": "1.41:\n-00419c0f  mov byte [esi+0x534], 1     ; always one line\n 00419c16  cmp dword [esi+edi*4+0x30], eax\n 00419c1a  je  no_text\n\n1.42:\n+00419c0d  and byte [esi+0x534], 0     ; no lines yet\n 00419c16  cmp dword [esi+edi*4+0x30], eax\n 00419c1a  je  no_text\n+00419c29  mov byte [esi+0x534], 1     ; there is text: first line\n\nSTORE.DB, record 36:\n-Och, witaj. Jak sam widzisz ten zajazd jest w stolicy, więc wielu rycerzy z okolicznych zamków zatrzymuje się tutaj. Jest czysto i drogo, nie lubię zwykłych prostych ludzi. Tacy ludzie się nie nadają do mieszkania w tym zajeździe. Lecz rycerze są inni. Mają dobre maniery bez porównania z normalnymi prostymi ludźmi. Kosztuje to 24 sztuk złota, zatrzymasz się tu?\n+Witaj! Jak sam widzisz znajdujemy się w stolicy, więc wielu rycerzy z okolicznych zamków zatrzymuje się tutaj. Jest czysto ale i drogo. Nie lubię ubogich, prostych ludzi. Rycerze są inni. Mają dobre maniery. Noc kosztuje 24 sztuki złota. Skorzystasz?"},
+    files: ["Dispel.exe (679,936 bytes, 16 April 2001)", "CharacterInGame/STORE.DB (51,196 bytes, 11 April 2001)", "Patch.exe (installer: only copies the two files)"],
+    verified: "Both files were compared byte by byte with the ones on the Polish CD. The patched game was started under Wine: the main menu opens and shows Ver 1.42. The line counts were calculated from the font size and window width in the code.",
+    limits: "The two changes were not checked in the game itself. The RPG.PRV site says that 1.42 also cures a crash when talking to Yass about the pendant and corrects most names. The files show no change to names, and the script that causes the crash is still the faulty one. Patch 1.43 corrects it (see #1.43PL).\nPatch 1.43 keeps the new conversation code but brings back the long inn greeting.",
+    credit: "Patch 1.42 PL was archived by RPG.PRV and can be downloaded from the Files page."
+  },
+  {
+    id: "1.43PL",
+    cat: "reference",
+    status: "reference",
+    title: "Official patch 1.43 PL (June 2001)",
+    summary: "It cures the crash when talking to Yass Hen with Jusen's pendant, but undoes the text correction from 1.42 and brings back one Korean greeting.",
+    warning: ["For the full, playable game you need all three patches and the STORE.DB repair: install 1.42, 1.43 and 1.44 in this order, then copy STORE.DB from the 1.42 archive to CharacterInGame again.", "This patch breaks the greeting of Beritt, the innkeeper in Shereg: the Polish text turns into Korean, shown as random characters. The greeting of the inn in Yale is cut off again. STORE.DB from patch 1.42 repairs both."],
+    problem: "Reference only. It documents what the official patch changes compared with patch 1.42 PL.\nWhen the hero brings Jusen's pendant to Yass Hen (Shereg), the game closes. Four more conversations have the same mistake: Ronin Galuc on Mount Kardia, Yass about the Three Gods' stones, the ghost in Yass's house, and Diphanui about the Garden of Light.",
+    cause: "The scripts contain a misspelled command: charmoveto instead of chrmoveto.\nThe game looks up each command in a list of 65 names, but the list has no end mark. An unknown name is searched for past the end: first through the 24 character class names stored next in memory, then in bytes that are not an address at all. Reading from there stops the game.",
+    fix: "Dispel.exe: the list now ends with the name \"endofname\" and the search stops there. An unknown command is skipped and the script goes on, which also covers the four scripts the patch does not correct. The conversation fix from 1.42 stays. The main menu shows 1.43. No other change in how the exe works was found.\nRef/Event0091.scr: the misspelled command is corrected.\nCharacterInGame/STORE.DB: this file is older than the one in 1.42 (14 March 2001), so two texts get worse. The long greeting of the inn in Yale (record 36) returns, and the greeting of Beritt's inn in Shereg (record 22), Polish on the CD and in 1.42, is Korean again. That is the origin of #15.",
+    code: {"caption": "The script line, the command search in Dispel.exe, and the greeting lost from STORE.DB", "text": "Ref/Event0091.scr, line 37:\n-charmoveto(0,0)\n+chrmoveto(0,0)\n\nDispel.exe 1.43, command search:\n 00428087  call strcmp            ; list entry = command?\n 00428090  je   found\n+00428092  push \"endofname\"\n+00428097  push dword [ebx]       ; list entry\n+00428099  call strcmp            ; end of the list?\n+004280a2  je   found             ; number 65: no such command, skipped\n 004280a4  inc  dword [ebp-0xc]   ; next entry\n\nCharacterInGame/STORE.DB, record 22 (offset 0x5230), in 1.41 and 1.42:\nWejdź. Jak każdy wędrowiec wyglądasz na zmęczonego. Dzięki takim jak ty mam pracę...\ncałe życie mieszkam w Ilem, myślę, że to najlepsze miejsce do mieszkania, ponieważ\nniczego nie brakuje i jest spokojnie. Jeśli chcesz tu zostać to dam ci pokój za 20\nsztuk złota. Co ty na to?"},
+    files: ["Dispel.exe (684,035 bytes, 18 June 2001)", "Ref/Event0091.scr (668 bytes, 18 June 2001)", "CharacterInGame/STORE.DB (51,196 bytes, 14 March 2001)", "Patch.exe (installer: copies the three files)"],
+    verified: "The data files were compared byte by byte with 1.42, and the exe instruction by instruction, because it was compiled again. All 718 event scripts were searched for the misspelled command: it is in Event0091, 0097, 0099, 0100 and 0101. The patched game was started under Wine: the main menu opens and shows Ver 1.43.",
+    limits: "The crash and its cure were read from the files, not replayed in the game. The RPG.PRV site credits the cure to patch 1.42, but the 1.42 package does not contain this script or the new search.",
+    credit: "Patch 1.43 PL was archived by RPG.PRV and can be downloaded from the Files page."
+  },
+  {
+    id: "1.44PL",
+    cat: "reference",
+    status: "reference",
+    title: "Official patch 1.44 PL (August 2001)",
+    summary: "The last known Polish patch. It adds one missing comma, which cures the crash on the summit of Mount Kardia.",
+    warning: ["For the full, playable game you need all three patches and the STORE.DB repair: install 1.42, 1.43 and 1.44 in this order, then copy STORE.DB from the 1.42 archive to CharacterInGame again.", "This patch does not include the earlier ones."],
+    problem: "Reference only. It documents what the official patch changes compared with patch 1.43 PL.\nOn the summit of Mount Kardia (Ref/Event0096.scr), Ronin Galuc should appear and the scene with Piach should play. The game stops at the start of the scene instead, so the main story cannot go on.",
+    cause: "In NpcInGame/Eventnpc.ref the comma between the number 69 and the name Ronin Galuc is missing. The line then has 39 values instead of 40.\nThe scene calls createnpc(varlonin,2), which reads this line. The routine at 0x0045edd2 (Dispel.exe 1.42) takes 40 values without checking that they exist. The 40th is missing, so it copies text from address 0 and the game stops.",
+    fix: "NpcInGame/Eventnpc.ref: the patch writes the corrected end of the third line, 95 bytes from offset 0xc6. The file keeps its size of 294 bytes. No other file is touched.\nDispel.exe is not replaced, so the main menu still shows the earlier version, 1.43 or older.\nIt does not repair Beritt's greeting, broken by 1.43 (see #15). STORE.DB from 1.42 does.",
+    code: {"caption": "NpcInGame/Eventnpc.ref, line 3, and the end of the reading routine", "text": "Eventnpc.ref (the rest of the line is the same):\n-2,69Ronin Galuc,przeor,0,0,1,1,301,251,0,4,0, ...\n+2,69,Ronin Galuc,przeor,0,0,1,1,301,251,0,4,0, ...\n\nDispel.exe 1.42, value 40:\n 0045f0be  call strtok            ; next value, 0 when there is none\n 0045f0c3  push eax\n 0045f0c4  push edi\n 0045f0c5  call strcpy            ; copies from address 0: crash"},
+    files: ["NpcInGame/Eventnpc.ref (294 bytes)", "DispelPLPatch144.exe (installer, 20 August 2001)"],
+    verified: "The installer was read, not run: it finds the game folder in the registry or asks for it, then writes the bytes above. The same bytes were written to a copy of 1.43. All three lines of the file now have 40 values, and the game starts under Wine up to the main menu.",
+    limits: "The crash and its cure were read from the files, not replayed in the game.\nThe archived installer is 49,152 bytes long, but only the first 24,576 are the program. The rest is data of unknown origin that the program does not use.\nRPG.PRV also published a way to repair this by hand. It adds the same comma, but also switches off the script lines with Ronin Galuc. With the comma in place that should not be needed.",
+    credit: "Patch 1.44 PL was archived by RPG.PRV and can be downloaded from the Files page. The manual repair on RPG.PRV was described by GhostMan_."
+  },
+  {
+    id: "PRV",
+    cat: "reference",
+    status: "reference",
+    title: "PRV fix: burning pentagrams block the way to Pope Piach",
+    summary: "Put a spirit stone on its altar too early and the game cannot be finished.",
+    warning: "The changed Ref/Event0148.scr is only for a save that is already stuck. Use it once: enter the Papal Court, save the game, then put the original file back.",
+    problem: "The three altars of Vara, Numa and Harass must be freed with their spirit stones. Only then do the burning pentagrams in the last Papal Court go out.\nIf a stone is placed before the third talk with Yass Hen, the altar takes it but the game does not count it. The pentagrams stay, with up to 999 damage, and Pope Piach cannot be reached.\nThe known case is Vara's altar, north of Jeya in Aesh. The other two altars have the same rule. The official patches 1.42, 1.43 and 1.44 do not fix this.",
+    cause: "In Event.ini the altar events 111, 112 and 113 may run only after event 97, the third talk with Yass. The altar itself does not check this: it uses up the stone and its only use, and then asks for its event (0x00429931 in Dispel.exe PL 1.41). The event is refused (0x0046cd4e), so it is never marked as done.\nWhen all three are done, the last one sets event 120. Event0148.scr removes the pentagrams, and Event1004-1006.scr stop hurting the hero, only when event 120 or the evil path's event 118 is done.",
+    fix: "Changed files are prepared.\nDuke Nuken's solution (August 2001): four changed scripts, listed below, switch the pentagrams off for everyone. They help a stuck save, but the pentagrams stay visible, the altars are no longer needed, and the evil path gets the good ending. For the evil ending, change setendgame(1) to setendgame(2) in his Event0130.scr.\nOur alternative has two parts and keeps both endings:\n1. Event.ini lets each altar count at any time. It prevents the problem and can stay in the game.\n2. Event0148.scr repairs a stuck save when the hero enters the last Papal Court: it marks the altars as free, the pentagrams disappear and the original scripts do the rest.",
+    code: {"caption":"Our alternative: the lines to change","text":"1. For every game: Event.ini (0 = run once, no condition; 97,6 = run once, only after event 97)\n-111,97,6,Event0111.scr,0\n-112,97,6,Event0112.scr,0\n-113,97,6,Event0113.scr,0\n+111,0,0,Event0111.scr,0\n+112,0,0,Event0112.scr,0\n+113,0,0,Event0113.scr,0\n\n2. For a save that is already stuck: Ref/Event0148.scr\n [VAR]\n+varstone=0\n\n In both existing blocks, after hideextra(6):\n+return(1)\n\n At the end:\n+geteventstate(varstone,97)     ; third talk with Yass not done yet: stop\n+if(varstone,=,0)\n+{\n+return(1)\n+}\n+geteventstate(varstone,98)     ; evil path: stop\n+if(varstone,=,1)\n+{\n+return(1)\n+}\n+geteventstate(varstone,110)    ; Harass's stone never received: stop\n+if(varstone,=,0)\n+{\n+return(1)\n+}\n+chkitem(varstone,4,10)         ; still carrying Vara's stone: stop\n+if(varstone,=,1)\n+{\n+return(1)\n+}\n+                               ; the same check for items 11 (Numa) and 12 (Harass)\n+setevent(120,1)                ; all three altars are free\n+hideextra(0)                   ; and the same for 1 to 6\n\nThe notes after ; are only for this page."},
+    files: ["Event.ini", "Ref/Event0148.scr"],
+    table: {
+      caption: "Duke Nuken's four files",
+      cols: ["File", "Original", "Changed"],
+      rows: [
+        ["Ref/Event1004.scr", "Fire spell, unless the altars are free or the evil path is done", "Does nothing"],
+        ["Ref/Event1005.scr", "The same, plus 250 damage", "Does nothing"],
+        ["Ref/Event1006.scr", "The same, plus 999 damage", "Does nothing"],
+        ["Ref/Event0130.scr", "After Piach dies: good or evil ending, depending on the path; no ending if neither path is done", "Always the good ending"]
+      ]
+    },
+    verified: "The cause was read from the PL 1.41 files and exe. Duke Nuken's files were compared with the originals, which are the same in 1.41, 1.42, 1.43 and 1.44. The new Event0148.scr was run in a small simulation of the script commands: in all 256 combinations of events and carried stones it opened the way only when it should. A loaded save reads Event.ini again, so part 1 also works with older saves.",
+    limits: "Not tested in the game. Part 2 cannot tell a used stone from one that was never found: a player who skipped Vara's or Numa's stone also gets through. That is why it should be used once, on a stuck save only. With part 1, a player who frees all three altars and then follows the evil path gets the good ending; the original game does the same when the altars are freed later.",
+    credit: "Duke Nuken found the bug's scripts and made the first solution, published on RPG.PRV in 2001. The alternative was made for this page."
+  },
+  {
+    id: "2.03",
+    cat: "reference",
+    status: "reference",
+    title: "Fan patch 2.03 (February 2023)",
+    summary: "Restores eight side quests, corrects the translation and changes more than its changelog says.",
+    warning: [{ text: "The Elba quest can crash the game when you hand Elba over to the guard: the scene needs Guard1.spr in ExtraInGame, but the game has it only in NpcInGame. Copy the file there before you play.", link: "Show the repair" }, "The Minotaur quest can be started but not finished: nothing in the patch or the game starts its last event. See the code below.", "This patch brings back the Korean greeting at Beritt's inn, shown as random characters (see #15)."],
+    problem: "Reference only. It documents what the fan patch 2.03 (3 February 2023) changes compared with the Polish game with the official patches 1.42, 1.43 and 1.44.\nThe patch brings 85 data files and no program file. It finishes side quests whose texts and scripts were left unused in the game, and corrects the Polish translation. Its changelog names nearly all of the files, but often not what was changed in them. Both lists are under Files.",
+    cause: "The quests were in the game, but cut off. The characters started with a short conversation that did not lead to the quest, some conversation rows were empty, and some scripts were missing or checked the wrong item.\nThe patch points these characters to the full conversations, fills in the rows and adds the scripts.",
+    fix: "Three things are still wrong in the patch. The repairs are proposed, not built yet:\n1. Elba: copy GUARD1.SPR from NpcInGame to ExtraInGame. This alone stops the crash and the quest can be finished. Two improvements are possible in Ref/Event0280.scr: morale that depends on what you did with the door and the key (it is always +10), and an entrance and exit for the guard, who now appears suddenly and stays.\n2. Minotaur: the new Ref/Event0666.scr should run when the Minotaur dies. The monster has to name this event, but the changed file is not in the patch.\n3. Altars: Numa's and Harass's altars need the same change as Vara's.\nBeritt's greeting: use the text from #15. Copying the whole STORE.DB from patch 1.42 also works, but the patch's shorter greetings are lost.",
+    code: {"caption":"Repairs for the patch itself","text":"1. Elba: copy one file, nothing to edit\nNpcInGame/GUARD1.SPR -> ExtraInGame/GUARD1.SPR\n\n2. Minotaur: MonsterInGame/Mondun13.ref, monster record 42 (file offset, old -> new)\n000954  00 00 00 00 -> 9a 02 00 00   event to start when it dies: 666\n\n3. Altars: Event.ini, the two lines the patch left out\n-112,97,6,Event0112.scr,0\n-113,97,6,Event0113.scr,0\n+112,0,0,Event0112.scr,0\n+113,0,0,Event0113.scr,0"},
+    files: ["DispelPatch 2.03.zip (85 data files)", "AllMap.ini, Event.ini, Extra.ini, Monster.ini, Npc.ini", "CharacterInGame/ (4 files)", "ExtraInGame/ (6 files)", "NpcInGame/ (conversations, texts and characters)", "Ref/ (event scripts and Map.ini)"],
+    table: [{
+      caption: "Restored and repaired quests",
+      open: true,
+      cols: ["Quest", "Who and where", "Before", "With the patch"],
+      rows: [
+        ["Korupcja Starszego", "Sharatt and Elba, Komea (Aesh)", "Both only had their short small talk; the quest texts were in the files, unused", "Sharatt asks for Szlamowy Rum and tells you about Elba. Take Elba's bribe: 1,500 gold, -5 morale; name Sharatt too: 500 gold, -5 morale. Or refuse, get the key from Sharatt and hand Elba over to the guard: 1,000 gold, 100 experience, +10 morale. This last scene can crash, see the warning"],
+        ["List Żołnierza", "Bread, gate from Aesh to Yam, and his younger brother in Yam", "Bread never gave the letter", "Carry the letter to the brother and return: 300 gold, 30 experience, +5 morale (the unused script took 5 morale away). Claiming it was delivered when it was not: -5 morale"],
+        ["Magiczny Emblemat Ochronny / magic elixirs", "Dupan, tailor in Yam, and Gagab, sage in Kokav (Shereg)", "Both only had small talk; no script gave you the elixirs and the letter", "Take three elixirs and a letter to Gagab, bring the magic elixirs back. Give them freely: 200 gold, 100 experience, +5 morale, emblemat czarnego lwa. Ask for money: 600 gold, 100 experience"],
+        ["Loch Czworożca", "Czterorożec, Yam", "The elder unicorn had no conversation and his son was not placed in the dungeon", "Find the young unicorn in Loch Rożców Spuki, talk to him and return: 100 experience, Kły Nietoperza, Larwa Ognistego Robaka"],
+        ["Ptasie Pióro", "Kalito, Yam", "He wanted kurze pióro, which cannot be found anywhere", "He takes a Pióro Przestrzeni instead; one is in a chest in the Seal Dungeon, level 1 (125,161). Reward unchanged: 100 experience and 10 healing items"],
+        ["Potwór Minotaur", "Maria, Yam", "Maria only had small talk", "Maria asks you to save the soul of her daughter Heina. The ending depends on your morale: 1,000 gold, 100 experience, +10 morale, or 100 experience, -10 morale. It cannot be finished with this zip, see the warning"],
+        ["Smocza Zbroja", "Bubun, Shereg", "After the armour from the white dragon's scale he was done with you", "He then also makes the armour from the red dragon's scale"],
+        ["Bohater Światła", "Papal Court", "The five Light Gems stayed in the inventory", "The gems are taken. The chest with Klejnot Światła 1 in the Seal Dungeon, level 1 (142,76), is no longer locked"]
+      ]
+    }, {
+      caption: "Other changes in the game",
+      open: true,
+      cols: ["Area", "File", "What changes", "In the changelog?"],
+      rows: [
+        ["Main story", "Event.ini 111", "Vara's altar counts at any time, so the burning pentagrams cannot get stuck because of it (see #PRV). Numa's and Harass's altars are unchanged", "File named, not explained"],
+        ["Main story", "Event.ini 114-116", "The altars of the evil path no longer wait for event 98", "File named, not explained"],
+        ["Main story", "Ref/Event0096.scr", "Mount Kardia: the figure of Ronin Galuc is removed, his lines stay. This avoids the crash that the official patch 1.44 repairs without removing him", "File named, not explained"],
+        ["Main story", "Ref/Event0095.scr", "Papal Court: the speakers were swapped, now each line belongs to the right person", "No"],
+        ["Main story", "Ref/Event0097, 0099, 0100, 0101.scr", "Misspelled command charmoveto corrected to chrmoveto (see #1.43PL)", "File named, not explained"],
+        ["Main story", "Ref/Event0074.scr", "Kasan Hule: one step of the scene is switched off", "File named, not explained"],
+        ["Journal", "ExtraInGame/Quest.scr", "The last two entries of the evil path were empty; their texts were under the wrong numbers. 60 other titles are changed", "Titles only"],
+        ["Journal", "Ref/ (several scripts)", "The restored side quests are ticked off when done; the talk with Parte adds the entry about the three stones", "Yes"],
+        ["Side quest", "ExtraInGame/Extdun05.ref, record 5", "Plecak Mhudina, Loch Nhomów: the chest with the backpack is moved by one tile, from (170,134) to (170,133). It stood right against a rock pillar, now it stands clear of it and is easier to notice. The old place was also visible and could be reached, so the quest could be finished before", "File named, not explained"],
+        ["Side quest", "NpcInGame/PgpMap1.pgp, NpcInGame/NpcMap1.ref, ExtraInGame/Quest.scr", "Plecak Mhudina: Mhudin and the journal sent you to the Nhom tower (wieża), but the place is a cave. Now they say jaskinia and loch Nhomów. The person is Mhudin everywhere, not Mudin, and the journal title Worek Mudina is now Plecak Mhudina, like the item", "Partly"],
+        ["Names", "CharacterInGame/EventItem.db", "29 quest items are renamed or respelled, for example Klucz Bogactwa -> klucz bogacza", "File named, not explained"],
+        ["Names", "CharacterInGame/WeaponItem.db", "The two dragon armours are now Smocza zbroja 1 and 2. Their values are the same", "File named, not explained"],
+        ["Names", "NpcInGame/Npc*.ref", "Names and titles corrected, for example Papierz -> Papież, Blead -> Bread, Pol -> Paul", "File named, not explained"],
+        ["Items", "CharacterInGame/EditItem.db", "Upgrade items show numbers, for example SIŁ +5. Two descriptions that were swapped are corrected. The values are the same", "File named, not explained"],
+        ["Texts", "NpcInGame/Pgp*.pgp", "About 500 lines of dialogue reworded, among them the last six still in Korean; about 1,460 more only had spaces corrected", "Yes"],
+        ["Texts", "CharacterInGame/Store.db", "Three shop and inn greetings shortened so that the last line does not flicker", "Yes"]
+      ]
+    }],
+    verified: "The zip was compared file by file with the Polish game and the official patches. The quests were followed row by row through the conversations and scripts of both versions. Event 666 was searched for in all monsters, objects, conversations, scripts and dungeon maps: nothing starts it. The crash with Guard1.spr was seen earlier in a saved game and stopped when the file was copied. Guard1.spr has the same layout as the pictures other scenes load from ExtraInGame, and it is the only picture missing there for any event script in the game or the patch.",
+    limits: "Except for the guard scene, nothing was played: the quests and the repairs were read from the files. Dungeon scenes stored in a save may keep their old state.\nThree upgrade descriptions show a wrong durability: Krwawy mech says 6 (the file has 7), Korzeń Mandragory 5 (12), Larwa Ognistego Robaka 25 (20).",
+    credit: "The author is not named in the patch or its changelog."
+  },
+  {
+    id: "1.45PL",
     cat: "reference",
     status: "reference",
     title: "Dispel_145.exe - MajsterTynek",
     summary: "The four binary patches in the community-patched original exe: no CD, skip intro video, per-user volume key, paint hook.",
-    problem: "Reference only. It documents what the published patched exe (Dispel_145.exe) changes compared with Dispel.exe PL 1.44, in the words of its author.",
+    problem: "Reference only. It documents what the published patched exe (Dispel_145.exe) changes compared with the Dispel.exe of the official patch 1.43 (see #1.43PL), on which it is built, in the words of its author.",
+    install: ["Install the game from CD 1.", "Copy the files from CD 2 to the game folder (Dispel/Data), but leave out the Map folder.", "From the Map folder on CD 2 copy only the three map4 files (map4.map, map4.gtl, map4.btl) to Dispel/Data/Map. The other maps are already installed from CD 1.", "Unpack the winmm wrapper to Dispel/Data, so that winmm.dll and winmm.ini are next to the exe. The game then plays its music from files instead of the CD: https://github.com/ayuanx/ogg-winmm/releases/download/v2022.06.26/ogg-winmm_binary.zip", "Unpack the music to Dispel/Data, so that Track02.ogg to Track13.ogg are in Dispel/Data/Music. These are the 12 audio tracks of CD 2, saved as OGG files: [Game music (OGG) in Files](files.html?folder=extras&file=music-ogg)", "Copy Dispel_145.exe to Dispel/Data and start the game with it. The file is not distributed here."],
     fix: "nocd - the CD check call (_cdcheck) is replaced by a stub that only calls GetCurrentDirectoryA(0x104, buf), so the game starts without the disc.\nvidskip - the startup video index changes from 0xf (E2 logo) to 2 (main menu).\nvol_regkey - the volume setting is written to HKEY_CURRENT_USER with KEY_WRITE instead of HKEY_LOCAL_MACHINE with KEY_ALL_ACCESS, so it saves without admin rights.\nwm_paint - a SetWindowLongA call is routed through a stub at 0x47e858. If the object at 0x4a4f60 is set and equals the one at 0x4a4f70, the stub first calls its virtual method +4 (\".abortPreTick\"), then jumps on to SetWindowLongA.",
     code: {"caption":"nocd and vidskip, as published (x86 disassembly diff)","text":"nocd:\n-00401e1a e8 b5 2f 06 00       call 0x464dd4 ; _cdcheck\n+00401e1a e8 29 ca 07 00       call 0x47e848 ; _nocd\n+0047e848 ff 74 24 04          push dword [esp + 0x4]\n+0047e84c 68 04 01 00 00       push 0x104\n+0047e851 ff 15 24 f1 47 00    call dword [->KERNEL32.DLL::GetCurrentDirectoryA]\n+0047e857 c3                   ret\n\nvidskip:\n-00401b83 6a 0f    push 0xf ; E2 logo\n+00401b83 6a 02    push 0x2 ; main menu"},
     files: ["Dispel_145.exe (patched original; not distributed here)"],
-    verified: "The descriptions are read from the disassembly listing, not run in the game."
+    verified: "The descriptions are read from the disassembly listing, not run in the game. The installation steps were checked against the files of both CDs and the wrapper, not carried out from start to finish.",
+    limits: "The exe brings no data files. The data repairs of the official patches are still needed: STORE.DB from 1.42, Eventnpc.ref and Event0091.scr from 1.44. Install the official patches before step 6 (see #1.42PL, #1.43PL and #1.44PL)."
   },
   {
     id: 1,
@@ -39,7 +168,7 @@ window.FIXES = [
     fix: "Proposed, not built yet.\nChange the last column of scene 12 from 3 to 6, like scene 19.",
     code: {"caption":"Ref/Map.ini, scene 12 (the last column is the music track)","text":"-12,0,46,100,6,null,npccatp.ref,null,3\n+12,0,46,100,6,null,npccatp.ref,null,6"},
     files: ["Ref/Map.ini"],
-    verified: "Both values were read from the Map.ini of PL 1.44.",
+    verified: "Both values were read from the Map.ini of PL 1.41.",
     limits: "Not tested in the game."
   },
   {
@@ -51,7 +180,7 @@ window.FIXES = [
     problem: "The Sekstans (MiscItem.db record 6) was said to show the player's location, but nothing in the game data or code uses it, so carrying it does nothing.",
     fix: "Proposed, not built yet.\nWhile the Sekstans is in the inventory, draw \"X: <tile>  Y: <tile>\" at the bottom of the text field, white with a one-pixel dark shadow. The text follows the hero and disappears when the item is not carried.\nThis needs new code in the exe: a check of the inventory and a text call, added next to the routine that draws floating texts (0x0046ebea).",
     code: {"caption":"Outline of the new code (not written for the exe yet)","text":"each frame, after the floating texts are drawn (0x0046ebea):\n  if the hero carries MiscItem record 6 (Sekstans):\n      text = \"X: \" + hero tile x + \"  Y: \" + hero tile y\n      place the text in the middle of the text field, at the bottom\n      draw it one pixel right and down in the dark shadow colour\n      draw it again in white"},
-    files: ["Dispel.exe PL 1.44"],
+    files: ["Dispel.exe PL 1.41"],
     verified: "The exe has about 2,000 unused bytes at the end of its code section (from 0x0047e825), enough for the added code.",
     limits: "The code has not been written."
   },
@@ -154,7 +283,7 @@ window.FIXES = [
         ["Dlgmap3.dlg / 1391", "Mcklerin", "extend 1323", "283 *", "Lek Nahashi"]
       ]
     },
-    verified: "Checked in the PL 1.44 files: no event script adds an id above 200, and there are enough unused quest and event numbers.",
+    verified: "Checked in the PL 1.41 files: no event script adds an id above 200, and there are enough unused quest and event numbers.",
     limits: "The files have not been prepared. Row 51 of Dlgmap3.dlg is also used by Triboss, a weapon merchant, so talking to him would add Perkan's entry too. Some titles and texts spell a name differently than the character's own name."
   },
   {
@@ -214,7 +343,7 @@ window.FIXES = [
         ["55", "zaklęcie(Życzenie Dżina)", "Życzenie Dżina"]
       ]
     },
-    verified: "The 41 names were read from the MiscItem.db of PL 1.44.",
+    verified: "The 41 names were read from the MiscItem.db of PL 1.41.",
     limits: "Not tested in the game. Items already stored in a save would probably keep their old names."
   },
   {
@@ -226,8 +355,8 @@ window.FIXES = [
     problem: "Selling a spell (a \"zaklęcie\" misc item) to a merchant can pay a different amount than the price shown in the list.",
     cause: "The sell list hides items whose count is zero, so a row in the list is not the item's position in the inventory. The sale function (0x0044674c) looks for the real position, but then ignores the result and prices the item at the row number. The code that removes the sold item (after 0x0046d49e) does use the real position, so the wrong item is paid for as soon as a hidden one comes earlier.",
     fix: "Proposed, not built yet.\nRewrite the search loop inside 0x0044674c so that it returns the position of the chosen visible row, and use that position for the price. It fits in the space of the old loop.",
-    code: {"caption":"The sale function 0x0044674c in Dispel.exe PL 1.44, and the proposed loop (not written for the exe yet)","text":"now:\n0044675a  movsx edx, word [eax+4a0]   ; number of misc items\n00446770  mov   ecx, [ebp+8]          ; row number in the list\n          ...                         ; loop: position goes to [ebp-c]\n004467ad  imul  ecx, ecx, 108         ; but the row number is used\n004467bf  push  dword [eax+ecx+e8]    ; price of that record\n\nproposed:\n  row = row number in the list\n  for position = 0 to number of misc items - 1:\n      if the item at position has a count of zero: skip it\n      if row = 0: stop, this is the chosen item\n      row = row - 1\n  pay the price of the item at position"},
-    files: ["Dispel.exe PL 1.44"],
+    code: {"caption":"The sale function 0x0044674c in Dispel.exe PL 1.41, and the proposed loop (not written for the exe yet)","text":"now:\n0044675a  movsx edx, word [eax+4a0]   ; number of misc items\n00446770  mov   ecx, [ebp+8]          ; row number in the list\n          ...                         ; loop: position goes to [ebp-c]\n004467ad  imul  ecx, ecx, 108         ; but the row number is used\n004467bf  push  dword [eax+ecx+e8]    ; price of that record\n\nproposed:\n  row = row number in the list\n  for position = 0 to number of misc items - 1:\n      if the item at position has a count of zero: skip it\n      if row = 0: stop, this is the chosen item\n      row = row - 1\n  pay the price of the item at position"},
+    files: ["Dispel.exe PL 1.41"],
     verified: "The bug was confirmed in the disassembly of the exe.",
     limits: "Neither the bug nor the fix has been tested in the game."
   },
@@ -242,7 +371,7 @@ window.FIXES = [
     fix: "Proposed, not built yet.\nChange the last column of scene 53 from 7 to 4.",
     code: {"caption":"Ref/Map.ini, scene 53 (the last column is the music track)","text":"-53,0,209,325,2,monmap3.ref,npcmap3.ref,Extmap3.ref,7\n+53,0,209,325,2,monmap3.ref,npcmap3.ref,Extmap3.ref,4"},
     files: ["Ref/Map.ini"],
-    verified: "The Map.ini of PL 1.44 was checked: scene 53 is the only scene into Yam with another track.",
+    verified: "The Map.ini of PL 1.41 was checked: scene 53 is the only scene into Yam with another track.",
     limits: "Not tested in the game. Some dungeon levels also have a return scene with a different track (levels 9, 12, 23, 26, 27, 30); they are left alone."
   },
   {
@@ -254,8 +383,8 @@ window.FIXES = [
     problem: "Opening a chest that holds coins and an item (or two items landing on one tile) can show two drops with the same picture. The items are different, and a coin pile can go missing.",
     cause: "The drop function (0x0044ff8c) adds the item first, then asks whether the tile is already taken. If so, it removes \"the item on this tile\". The search starts from the oldest item, so when both are in the same item table it finds the earlier drop, not the new one.",
     fix: "Proposed, not built yet.\nMake the five removal functions search from the newest item, so that the drop just added is the one removed. The game then tries the next tile, as intended. The change fits in the space of the old search loops.",
-    code: {"caption":"Drop function 0x0044ff8c in Dispel.exe PL 1.44, and the proposed search (not written for the exe yet)","text":"now:\n  add the new item to its table\n  if the tile is already taken:\n      for i = 0 to count - 1:         ; oldest first\n          if item i lies on this tile: remove it, stop\n      try the next tile\n\nproposed:\n      for i = count - 1 down to 0:    ; newest first\n          if item i lies on this tile: remove it, stop\n\nthe search is in five functions, one per item table:\n0044dbc0  weapons and armour\n0044dedb  healing items\n0044e5ac  misc items and gold\n0044e8bc  event items\n0044ebce  modification items"},
-    files: ["Dispel.exe PL 1.44"],
+    code: {"caption":"Drop function 0x0044ff8c in Dispel.exe PL 1.41, and the proposed search (not written for the exe yet)","text":"now:\n  add the new item to its table\n  if the tile is already taken:\n      for i = 0 to count - 1:         ; oldest first\n          if item i lies on this tile: remove it, stop\n      try the next tile\n\nproposed:\n      for i = count - 1 down to 0:    ; newest first\n          if item i lies on this tile: remove it, stop\n\nthe search is in five functions, one per item table:\n0044dbc0  weapons and armour\n0044dedb  healing items\n0044e5ac  misc items and gold\n0044e8bc  event items\n0044ebce  modification items"},
+    files: ["Dispel.exe PL 1.41"],
     verified: "The bug was confirmed in the disassembly of the exe.",
     limits: "The fix has not been written or tested in the game."
   },
@@ -383,7 +512,7 @@ window.FIXES = [
         ["Extmap3.ref", "81", "Yam", "271, 262", "Mała tarcza"]
       ]
     },
-    verified: "The prepared files are based on the exact files of PL 1.44, and only the designated item slots and counts differ.",
+    verified: "Only the designated item slots and counts were changed in the prepared files. Compared with PL 1.41, Extdun05.ref and Extdun20.ref each have one more different byte, which was already in the copy they were made from.",
     limits: "Not tested in the game. Item behavior, drop placement and saved games are unchecked; use a separate copy of the game. Three of the files are also changed by fixes 17, 18 and 19, so the changes must be merged."
   },
   {
@@ -395,8 +524,8 @@ window.FIXES = [
     problem: "When you open a chest, its items or gold can land on a tile behind it. The chest then covers them and they are easy to miss.",
     cause: "The placement function (0x0044fd5d) tries the tiles around the chest one ring at a time. It starts with the tiles in front, but when these are taken it uses the ones behind the chest before trying a second ring in front.",
     fix: "Proposed, not built yet.\nFor chests, try all nearby tiles in front first, and use the original search only if none is free. This needs new code in the exe.",
-    code: {"caption":"Search order in 0x0044fd5d of Dispel.exe PL 1.44, and the proposed order (not written for the exe yet)","text":"now, first ring, as (x, y) steps from the chest:\n  1  (-1,+1)  in front\n  2  ( 0,+1)  in front\n  3  (+1,+1)  beside\n  4  (+1, 0)  behind\n  5  (+1,-1)  behind\n  6  ( 0,-1)  behind\n  7  (-1,-1)  beside\n  8  (-1, 0)  in front\nthen the same way one ring further out\n\nproposed, for chests only:\n  for ring = 1 to 2:\n      try the free tiles in front (y step larger than x step),\n      nearest to the viewer first\n  if none was free: use the search above"},
-    files: ["Dispel.exe PL 1.44"],
+    code: {"caption":"Search order in 0x0044fd5d of Dispel.exe PL 1.41, and the proposed order (not written for the exe yet)","text":"now, first ring, as (x, y) steps from the chest:\n  1  (-1,+1)  in front\n  2  ( 0,+1)  in front\n  3  (+1,+1)  beside\n  4  (+1, 0)  behind\n  5  (+1,-1)  behind\n  6  ( 0,-1)  behind\n  7  (-1,-1)  beside\n  8  (-1, 0)  in front\nthen the same way one ring further out\n\nproposed, for chests only:\n  for ring = 1 to 2:\n      try the free tiles in front (y step larger than x step),\n      nearest to the viewer first\n  if none was free: use the search above"},
+    files: ["Dispel.exe PL 1.41"],
     verified: "The search order was read from the disassembly of the exe.",
     limits: "The code has not been written. Little gain is expected, because the game already tries the front tiles first. A drop may still land behind the chest when the front is blocked."
   },
@@ -429,7 +558,7 @@ window.FIXES = [
         ["HealItem.db", "6", "Zwierciadło Prawdy", "description", "0x0617"]
       ]
     },
-    verified: "The tabs were found in the files of PL 1.44.",
+    verified: "The tabs were found in the files of PL 1.41.",
     limits: "Not tested in the game. Items already stored in a save would probably keep the square."
   },
   {
@@ -437,12 +566,13 @@ window.FIXES = [
     cat: "text",
     status: "untested",
     title: "Polish greeting for Beritt's inn in Shereg",
-    summary: "The innkeeper's Korean greeting is shown in the wrong encoding.",
-    problem: "Beritt, the innkeeper near map2 (191,404), still has a Korean greeting in store record 22. The Polish game displays it as random characters.",
-    fix: "Proposed, not built yet.\nReplace the greeting in record 22 with a Polish translation that keeps the 20-gold room price and uses the Polish city name Shereg. The other texts in the record stay as they are.",
-    code: {"caption":"CharacterInGame/STORE.DB, record 22: greeting field at 0x5230, 512 bytes, Windows-1250","text":"old: 270 bytes of Korean text (be ee bc ad 20 bf c0 bd ...)\nnew: the text below as one line, then 00 up to the end of the field\n\nWitaj! Wszyscy podróżnicy wyglądają na zmęczonych. Dzięki takim jak ty mogę zarobić na życie...\nMieszkam w Shereg od zawsze i uważam, że to doskonałe miejsce do życia.\nJeśli chcesz odpocząć w mojej gospodzie, za 20 sztuk złota przygotuję ci wygodny pokój."},
+    summary: "The innkeeper's Korean greeting is shown in the wrong encoding. The official Polish text exists in versions 1.41 and 1.42.",
+    problem: "Beritt, the innkeeper near map2 (191,404), has a Korean greeting in store record 22. The Polish game displays it as random characters.",
+    cause: "The Polish CD (1.41) and patch 1.42 have the greeting in Polish. Patch 1.43 replaced STORE.DB with an older file, dated 14 March 2001, in which it was still Korean (see #1.43PL).",
+    fix: "Proposed, not built yet.\nPut back the official Polish greeting from STORE.DB of version 1.41 or 1.42. It keeps the 20-gold price and names the town, Ilem, as the Korean text does. The other texts in the record stay as they are.",
+    code: {"caption": "CharacterInGame/STORE.DB, record 22: greeting field at 0x5230, 512 bytes, Windows-1250", "text": "old: 270 bytes of Korean text (be ee bc ad 20 bf c0 bd ...)\nnew: the text below as one line (276 bytes: 57 65 6a 64 9f 2e 20 4a ...), then 00 up to the end of the field\n\nWejdź. Jak każdy wędrowiec wyglądasz na zmęczonego. Dzięki takim jak ty mam pracę...\ncałe życie mieszkam w Ilem, myślę, że to najlepsze miejsce do mieszkania, ponieważ\nniczego nie brakuje i jest spokojnie. Jeśli chcesz tu zostać to dam ci pokój za 20\nsztuk złota. Co ty na to?"},
     files: ["CharacterInGame/STORE.DB"],
-    verified: "The Korean text was found in record 22 of the STORE.DB of PL 1.44; the two answers in the same record are already in Polish.",
+    verified: "The Polish greeting was found in record 22 of STORE.DB in 1.41 and 1.42, and the Korean one in 1.43. By calculation the Polish text takes about 10 lines, which is all the shop window can show.",
     limits: "Not tested in the game."
   },
   {
@@ -455,7 +585,7 @@ window.FIXES = [
     fix: "Proposed, not built yet.\nFill in row 24 with a Polish translation: north to LAWA, the dragon village, and east to KOKAF, the village of light and darkness.",
     code: {"caption":"ExtraInGame/Message.scr, row 24 (proposed text)","text":"-24|null|null|null\n+24|Północ - wioska smoków LAWA|Wschód - wioska światła|i ciemności KOKAF"},
     files: ["ExtraInGame/Message.scr"],
-    verified: "The empty row was found in the Message.scr of PL 1.44.",
+    verified: "The empty row was found in the Message.scr of PL 1.41.",
     limits: "Not tested in the game. The directions and the Polish forms of the names LAWA and KOKAF have not been checked against the map."
   },
   {
@@ -463,14 +593,15 @@ window.FIXES = [
     cat: "restored",
     status: "untested",
     optional: true,
-    title: "Elder Elba quest and restored content",
-    summary: "Invisible door, a missing guard sprite, morale outcomes and the guard's escort.",
-    problem: "a) A door near map1 (94,267) is invisible.\nb) Talking to the nearby character starts event 280, which asks for Guard1.spr in ExtraInGame, but the Polish game has that sprite only in NpcInGame. The missing sprite may crash the game.\nc) The quest always gives +10 morale, whatever you did with the door and key.\nd) The guard appears without any effect and has no exit.",
-    fix: "Proposed, not built yet.\na) Change the door (record 22 of Extmap1.ref) to a new object type 37 at (94,266), visible, opened with klucz do domu Starszego (event item 1045). Type 37 is unused in Extra.ini; it gets a door sprite moved to fit the wall.\nb) Copy GUARD1.SPR from NpcInGame to ExtraInGame.\nc) In event 280, check the door and the key before the guard takes it. Closed door and key given up: +5 morale. Open door and no key: -5. Open door and key still held: no change. Closed door and no key: the event ends without completing the quest.\nd) In event 280, play the teleport effect before the guard appears. After the talk Elba walks away first and the guard follows, then disappears.",
-    code: { caption: "Ref/Event0280.scr: the lines to change", text: "27  Guard(Guard1.spr)                  ; b) sprite missing from ExtraInGame\n36  Guard~setmappos(1,97,270)          ; d) teleport effect goes before this\n41  deleteitem(4,21)                   ; c) check door and key before this\n44  npcmoveto(68,96,285,1)             ; d) Elba leaves; the guard should follow\n49  addskilltochar(varmoral,12,10)     ; c) always +10 morale" },
-    files: ["ExtraInGame/Extmap1.ref", "Extra.ini", "ExtraInGame/ (door sprite and Guard1.spr)", "Ref/Event0280.scr"],
-    verified: "Checked in the PL 1.44 files: the hidden door record, the unused object type 37, and the guard sprite missing from ExtraInGame.",
-    limits: "Not tested in the game. The guard's escort (d) is the least certain part. Areas already saved with the old door may not change."
+    title: "Invisible door of the Elder's house in Komea",
+    summary: "The house of Elder Elba has a locked door that cannot be seen.",
+    problem: "A door on map1 near (94,267) is locked but invisible. Its key, klucz do domu Starszego, is in the game files, but Sharatt never gives it to you in the original game. The fan patch 2.03 restores the quest and the key, but not the door.",
+    cause: "In record 22 of Extmap1.ref the visible field is 0, and no key is set. The similar door in record 21 has 1 and a key.",
+    fix: "Proposed, not built yet.\nMake the door visible, give it the new object type 37, move it one tile to (94,266) and let it open with klucz do domu Starszego (event item 1045). Type 37 is unused in Extra.ini; it gets the picture of type 36 (door1.spr) moved to fit the wall.\nThe rest of the Elba quest, with the guard and the morale, belongs to the fan patch: see #2.03.",
+    code: {"caption":"ExtraInGame/Extmap1.ref, record 22: file offset, old bytes -> new bytes","text":"000fd6  24 -> 25                    object type 36 -> 37\n000ffc  0b 01 00 00 -> 0a 01 00 00  tile y 267 -> 266\n00100c  0f 27 00 00 -> 15 04 00 00  key from: none -> 1045\n001010  0f 27 00 00 -> 15 04 00 00  key to: none -> 1045\n001088  00 00 00 00 -> 01 00 00 00  visible: no -> yes\n\nExtra.ini, line 37: the first null becomes the name of the new door picture"},
+    files: ["ExtraInGame/Extmap1.ref", "Extra.ini", "ExtraInGame/ (new door picture)"],
+    verified: "Checked in the PL 1.41 files: the door record, the unused object type 37, and that no conversation in the original game leads to the key.",
+    limits: "Not tested in the game. Areas already saved with the old door may not change."
   },
   {
     id: 18,
@@ -482,7 +613,7 @@ window.FIXES = [
     fix: "Proposed, not built yet.\nMove record 19 of Extdun13.ref from (76,125) to (74,132), open floor one tile south of the reported spot. Only the two tile fields change, so the contents stay the same.",
     code: {"caption":"ExtraInGame/Extdun13.ref, record 19: file offset, old bytes -> new bytes","text":"000dd0  4c 00 00 00 -> 4a 00 00 00  x: 76 -> 74\n000dd4  7d 00 00 00 -> 84 00 00 00  y: 125 -> 132"},
     files: ["ExtraInGame/Extdun13.ref"],
-    verified: "The position was read from the Extdun13.ref of PL 1.44. The floor at (74,132) and its free neighbours were read from the collision grid of dun13.",
+    verified: "The position was read from the Extdun13.ref of PL 1.41. The floor at (74,132) and its free neighbours were read from the collision grid of dun13.",
     limits: "Not tested in the game: the chest has not been seen or opened at the new place, and a monster or object already standing on that tile has not been ruled out."
   },
   {
@@ -495,7 +626,7 @@ window.FIXES = [
     fix: "A changed Extmap3.ref is prepared. Record 15 moves from (298,57) to (268,82), and record 14 from (281,83) to (284,83). Only the tile fields change.",
     code: {"caption":"ExtraInGame/Extmap3.ref: file offset, old bytes -> new bytes","text":"record 14, equipment shop sign\n000a38  19 01 00 00 -> 1c 01 00 00  x: 281 -> 284\n\nrecord 15, weapon shop sign\n000af0  2a 01 00 00 -> 0c 01 00 00  x: 298 -> 268\n000af4  39 00 00 00 -> 52 00 00 00  y: 57 -> 82"},
     files: ["ExtraInGame/Extmap3.ref"],
-    verified: "The current positions were read from the Extmap3.ref of PL 1.44.",
+    verified: "The current positions were read from the Extmap3.ref of PL 1.41.",
     limits: "Not tested in the game: the signs have not been seen at the new places."
   },
   {
@@ -505,11 +636,11 @@ window.FIXES = [
     title: "Wrong and missing animal names in Yam (map3)",
     summary: "Hit an unnamed dog or hen in Yam and it shouts at you and calls the guards; 15 animals get the right names.",
     problem: "Yam (npcmap3.ref, level 2) has 12 dogs and hens with a wrong name.\nNine are named \"?\": dogs 179 (290,241), 180 (289,379), 182 (281,365), 183 (265,358), 187 (399,272), 191 (416,189) and hens 186 (380,277), 189 (405,172), 190 (407,175).\nTwo dogs are named \"kura\": 157 (284,105) and 158 (289,87). One hen is named \"pies\": 164 (201,155). Three more hens, 154, 155 and 156, have the right name but the portrait name \"pies\".\nThe nine unnamed ones answer like people. Hit one in a town and it says one of lines 1991-1999, such as \"Uderzyłeś mnie!\" (You hit me!), or rarely line 2000. Fail to pickpocket one and it says one of lines 1981-1990, such as \"Nędzny złodzieju! Pożałujesz tego!\" (Wretched thief! You will regret this!). Lines 1981-1999 also start event 1003, which calls the town guards. All nine stand in or next to a town. A normal click is not affected: they only bark or cluck.",
-    cause: "The game skips these reactions only for NPCs named exactly kura, pies, koń or cow (0x0045e957 when hit, 0x0045cea7 when robbed, Dispel.exe PL 1.44). \"?\" is not on the list. The two dogs and the hen with swapped names are, so they stay silent and are only mislabelled.\nThe names were lost in the Polish file: npcmap3.ref in Patch565 (2001) has the Korean for \"dog\" or \"hen\" in all 12 records. Npc.ini also lists looks 21 and 22 as hens and 24 as a puppy.",
+    cause: "The game skips these reactions only for NPCs named exactly kura, pies, koń or cow (0x0045e957 when hit, 0x0045cea7 when robbed, Dispel.exe PL 1.41). \"?\" is not on the list. The two dogs and the hen with swapped names are, so they stay silent and are only mislabelled.\nThe names were lost in the Polish file: npcmap3.ref in Patch565 (2001) has the Korean for \"dog\" or \"hen\" in all 12 records. Npc.ini also lists looks 21 and 22 as hens and 24 as a puppy.",
     fix: "Changed npcmap3.ref files are prepared. 15 records get the name and portrait name \"pies\" or \"kura\". Nothing else in the records changes.",
     code: {"caption":"NpcInGame/npcmap3.ref: file offset, old bytes -> new bytes (three of the 15 records)","text":"name of record n = byte 12 + n * 672, portrait name = byte 272 + n * 672\nboth end with 00; pies = 70 69 65 73, kura = 6b 75 72 61\n\nrecord 179, dog named \"?\"\n01d5ec  3f 00 cd cd cd -> 70 69 65 73 00  name\n01d6f0  22 22 22 22 22 -> 70 69 65 73 00  portrait name\n\nrecord 157, dog named \"kura\"\n019c2c  6b 75 72 61 00 -> 70 69 65 73 00  name\n\nrecord 154, hen with the portrait name \"pies\"\n019550  70 69 65 73 00 -> 6b 75 72 61 00  portrait name"},
     files: ["NpcInGame/npcmap3.ref"],
-    verified: "In the prepared files no dog or hen has a wrong name left, and no byte outside the name fields differs from the PL 1.44 files. The reactions were read from the exe, the dialogue files and the map's town areas.",
+    verified: "In the prepared files no dog or hen has a wrong name left, and no byte outside the name fields was changed. The copy they were made from already differed from PL 1.41 in a few other records of npcmap3.ref. The reactions were read from the exe, the dialogue files and the map's town areas.",
     limits: "Not run in the game: neither the reactions nor the new names have been seen on the map. NPCs stored in a save keep their saved names, so a save made on this level before the fix may still show \"?\"."
   },
   {
@@ -517,14 +648,14 @@ window.FIXES = [
     cat: "gameplay",
     status: "untested",
     title: "Area and summoning spells do not work in the Polish version",
-    summary: "23 spells lose their pattern in Dispel.exe PL 1.44, because translated spell names are compared with English ones.",
+    summary: "23 spells lose their pattern in Dispel.exe PL 1.41, because translated spell names are compared with English ones.",
     problem: "In the Polish version, spells that should cover an area, hit several targets or summon a creature produce one effect on the clicked tile. The full mana cost is still paid.\nChain Lightning (3x3 tiles), Electric Field, Judgment, Melow and Gnome (5x5), Hell Scream (random tiles in 5x5), Fire Wall (line of up to 9) and Salamander (line of up to 10) hit one tile.\nContinuous Orb and Great Dark Orb fire 1 orb instead of 5; Spread Dark Orb and Efreet 1 instead of 7; Circle Orb 1 instead of 32.\nDivine Grab and Lore Backdraft should reach every monster on screen, and Turn Undead every undead. They reach one target, and Turn Undead no longer checks that it is undead.\nInvisibility should cover the hero and both companions. Healing and Djinni should always land on the caster. All three land on the clicked tile.\nPain Resurrection and Dryad summon nothing. Undine and Sylph also miss their pattern, with little or no visible difference.",
-    cause: "Location: Effect_SpawnByName, 0x00452d69 (Dispel.exe PL 1.44, image base 0x00400000).\nThe function takes the spell's name from the name table at 0x004a070c and compares it with 23 English literals (0x004a0e80 - 0x004a0f90). Each match selects a pattern; no match falls through to 0x00453859, which spawns a single effect.\nThe translation changed the names in the table but not the literals: \"ŁAŃCUCH BŁYSKAWIC\" is compared with \"CHAINLIGHTNING\", so nothing ever matches. Dispel.exe of 2 March 2001 from Patch565 has the same comparisons with an English table, so its names match. The community-patched Dispel_145.exe still has the Polish table and the English comparisons.",
+    cause: "Location: Effect_SpawnByName, 0x00452d69 (Dispel.exe PL 1.41, image base 0x00400000).\nThe function takes the spell's name from the name table at 0x004a070c and compares it with 23 English literals (0x004a0e80 - 0x004a0f90). Each match selects a pattern; no match falls through to 0x00453859, which spawns a single effect.\nThe translation changed the names in the table but not the literals: \"ŁAŃCUCH BŁYSKAWIC\" is compared with \"CHAINLIGHTNING\", so nothing ever matches. Dispel.exe of 2 March 2001 from Patch565 has the same comparisons with an English table, so its names match. The community-patched Dispel_145.exe still has the Polish table and the English comparisons.",
     fix: "Proposed, not applied to any file.\nPoint each of the 23 comparisons at the Polish name already stored in the exe. This changes 23 four-byte addresses, listed below; no text or code is added, and the names shown to the player stay Polish.",
-    code: {"caption":"Dispel.exe PL 1.44: file offset, old bytes -> new bytes, compared name","text":"052dce  90 0f 4a 00 -> d4 0b 4a 00  DRYAD -> SMUTEK DRYADA\n052ec2  80 0f 4a 00 -> ac 0d 4a 00  CHAINLIGHTNING -> ŁAŃCUCH BŁYSKAWIC\n052fec  70 0f 4a 00 -> bc 0c 4a 00  CONTINOUNSORB -> KULA NIESKOŃCZONOŚCI\n053002  60 0f 4a 00 -> 40 0c 4a 00  GREATDARKORB -> WIELKA CIEMNA KULA\n053018  54 0f 4a 00 -> 18 0c 4a 00  SALAMANDAR -> SZPON SALAMANDARA\n053138  44 0f 4a 00 -> 84 0c 4a 00  SPREADDARKORB -> PIĘĆ KUL\n05314e  3c 0f 4a 00 -> 04 0c 4a 00  EFREET -> WŚCIEKŁOŚĆ EFREETA\n053164  30 0f 4a 00 -> 64 0d 4a 00  FIREWALL -> ŚCIANA OGNIA\n05331e  24 0f 4a 00 -> 2c 0c 4a 00  HELLSCREAM -> PIEKIELNY WRZASK\n05340b  14 0f 4a 00 -> 9c 0d 4a 00  INVISIBILITY -> NIEWIDZIALNOŚĆ\n0534e8  0c 0f 4a 00 -> 08 0e 4a 00  HEALING -> WYLECZENIE\n0534fe  04 0f 4a 00 -> e4 0b 4a 00  UNDINE -> OBIETNICA UNDINA\n053514  fc 0e 4a 00 -> a4 0b 4a 00  DIJINI -> ŻYCZENIE DŻINA\n05352a  ec 0e 4a 00 -> 74 0d 4a 00  ELECTRICFIELD -> POLE ELEKTRYCZNE\n053540  e0 0e 4a 00 -> b4 0c 4a 00  JUDGMENT -> WYROK\n053556  d4 0e 4a 00 -> d4 0c 4a 00  CIRCLEORB -> WIRUJĄCA KULA\n05361c  cc 0e 4a 00 -> c0 0b 4a 00  GNOME -> STĄPNIĘCIE GNOMA\n053632  c4 0e 4a 00 -> f8 0b 4a 00  MELOW -> ŁZA MELOWA\n053648  b8 0e 4a 00 -> f8 0c 4a 00  DIVINEGRAB -> BOSKIE PRZEJĘCIE\n05365e  a8 0e 4a 00 -> 0c 0d 4a 00  LOREBACKDRAFT -> RYK Z ZAŚWIATÓW\n05367a  9c 0e 4a 00 -> e4 0c 4a 00  TURNUNDEAD -> ZMIANA OŻYWIEŃCÓW\n05375c  88 0e 4a 00 -> 60 0c 4a 00  PAINRESURRECTION -> WZBUDZENIE BÓLU\n053800  80 0e 4a 00 -> b4 0b 4a 00  SYLPH -> TANIEC ELFA"},
-    files: ["Dispel.exe PL 1.44"],
+    code: {"caption":"Dispel.exe PL 1.41: file offset, old bytes -> new bytes, compared name","text":"052dce  90 0f 4a 00 -> d4 0b 4a 00  DRYAD -> SMUTEK DRYADA\n052ec2  80 0f 4a 00 -> ac 0d 4a 00  CHAINLIGHTNING -> ŁAŃCUCH BŁYSKAWIC\n052fec  70 0f 4a 00 -> bc 0c 4a 00  CONTINOUNSORB -> KULA NIESKOŃCZONOŚCI\n053002  60 0f 4a 00 -> 40 0c 4a 00  GREATDARKORB -> WIELKA CIEMNA KULA\n053018  54 0f 4a 00 -> 18 0c 4a 00  SALAMANDAR -> SZPON SALAMANDARA\n053138  44 0f 4a 00 -> 84 0c 4a 00  SPREADDARKORB -> PIĘĆ KUL\n05314e  3c 0f 4a 00 -> 04 0c 4a 00  EFREET -> WŚCIEKŁOŚĆ EFREETA\n053164  30 0f 4a 00 -> 64 0d 4a 00  FIREWALL -> ŚCIANA OGNIA\n05331e  24 0f 4a 00 -> 2c 0c 4a 00  HELLSCREAM -> PIEKIELNY WRZASK\n05340b  14 0f 4a 00 -> 9c 0d 4a 00  INVISIBILITY -> NIEWIDZIALNOŚĆ\n0534e8  0c 0f 4a 00 -> 08 0e 4a 00  HEALING -> WYLECZENIE\n0534fe  04 0f 4a 00 -> e4 0b 4a 00  UNDINE -> OBIETNICA UNDINA\n053514  fc 0e 4a 00 -> a4 0b 4a 00  DIJINI -> ŻYCZENIE DŻINA\n05352a  ec 0e 4a 00 -> 74 0d 4a 00  ELECTRICFIELD -> POLE ELEKTRYCZNE\n053540  e0 0e 4a 00 -> b4 0c 4a 00  JUDGMENT -> WYROK\n053556  d4 0e 4a 00 -> d4 0c 4a 00  CIRCLEORB -> WIRUJĄCA KULA\n05361c  cc 0e 4a 00 -> c0 0b 4a 00  GNOME -> STĄPNIĘCIE GNOMA\n053632  c4 0e 4a 00 -> f8 0b 4a 00  MELOW -> ŁZA MELOWA\n053648  b8 0e 4a 00 -> f8 0c 4a 00  DIVINEGRAB -> BOSKIE PRZEJĘCIE\n05365e  a8 0e 4a 00 -> 0c 0d 4a 00  LOREBACKDRAFT -> RYK Z ZAŚWIATÓW\n05367a  9c 0e 4a 00 -> e4 0c 4a 00  TURNUNDEAD -> ZMIANA OŻYWIEŃCÓW\n05375c  88 0e 4a 00 -> 60 0c 4a 00  PAINRESURRECTION -> WZBUDZENIE BÓLU\n053800  80 0e 4a 00 -> b4 0b 4a 00  SYLPH -> TANIEC ELFA"},
+    files: ["Dispel.exe PL 1.41"],
     verified: "The cause was read from the disassembly and from the name tables of three exe versions. On a copy in memory, all 23 changed addresses point to the same text as the name table entry of their spell.",
-    limits: "Neither the bug nor the fix has been tested in the game. The offsets apply to the 679,936-byte PL 1.44 exe only; Dispel_145.exe has different ones. Fixed spells are much stronger. Among monsters this mainly concerns Pope Piach, whose Great Dark Orb would fire 5 orbs instead of 1; the other casters use single-target spells or heal themselves.",
+    limits: "Neither the bug nor the fix has been tested in the game. The offsets apply to the 679,936-byte PL 1.41 exe only; Dispel_145.exe has different ones. Fixed spells are much stronger. Among monsters this mainly concerns Pope Piach, whose Great Dark Orb would fire 5 orbs instead of 1; the other casters use single-target spells or heal themselves.",
     credit: "Bug found by rexus."
   },
   {
@@ -538,7 +669,7 @@ window.FIXES = [
     fix: "Proposed, not built yet.\nChange the last line of the script to raise skill 3 by 5 points.\nThe intended number is not known; 5 is our choice. The other ordinary Perception teachers give 3 to 6 points for 180 to 230 gold, and other teachers who charge 250 give 4 to 6.",
     code: {"caption":"Ref/Event1488.scr, last line","text":" addskilltochar(var,14,-250)\n-addskilltochar(var,7,0)\n+addskilltochar(var,3,5)"},
     files: ["Ref/Event1488.scr"],
-    verified: "The script was read from the PL 1.44 files and compared with the scripts of the other 29 teachers. Only this one adds 0 points.",
+    verified: "The script was read from the PL 1.41 files and compared with the scripts of the other 29 teachers. Only this one adds 0 points.",
     limits: "Neither the bug nor the fix has been tested in the game."
   },
   {
@@ -552,7 +683,7 @@ window.FIXES = [
     fix: "Proposed, not built yet.\nSwap the two names. They have the same length and differ in five bytes. The file keeps its size.",
     code: {"caption":"CharacterInGame/EventItem.db: file offset, old bytes -> new bytes, record -> new name","text":"002b2b  6d 69 65 72 63 69 -> 77 69 61 74 b3 61  46 -> Karta Światła Tarota\n002c1b  77 69 61 74 b3 61 -> 6d 69 65 72 63 69  47 -> Karta Śmierci Tarota"},
     files: ["CharacterInGame/EventItem.db"],
-    verified: "The names, pictures, scripts and dialogue were read from the PL 1.44 files. With the bytes changed in memory, the two names read correctly and nothing else differs.",
+    verified: "The names, pictures, scripts and dialogue were read from the PL 1.41 files. With the bytes changed in memory, the two names read correctly and nothing else differs.",
     limits: "Neither the bug nor the fix has been tested in the game. It was not checked whether a card already in a saved game takes the new name."
   }
 ];

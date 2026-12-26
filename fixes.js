@@ -1,8 +1,8 @@
 (function () {
   var UI = {
-    pl: { shared: 'Uwaga: te same pliki zmieniają też inne poprawki. Połącz zmiany, nie podmieniaj całego pliku.', title: 'Poprawki gry', all: 'Wszystkie', library: 'BIBLIOTEKA POPRAWEK', problem: 'Problem', cause: 'Przyczyna', fix: 'Poprawka', code: 'Wyjaśnienie kodu', files: 'Pliki', verified: 'Weryfikacja', limits: 'Ograniczenia', credit: 'Autorzy', optional: 'Opcjonalna', none: 'Brak fragmentu kodu dla tej poprawki.', crumb: 'POPRAWKI', count: function (n) { return n + ' poprawek'; }, note: 'Dotyczy wersji Dispel.exe PL 1.44. Treść poprawek jest po angielsku. Pliki nie są tu udostępniane.', empty: 'Wybierz poprawkę z listy.' },
-    en: { shared: 'Warning: other fixes change the same files. Merge the changes, do not replace the whole file.', title: 'Game fixes', all: 'All', library: 'FIX LIBRARY', problem: 'The problem', cause: 'Cause', fix: 'The fix', code: 'Code explanation', files: 'Files', verified: 'Verification', limits: 'Limitations', credit: 'Credit', optional: 'Optional', none: 'No code excerpt for this fix.', crumb: 'GAME FIXES', count: function (n) { return n + ' fixes'; }, note: 'Applies to Dispel.exe PL 1.44. Files are not hosted here.', empty: 'Select a fix from the list.' },
-    ko: { shared: '주의: 다른 수정도 같은 파일을 변경합니다. 파일 전체를 교체하지 말고 변경 내용을 합치세요.', title: '게임 수정', all: '전체', library: '수정 라이브러리', problem: '문제', cause: '원인', fix: '수정', code: '코드 설명', files: '파일', verified: '검증', limits: '제한 사항', credit: '크레딧', optional: '선택 사항', none: '이 수정에는 코드 발췌가 없습니다.', crumb: '게임 수정', count: function (n) { return '수정 ' + n + '건'; }, note: 'Dispel.exe PL 1.44 기준입니다. 수정 내용은 영어로 제공되며, 파일은 여기에서 배포하지 않습니다.', empty: '목록에서 수정을 선택하세요.' }
+    pl: { shared: 'Uwaga: te same pliki zmieniają też inne poprawki. Połącz zmiany, nie podmieniaj całego pliku.', title: 'Poprawki gry', all: 'Wszystkie', library: 'BIBLIOTEKA POPRAWEK', problem: 'Problem', cause: 'Przyczyna', fix: 'Poprawka', install: 'Instalacja', code: 'Wyjaśnienie kodu', files: 'Pliki', verified: 'Weryfikacja', limits: 'Ograniczenia', credit: 'Autorzy', optional: 'Opcjonalna', none: 'Brak fragmentu kodu dla tej poprawki.', crumb: 'POPRAWKI', count: function (n) { return n + ' poprawek'; }, note: 'Dotyczy wersji Dispel.exe PL 1.41. Treść poprawek jest po angielsku. Pliki nie są tu udostępniane.', empty: 'Wybierz poprawkę z listy.' },
+    en: { shared: 'Warning: other fixes change the same files. Merge the changes, do not replace the whole file.', title: 'Game fixes', all: 'All', library: 'FIX LIBRARY', problem: 'The problem', cause: 'Cause', fix: 'The fix', install: 'Installation', code: 'Code explanation', files: 'Files', verified: 'Verification', limits: 'Limitations', credit: 'Credit', optional: 'Optional', none: 'No code excerpt for this fix.', crumb: 'GAME FIXES', count: function (n) { return n + ' fixes'; }, note: 'Applies to Dispel.exe PL 1.41. Files are not hosted here.', empty: 'Select a fix from the list.' },
+    ko: { shared: '주의: 다른 수정도 같은 파일을 변경합니다. 파일 전체를 교체하지 말고 변경 내용을 합치세요.', title: '게임 수정', all: '전체', library: '수정 라이브러리', problem: '문제', cause: '원인', fix: '수정', install: '설치', code: '코드 설명', files: '파일', verified: '검증', limits: '제한 사항', credit: '크레딧', optional: '선택 사항', none: '이 수정에는 코드 발췌가 없습니다.', crumb: '게임 수정', count: function (n) { return '수정 ' + n + '건'; }, note: 'Dispel.exe PL 1.41 기준입니다. 수정 내용은 영어로 제공되며, 파일은 여기에서 배포하지 않습니다.', empty: '목록에서 수정을 선택하세요.' }
   };
   var root = document.getElementById('fixes-app');
   if (!root || !window.FIXES) return;
@@ -13,6 +13,12 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function para(parent, text) { String(text).split('\n').forEach(function (t) { parent.appendChild(el('p', null, t)); }); }
   function section(parent, label, text) { if (!text) return; var s = el('section', 'fix-block'); s.appendChild(el('h3', null, label)); para(s, text); parent.appendChild(s); return s; }
+  // Numbered steps; web addresses and [text](page) become links
+  function steps(label, list) {
+    var s = el('section', 'fix-block'), ol = el('ol', 'fix-steps'); s.appendChild(el('h3', null, label));
+    list.forEach(function (x) { var li = el('li'); x.split(/(\[[^\]]+\]\([^)]+\)|https:\/\/\S+)/).forEach(function (p) { var m = /^\[(.+)\]\((.+)\)$/.exec(p); if (m || /^https:/.test(p)) { var a = el('a', null, m ? m[1] : p); a.href = m ? m[2] : p; if (/^https:/.test(m ? m[2] : p)) { a.rel = 'noopener'; a.target = '_blank'; } li.appendChild(a); } else li.appendChild(document.createTextNode(p)); }); ol.appendChild(li); });
+    s.appendChild(ol); return s;
+  }
   // Game files named in a fix's file list, without folders
   function namesOf(f) { return (f.files || []).join(', ').match(/\w+\.(?:ref|db|ini|scr|dlg|exe|spr)\b/gi) || []; }
   function sharedNote(f, t) {
@@ -32,7 +38,7 @@
     box.appendChild(ul); return box;
   }
   function tableOf(d) {
-    var box = el('details', 'fix-details'); box.appendChild(el('summary', null, d.caption + ' (' + d.rows.length + ')'));
+    var box = el('details', 'fix-details'); box.open = !!d.open; box.appendChild(el('summary', null, d.caption + ' (' + d.rows.length + ')'));
     var wrap = el('div', 'fix-table'); wrap.tabIndex = 0; wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', d.caption);
     var tb = el('table'), head = el('tr');
     d.cols.forEach(function (c) { var th = el('th', null, c); th.scope = 'col'; head.appendChild(th); });
@@ -41,7 +47,7 @@
     tb.appendChild(b); wrap.appendChild(tb); box.appendChild(wrap); return box;
   }
   function catOf(f) { return window.FIX_CATEGORIES.filter(function (c) { return c.id === f.cat; })[0]; }
-  function fromHash() { var m = /^#fix-(\d+|[A-Z])$/.exec(location.hash); return m ? (/\d/.test(m[1]) ? +m[1] : m[1]) : null; }
+  function fromHash() { var m = /^#fix-(\d+\.\d+(?:PL)?|PRV|\d+|[A-Z])$/.exec(location.hash); if (m && m[1] === '0') return '1.45PL'; /* old address */ return m ? (/^\d+$/.test(m[1]) ? +m[1] : m[1]) : null; }
   function find(id) { return window.FIXES.filter(function (f) { return f.id === id; })[0]; }
   function badge(f, L) { var b = el('span', 'fix-status st-' + f.status, window.FIX_STATUS[f.status][L]); return b; }
 
@@ -86,9 +92,11 @@
       var bs = el('div', 'fix-badges'); bs.appendChild(badge(f, L)); if (f.optional) bs.appendChild(el('span', 'fix-status st-opt', t.optional));
       head.appendChild(bs); main.appendChild(head);
       var body = el('div', 'fix-body'); body.lang = 'en';
+      [].concat(f.warning || []).forEach(function (x) { var w = el('div', 'fix-shared fix-warning'); w.setAttribute('role', 'note'); w.appendChild(el('strong', null, '⚠ ' + (x.text || x))); if (typeof x === 'object' && x.link) { var go = el('button', 'fix-warning-link', x.link); go.type = 'button'; go.addEventListener('click', function () { var to = body.querySelector('.fix-code'); if (to) { to.parentNode.scrollIntoView({ block: 'start' }); to.focus({ preventScroll: true }); } }); w.appendChild(document.createTextNode(' ')); w.appendChild(go); } body.appendChild(w); });
       section(body, t.problem, f.problem);
       section(body, t.cause, f.cause);
       section(body, t.fix, f.fix);
+      if (f.install) body.appendChild(steps(t.install, f.install));
       if (f.status !== 'parked') {
       var cs = el('section', 'fix-block'); cs.appendChild(el('h3', null, t.code));
       if (f.code) { cs.appendChild(el('p', 'fix-caption', f.code.caption)); var pre = el('pre', 'fix-code'); pre.tabIndex = 0; pre.appendChild(el('code', null, f.code.text)); cs.appendChild(pre); }
@@ -96,7 +104,7 @@
       body.appendChild(cs);
       var fs = el('section', 'fix-block'); fs.appendChild(el('h3', null, t.files));
       var ul = el('ul', 'fix-files'); f.files.forEach(function (p) { var li = el('li'); li.appendChild(el('code', null, p)); ul.appendChild(li); });
-      fs.appendChild(ul); var note = sharedNote(f, t); if (note) fs.appendChild(note); if (f.table) fs.appendChild(tableOf(f.table)); body.appendChild(fs);
+      fs.appendChild(ul); var note = sharedNote(f, t); if (note) fs.appendChild(note); [].concat(f.table || []).forEach(function (x) { fs.appendChild(tableOf(x)); }); body.appendChild(fs);
       }
       section(body, t.verified, f.verified);
       section(body, t.limits, f.limits);

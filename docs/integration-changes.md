@@ -20,6 +20,8 @@ Main windows (2026-12-26): in the Win-98 and Win-XP looks the main window of eve
 
 Files page (2026-12-26): `files.html`. Korean patches 1.31, 1.41 and 1.42, the Russian patch 1.01 and E2 Soft's `dispel.psd` come from the Internet Archive (`files/`); their MD5 sums match the list of the [Dispel Preservation Project](https://github.com/TypedVoid/dispel-pc-game-preservation/blob/HEAD/found-media/mirror/manifest.tsv). The programs were not run while adding them.
 
+Official Polish patches (2026-12-26): 1.42, 1.43 and 1.44 from Dispel RPG PRV were compared with the Polish CD version, 1.41. Results are in `fixes-data.js` (`1.42PL`, `1.43PL`, `1.44PL`), and their descriptions in `assets/files.json` follow them. Two claims of Dispel RPG PRV were not confirmed: the crash when talking to Yass is fixed by 1.43, not 1.42, and 1.42 changes no names. Fix 15 now uses the official Polish greeting from 1.41 / 1.42 instead of our own translation.
+
 Recovered from the Internet Archive (2026-12-26, addresses in [recovered-pictures.md](research/recovered-pictures.md)):
 
 - Dispel RPG PRV: complete `download/shereg.zip` and `download/yam.zip` (the programs were missing), and the 8 original icons on `magia4.html`.

@@ -4,9 +4,9 @@ How `fixes.html` works and how to add or change an entry.
 
 ## Base version
 
-- Every fix is described for the original game: `Dispel.exe` PL 1.44 (679,936 bytes) and its data files.
+- Every fix is described for the original game: `Dispel.exe` PL 1.41 (679,936 bytes) and its data files.
 - Do not name other, unannounced projects in public files. `dispel-extractor` may be named.
-- State only what was checked in the PL 1.44 files. A result from any other build does not count as tested.
+- State only what was checked in the PL 1.41 files. A result from any other build does not count as tested.
 
 ## Files
 
@@ -26,17 +26,19 @@ Text is English. Every line break (`\n`) starts a new paragraph.
 
 | Field | Content |
 |---|---|
-| `id` | Number. Never reuse or renumber: `fixes.html#fix-8` is a permanent link. 4, 6, 7 and 11 are retired |
+| `id` | Number. Never reuse or renumber: `fixes.html#fix-8` is a permanent link. 4, 6, 7 and 11 are retired. Official patches use their version instead, such as `"1.42PL"`, and come first; `"PRV"` (the pentagram fix from RPG.PRV) `"2.03"` (the fan patch) and `"1.45PL"` (the community exe, formerly 0; `#fix-0` still opens it) follow them |
 | `cat` | A category id from `FIX_CATEGORIES`. Empty categories are hidden |
 | `status` | `tested`, `partial`, `untested` or `reference` |
 | `optional` | `true` adds the "Optional" badge |
 | `title`, `summary` | Shown at the top |
+| `warning` | Optional. One short text, or a list of texts, each in a red box above the problem. A text can also be `{ text, link }`: `link` is a button that scrolls to the code of the same entry |
 | `problem`, `cause` | What goes wrong and why; `cause` may be left out |
 | `fix` | What to change. Start with "Proposed, not built yet." until changed files exist |
 | `code` | `{ caption, text }`: excerpt, old and new lines, or byte changes. Every fix has one. For a table of many changes show one example. When exe code is not written yet, give a short outline and say so in the caption |
 | `files` | Game files to change, with their folder |
-| `table` | `{ caption, cols, rows }`: long lists, shown collapsed under Files |
+| `table` | `{ caption, cols, rows, open }`, or a list of them: long lists under Files, collapsed unless `open` is true |
 | `verified`, `limits` | What was checked, and what was not |
+| `install` | Optional. List of installation steps, shown numbered below the fix; `https://` addresses and `[text](page)` become links |
 | `credit` | Who found or made it |
 
 ## Rules
@@ -44,7 +46,7 @@ Text is English. Every line break (`\n`) starts a new paragraph.
 - **Exact place:** a data-file fix gives the file and the record, row, line or byte to change. Put long lists in `table`.
 - **File names in full:** write `ExtraInGame/Extmap1.ref`, not "24 .ref files". The shared-file warning reads the names from `files`.
 - **Shared files:** when two fixes name the same file, both show a red warning with links to each other. It is automatic. `reference` and on-hold entries are left out.
-- **Status:** use `tested` only after the fix was seen working in PL 1.44.
+- **Status:** use `tested` only after the fix was seen working in PL 1.41.
 
 ## Entries on hold
 
@@ -60,7 +62,7 @@ Text is English. Every line break (`\n`) starts a new paragraph.
 
 ## Current state
 
-- 20 public entries: 19 fixes and one reference entry (0).
-- No fix has been tested in PL 1.44 yet.
+- 25 public entries: 19 fixes and six reference entries (1.42PL, 1.43PL, 1.44PL, PRV, 2.03, 1.45PL).
+- No fix has been tested in PL 1.41 yet.
 - Changed files are prepared for 12, 19 and 20. The others are proposals.
 - Files shared by several fixes: `Dispel.exe` (2, 8, 10, 13, 21), `Map.ini` (1, 9), `MiscItem.db` (5, 14), `EventItem.db` (14, 23), `Extdun13.ref` (12, 18), `Extmap1.ref` (12, 17), `Extmap3.ref` (12, 19).

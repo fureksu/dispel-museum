@@ -4,7 +4,7 @@
 Everything is read from the game files: shops and inns from CharacterInGame/STORE.DB (its stock and prices are the same in the
 2000 copy), base prices from the item databases, teachers and merchants from the scripts of events 1251-1593 and the dialogs
 that start them. None of these scripts was changed by the fan patch; the build stops if one is.
-What a skill does and the haggling steps were read from Dispel.exe PL 1.44 (haggling: 0x44af4f). The game's own
+What a skill does and the haggling steps were read from Dispel.exe PL 1.41 (haggling: 0x44af4f). The game's own
 descriptions of some upgrades give a wrong "Oporność"; the values here are the ones it uses.
 Writes between trade:start / trade:end. Run after build-maps.py:
 python3 scripts/build-trade.py /path/to/Dispel /path/to/2001-patch-files /path/to/fan-patch/_Data [-v]

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the Komendy section of blog.html: console codes, debug commands, items for GETITEM and events for EVENT.
 
-Commands were read from the console function of Dispel.exe PL 1.44 (0x46fce3) and the functions it calls; the text must match
+Commands were read from the console function of Dispel.exe PL 1.41 (0x46fce3) and the functions it calls; the text must match
 exactly, letter case included. Items come from CharacterInGame/*.db, diary entries from ExtraInGame/Quest.scr, events from
 Event.ini and Ref/Event*.scr. Event descriptions are the comments of Event.ini, corrected in WORDS.
 Original game only: events that had no script in 2001 (NULL_2001) are left out, and what a script does is left out when the
