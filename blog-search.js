@@ -8,19 +8,23 @@
   let index, found, openGroups = new Set();
 
   // Case and Polish letters do not matter. One character in, one out, so positions still fit the original text.
-  const fold = s => [...s].map(c => c === 'ł' || c === 'Ł' ? 'l' : c.normalize('NFD')[0].toLowerCase()).join('');
+  const fold = s => [...s].map(c => c === 'ł' || c === 'Ł' ? 'l' : /[가-힣]/.test(c) ? c : c.normalize('NFD')[0].toLowerCase()).join('');
   const clean = s => s.replace(/\s+/g, ' ').trim();
   // Words of an element without its drawings; parts on separate lines must not run together.
-  // A name written in two languages counts once, in the language of the page, or in the other one when asked for.
+  // A text written in three languages counts once, in the language of the page, or in the other two when asked for.
   const wordsOf = (el, flip = false) => {
-    const other = (document.documentElement.lang === 'en') !== flip ? 'pl' : 'en';
+    const own = `.name-${document.documentElement.lang}`, hidden = flip ? own : ['.name-pl', '.name-en', '.name-ko'].filter(x => x !== own).join(', ');
     const parts = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    while (walk.nextNode()) if (!walk.currentNode.parentElement.closest(`svg, .name-${other}`)) parts.push(walk.currentNode.data);
+    while (walk.nextNode()) if (!walk.currentNode.parentElement.closest(`svg, ${hidden}`)) parts.push(walk.currentNode.data);
     return clean(parts.join(' ')).replace(/ ([,.;:)])/g, '$1').replace(/\( /g, '(');
   };
   const make = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
 
-  new MutationObserver(() => { index = undefined; }).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+  const WORDS = {pl: ['Szukaj w blogu', 'Wyniki', 'Brak wyników', 'Pokaż wszystkie'], en: ['Search the Blog', 'Results', 'No results', 'Show all'], ko: ['블로그 검색', '결과', '결과 없음', '모두 보기']};
+  const say = n => (WORDS[document.documentElement.lang] ?? WORDS.pl)[n];
+  const label = () => { input.placeholder = say(0); input.setAttribute('aria-label', say(0)); };
+  label();
+  new MutationObserver(() => { index = undefined; openGroups.clear(); label(); if (!panel.hidden) show(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
 
   function build() {
     index = [];
@@ -29,8 +33,8 @@
       index.push({section, target, name: clean(name), pieces, title: fold(clean(name + ' ' + extra)), all: fold(clean([name, extra, ...pieces, both?.querySelector('.name-en') ? wordsOf(both, true) : ''].join(' ')))});
     };
     document.querySelectorAll('.blog-text .post').forEach(post => {
-      const heading = post.querySelector('h2').textContent;
-      if (post.querySelector('.map-box')) return add('Mapy lochów', post, heading, [...post.querySelectorAll('.map-legend li')].map(li => wordsOf(li)), '', post);
+      const heading = wordsOf(post.querySelector('h2'));
+      if (post.querySelector('.map-box')) return add(wordsOf(document.querySelector('.map-toc h2')), post, heading, [...post.querySelectorAll('.map-legend li')].map(li => wordsOf(li)), wordsOf(post.querySelector('h2'), true), post);
       post.querySelectorAll('tbody tr').forEach(row => {
         const head = row.querySelector('th[scope=row]');
         if (!head) return;
@@ -78,7 +82,7 @@
       found.get(x.section).push({x, rank});
     }
     const total = [...found.values()].reduce((n, g) => n + g.length, 0);
-    const status = make('p', 'search-count', total ? `Wyniki: ${total}` : 'Brak wyników');
+    const status = make('p', 'search-count', total ? `${say(1)}: ${total}` : say(2));
     status.setAttribute('role', 'status');
     panel.append(status);
     // keep the list inside the window, also before the menu has reached the top
@@ -98,7 +102,7 @@
         li.append(button); list.append(li);
       });
       if (!all && hits.length > SHOWN) {
-        const li = make('li'), button = make('button', 'search-all', `Pokaż wszystkie (${hits.length})`);
+        const li = make('li'), button = make('button', 'search-all', `${say(3)} (${hits.length})`);
         button.type = 'button';
         button.addEventListener('click', () => {
           const at = [...panel.querySelectorAll('button')].indexOf(button);

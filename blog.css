@@ -23,8 +23,8 @@
 .arm .pic{background:#c0c0c0;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;text-align:center;padding:5px;width:87px}
 .arm .pic img{display:inline-block;vertical-align:middle}
 .arm .where{width:46%}
-.name-en,html[lang=en] .name-pl{display:none}
-html[lang=en] .name-en{display:inline}
+.name-en,.name-ko,html:not([lang=pl]) .name-pl{display:none}
+html[lang=en] .name-en,html[lang=ko] .name-ko{display:inline}
 html:not([lang=en]) .en-only{display:none}
 .arm.spells{table-layout:fixed}
 .arm.spells th:nth-child(1){width:87px}

@@ -16,7 +16,7 @@
     ['YE', 'Yeti'], ['ZO', 'Zombie'], ['KU', 'Zmutowana kura']
   ];
 
-  // Codes in the English version, from the English names (blog-names.js); codes not listed are the same in both.
+  // Codes in the English and Korean versions, from the English names (blog-names.js); codes not listed are the same in both.
   var ENGLISH = { CS: 'RD', DE: 'DM', HB: 'BK', KG: 'GK', KK: 'LK', GO: 'SG', HI: 'BD', JE: 'DE', RO: 'BW', KO: 'LI', NI: 'BT', PG: 'CG', SZ: 'SK', WI: 'WF', KU: 'CH' };
 
   var MAPS = window.DISPEL_MAPS || {}; // blog-maps-data.js
@@ -28,7 +28,7 @@
     E: 'M-14-41V-9M32-28V4M-32-16V16M16 16V40'
   };
 
-  function both(c) { return ENGLISH[c] ? '<tspan class="name-pl">' + c + '</tspan><tspan class="name-en">' + ENGLISH[c] + '</tspan>' : c; }
+  function both(c) { return ENGLISH[c] ? '<tspan class="name-pl">' + c + '</tspan><tspan class="name-en">' + ENGLISH[c] + '</tspan><tspan class="name-ko">' + ENGLISH[c] + '</tspan>' : c; }
   function code(c) { return '<text y="6">' + both(c) + '</text>'; }
   function draw(k, n, rot) {
     switch (k) {
