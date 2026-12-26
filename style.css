@@ -443,7 +443,17 @@ body:not(.theatre-mode) .screen-content:not(.zoom-120) iframe{height:70dvh}
 /* Blog icon: 64 pictures side by side, shown one by one at their own size (scripts/import-blog-icon.py) */
 .blog-anim{display:block;width:64px;height:64px;border-radius:13px;background:url(assets/blog-icon-strip.png?v=1) 0 0/4096px 64px;image-rendering:pixelated;animation:blog-anim 3.2s steps(64) infinite}
 @keyframes blog-anim{to{background-position:-4096px 0}}
-.site-glyph.blog-glyph{height:94px}.site-glyph.blog-glyph span{display:grid;place-items:center;height:70px;padding:0}
+/* One 90x90 frame for all icons in the museum window: grey monitor in Windows 98, white thumbnail in XP */
+.site-glyph,.site-glyph.blog-glyph{width:90px;height:90px}
+.site-glyph span,.site-glyph.blog-glyph span,.site-glyph span:has(>img[src*="e2soft"]){display:grid;place-items:center;width:68px;height:68px;padding:0;overflow:hidden}
+.site-glyph .site-favicon[src]{display:block;margin:0;width:56px;height:56px;object-fit:contain}
+.site-glyph .site-favicon[src$=ico]{width:48px;height:48px;image-rendering:pixelated}
+.site-glyph .site-favicon[src*="e2soft"]{width:60px;height:44px}
+.site-icon small{line-height:13px}
+:root[data-theme=xp] .site-glyph{background:#fff;border:1px solid #aca899;border-radius:4px;box-shadow:1px 2px 4px #0003}
+:root[data-theme=xp] .site-glyph span{background:none;border:0;box-shadow:none;width:80px;height:80px}
+:root[data-theme=xp] .site-icon:hover .site-glyph,:root[data-theme=xp] .site-icon:focus-visible .site-glyph{border-color:#316ac5;box-shadow:0 0 0 2px #316ac5}
+.cards{row-gap:10px}.own-pages{margin-top:8px;padding-top:10px}
 @media(max-width:750px){.own-pages{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Phone: the hint repeats the line under the header; without it the status bar keeps two rows. */
 @media(max-width:750px){.catalog-screen .statusbar [data-t=monitorCaption]{display:none}.catalog-screen .statusbar [data-t=sixSites]{flex:1}}
