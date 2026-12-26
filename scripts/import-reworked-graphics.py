@@ -23,9 +23,9 @@ JSON = ROOT / 'assets' / 'gallery.json'
 CAT = 'reworked'
 NAME = {'pl': 'Przerobione grafiki', 'en': 'Reworked graphics', 'ko': '수정한 그래픽'}
 TEXT = {
-    'pl': 'Grafiki menu i okien gry z usuniętymi napisami. Podstawą jest koreańska wersja 1.42; miejsca po literach wypełniono wzorem kamienia z gry, sąsiednimi fragmentami obrazu i fragmentami z innych wersji językowych, a część przycisków i ozdób odtworzono. Symbole na zakładkach dziennika pochodzą z wersji rosyjskiej. Brakujące ściany Labiryntu Ciemności dorysowano według mapy z gry. „Legowisko Białego Smoka ALT” to nowy rysunek: posąg sfinksa, który w grze stoi przy wejściu do legowiska. To przeróbki, a nie oryginalne pliki gry.',
-    'en': "Menu and window graphics of the game with the lettering removed. They are based on the Korean version 1.42; the places left by the letters were filled with the game's own stone pattern, neighbouring parts of the picture and parts of other language versions, and some buttons and ornaments were redrawn. The symbols on the journal bookmarks come from the Russian version. The missing walls of the Maze of Darkness were drawn from the level map in the game. \"White dragon's lair ALT\" is a new drawing: the sphinx statue that stands at the entrance of the lair in the game. These are modified pictures, not original game files.",
-    'ko': '글자를 지운 게임 메뉴와 창 그래픽입니다. 한국어판 1.42를 바탕으로 했으며, 글자가 있던 자리는 게임의 돌무늬, 그림의 주변 부분, 다른 언어판의 일부로 채웠고 일부 버튼과 장식은 다시 그렸습니다. 일지 책갈피의 기호는 러시아어판에서 가져왔습니다. 어둠의 미로에서 빠진 벽은 게임 속 맵을 보고 그려 넣었습니다. "White dragon\'s lair ALT"는 게임에서 화이트 드래곤의 던젼 입구에 있는 스핑크스 석상을 새로 그린 그림입니다. 원본 게임 파일이 아니라 수정한 그림입니다.',
+    'pl': 'Grafiki menu i okien gry z usuniętymi napisami. Podstawą jest koreańska wersja 1.42; miejsca po literach wypełniono wzorem kamienia z gry, sąsiednimi fragmentami obrazu i fragmentami z innych wersji językowych, a część przycisków i ozdób odtworzono. Symbole na zakładkach dziennika pochodzą z wersji rosyjskiej. Brakujące ściany Labiryntu Ciemności dorysowano według mapy z gry. „Legowisko Białego Smoka ALT” to nowy rysunek: posąg sfinksa, który w grze stoi przy wejściu do legowiska. Na zakładkach dziennika ALT książkę narysowano od nowa, w stylu klucza i sztyletu. To przeróbki, a nie oryginalne pliki gry.',
+    'en': "Menu and window graphics of the game with the lettering removed. They are based on the Korean version 1.42; the places left by the letters were filled with the game's own stone pattern, neighbouring parts of the picture and parts of other language versions, and some buttons and ornaments were redrawn. The symbols on the journal bookmarks come from the Russian version. The missing walls of the Maze of Darkness were drawn from the level map in the game. \"White dragon's lair ALT\" is a new drawing: the sphinx statue that stands at the entrance of the lair in the game. On the ALT journal bookmarks the book was drawn anew in the style of the key and the dagger. These are modified pictures, not original game files.",
+    'ko': '글자를 지운 게임 메뉴와 창 그래픽입니다. 한국어판 1.42를 바탕으로 했으며, 글자가 있던 자리는 게임의 돌무늬, 그림의 주변 부분, 다른 언어판의 일부로 채웠고 일부 버튼과 장식은 다시 그렸습니다. 일지 책갈피의 기호는 러시아어판에서 가져왔습니다. 어둠의 미로에서 빠진 벽은 게임 속 맵을 보고 그려 넣었습니다. "White dragon\'s lair ALT"는 게임에서 화이트 드래곤의 던젼 입구에 있는 스핑크스 석상을 새로 그린 그림입니다. ALT 일지 책갈피의 책은 열쇠와 단검에 맞추어 새로 그렸습니다. 원본 게임 파일이 아니라 수정한 그림입니다.',
 }
 TILE = 'Stone tile'
 TILE_TEXT = {
@@ -103,6 +103,7 @@ FILES = [
     (J, Q, 19, 'Zakładki dziennika 1', 'Journal bookmarks 1', '일지 책갈피 1'),
     (J, Q, 20, 'Zakładki dziennika 2', 'Journal bookmarks 2', '일지 책갈피 2'),
     (J, Q, 21, 'Zakładki dziennika 3', 'Journal bookmarks 3', '일지 책갈피 3'),
+    *[(J, ALT, 18 + n, f'Zakładki dziennika {n} ALT', f'Journal bookmarks {n} ALT', f'일지 책갈피 {n} ALT') for n in (1, 2, 3)],
 ]
 
 def main():
