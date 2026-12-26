@@ -786,3 +786,238 @@ Obniża limit o 1 (najmniej do 1) | Lowers the limit by 1 (to no less than 1) | 
 Każda komenda daje jedną sztukę. | Every command gives one piece. | 명령어마다 한 개를 줍니다.
 Komenda pomija warunki, od których gra zwykle uzależnia zdarzenie. Część zdarzeń ma sens tylko na swojej mapie i może popsuć przebieg zadań. Gdy zdarzenie ma kilka wariantów, podane są skutki wszystkich. Zdarzeń, które same nic nie robią, nie ma na liście. | The command skips the conditions the game normally checks. Some events make sense only on their own map and can break quests. When an event has several variants, the effects of all are listed. Events that do nothing by themselves are left out. | 이 명령어는 게임이 보통 확인하는 조건을 건너뜁니다. 일부 이벤트는 해당 맵에서만 의미가 있고 퀘스트 진행을 망칠 수 있습니다. 이벤트에 여러 경우가 있으면 모든 효과를 적었습니다. 스스로 아무것도 하지 않는 이벤트는 목록에 없습니다.
 ''')
+
+# Notes in Lista zdarzeń.
+EVENTS = read('''
+Zdarzenie wyzwolenia grobów poprzednich papieży | Freeing the former popes' tombs | 선대교황의 묘 해방 이벤트
+Zakończono akcję wyzwolenia grobów poprzednich papieży | All former popes' tombs freed | 선대교황의 묘 해방 완료
+Rozmowa z Parte, Strona Dobra | Talk with Parte, good side | 파르테와 대화, 선의 길
+Rozmowa z Parte, Strona Zła | Talk with Parte, evil side | 파르테와 대화, 악의 길
+Flaga informująca, czy dostałeś zaklęcie, aby wejść do Ogrodu Światła | Flag: whether you got the magic word for the Garden of Light | 빛의 정원에 들어가는 주문을 받았는지 나타내는 플래그
+Konfrontacja z Białym Smokiem | Facing the White Dragon | 화이트 드래곤과의 대면
+Poznaj mnicha, który służy Halon | Meeting the priest who serves Halom | 할롬을 섬기는 제사장과의 만남
+Zdarzenie teleportacyjne związane z Wyspą Snów | Teleport of the Island of Dreams | 꿈의 섬 관련 텔레포트 이벤트
+Rozmowa z bogiem snu Halonem | Talk with Halom, god of dreams | 꿈의 신 할롬과 대화
+Drugie spotkanie z Białym Smokiem | Second meeting with the White Dragon | 화이트 드래곤과의 두 번째 만남
+Wyzwolenie Ołtarza Vary | Freeing Vara's Altar | 바라의 제단 해방
+Wyzwolenie Ołtarza Numy | Freeing Numa's Altar | 누마의 제단 해방
+Wyzwolenie Ołtarza Harasa | Freeing Harass's Altar | 하라스의 제단 해방
+Spotkanie z duchem Haras | Meeting the spirit of Harass | 하라스의 영혼과의 만남
+Zdarzenie testowe lwa | Test event for the Trial of the Dead | 사자의 시험 이벤트
+Druga rozmowa z Harasem | Second talk with Harass | 하라스와의 두 번째 대화
+Sprawdzenie rozmowy z Parte | Checks the talk with Parte | 파르테와의 대화 확인
+Wydarzenie kończące grę | Event that ends the game | 게임을 끝내는 이벤트
+Wydarzenie, które odbywa się po wejściu do Świętego Biskupstwa | Event after entering the Papal Court | 교황청에 들어간 뒤의 이벤트
+Zdarzenie wykonywane po załadowaniu mapy | Event after loading the map: | 맵을 불러온 뒤 실행:
+Flaga wydarzenia | Event flag | 이벤트 플래그
+Przy składaniu deklaracji | When you make the promise | 약속할 때
+Sprawdzenie, czy Król Goblinów nie żyje | Checks whether the Goblin King is dead | 고블린킹이 죽었는지 확인
+Sprawdzenie, czy umowa została przyjęta i zakończona | Checks whether the deal was accepted and completed | 제안을 수락하고 완료했는지 확인
+Pochwała cnoty | Praise of virtue | 미덕을 칭찬
+Odrzucenie cnoty | Rejection of virtue | 미덕을 부정
+Związane z dziennikiem | Related to the journal | 일지 관련
+Czy przyniesiono księgę | Whether the book was brought | 책을 가져왔는지 여부
+Prośba o pieniądze | Asking for money | 돈을 요구
+Zdobycie naszyjnika z wykorzystaniem percepcji | Getting the necklace using Perception | 퍼셉션으로 목걸이 획득
+Sprawdź, czy przywiozłeś Naszyjnik Bogactwa | Checks whether you brought the Rich Man's Necklace | 부자의 목걸이를 가져왔는지 확인
+Część sprawy | Part of the matter | 사건의 일부
+Zdarzenie, które określa, czy bransoletka została sprzedana poszukiwaczowi przygód | Decides whether the armlet was sold to the adventurer | 팔찌를 모험가에게 팔았는지 판정
+Przypadek spotkania kupca po sprzedaży poszukiwaczowi przygód | Case: meeting the merchant after selling to the adventurer | 모험가에게 판 뒤 상인을 만난 경우
+Sprawdzenie czy masz bransoletkę podczas rozmowy z poszukiwaczami przygód | Checks whether you have the armlet when talking to the adventurer | 모험가와 대화할 때 팔찌가 있는지 확인
+Sprawdzenie czy masz bransoletkę | Checks whether you have the armlet | 팔찌가 있는지 확인
+Sprzedaż bransoletki poszukiwaczom przygód | Selling the armlet to the adventurer | 모험가에게 팔찌 판매
+Przyjęcie misji i zdobycie klucza bandytów | Accepting the quest and getting the Bandit Key | 퀘스트를 수락하고 산적의 열쇠 획득
+Przypadek kłamstwa | Case: a lie | 거짓말한 경우
+Sprawdzenie czy misja została ukończona | Checks whether the quest was completed | 퀘스트 완료 여부 확인
+Sprawdzenie czy herszt bandytów nie żyje | Checks whether the Bandit King is dead | 산적두목이 죽었는지 확인
+Czy podkowa została zabrana | Whether the horseshoes were taken | 편자를 가져갔는지 여부
+Sprawdzenie, czy Skim poprosił o rybę | Checks whether Skim asked for the fish | 스킴이 물고기를 부탁했는지 확인
+Nabycie podkowy | Getting the horseshoes | 편자 획득
+Sprawdzenie czy masz podkowę | Checks whether you have the horseshoes | 편자가 있는지 확인
+Czy Skim prosił o przyniesienie ryby | Whether Skim asked you to bring the fish | 스킴이 물고기를 가져오라고 부탁했는지 여부
+Sprawdź czy masz rybę | Checks whether you have the fish | 물고기가 있는지 확인
+Przypadek podkowy | Case: horseshoes | 편자의 경우
+Flaga do kupowania rumu szlamowego | Flag for buying Slime Rum | 슬라임 럼주 구입 플래그
+Sprawdzenie czy masz szlamowy rum | Checks whether you have Slime Rum | 슬라임 럼주가 있는지 확인
+Pogłoska o korupcji Starszyzny | Rumour about the Elder's corruption | 장로의 비리에 대한 소문
+Flaga odrzucenia oferty Starszego | Flag: the Elder's offer rejected | 장로의 제안 거절 플래그
+Sprawdzenie, czy przyjęto ofertę | Checks whether the offer was accepted | 제안을 수락했는지 확인
+Sprawdzenie, czy odrzucono ofertę | Checks whether the offer was rejected | 제안을 거절했는지 확인
+Zdarzenie, w którym poznaje się imię pijaka | Learning the drunk's name | 주정뱅이의 이름을 알게 되는 이벤트
+Kompromis ze Starszyzną i zakończenie misji | Deal with the Elder and the end of the quest | 장로와 타협하고 퀘스트 종료
+Starszy zostaje aresztowany i misja się kończy | The Elder is arrested and the quest ends | 장로가 체포되고 퀘스트 종료
+Sprawdzenie, czy zdobyto klucz | Checks whether you got the key | 열쇠를 얻었는지 확인
+Sprawdzenie czy masz rękawicę | Checks whether you have the gauntlet | 건틀릿이 있는지 확인
+Aby ustalić, czy to koniec kłamstwa | Checks whether the lie is over | 거짓말이 끝났는지 확인
+Przyjęcie oferty Neila | Accepting Neil's offer | 닐의 제안 수락
+Sprawdzenie czy prawda nie została ujawniona | Checks whether the truth stayed hidden | 사실이 밝혀지지 않았는지 확인
+Sprawdzenie młotka podczas rozmowy z | Checks for the hammer when talking to | 망치 확인, 대화 상대:
+Wzrost morale po odrzuceniu oferty Neila | Morale rises after rejecting Neil's offer | 닐의 제안을 거절하여 MORAL 상승
+Przypadki i zdarzenia, w których fakty nie zostały ujawnione | Cases where the truth was not revealed | 사실이 밝혀지지 않은 경우
+Po zaakceptowaniu oferty Neila decyduje czy misja dobiegła końca | After accepting Neil's offer, decides whether the quest is over | 닐의 제안을 수락한 뒤 퀘스트 종료 여부 판정
+Sprawdzenie czy oferta Neila została przyjęta | Checks whether Neil's offer was accepted | 닐의 제안을 수락했는지 확인
+Sprawdzenie, czy oferta Neila została przyjęta w misji Młota Artisana | Checks whether Neil's offer was accepted in the quest The Craftsman's Hammer | 장인의 망치 퀘스트에서 닐의 제안을 수락했는지 확인
+Sprawdzenie posiadania młotka | Checks whether you have the hammer | 망치가 있는지 확인
+Wzrost morale zależne od odpowiedzi | Morale rises, depending on the answer | 대답에 따른 MORAL 상승
+Spadek morale zależne od odpowiedzi | Morale drops, depending on the answer | 대답에 따른 MORAL 하락
+Sprawdzenie końca zdarzenia | Checks the end of the event | 이벤트 종료 확인
+Sprawdzenie czy masz księgę historyczną | Checks whether you have the chronicle | 역사서가 있는지 확인
+Sprawdzenie czy masz plecak | Checks whether you have the pack | 배낭이 있는지 확인
+Sprawdzenie czy masz orchideę | Checks whether you have the orchid | 난초가 있는지 확인
+Kara za posiadanie fałszywej orchidei | Penalty for having the fake orchid | 가짜 난초를 가진 벌
+Sprawdzenie czy została sprzedana poszukiwaczowi przygód | Checks whether it was sold to the adventurer | 모험가에게 팔았는지 확인
+Sprawdzenie czy misja została zakończona przez podanie podróbki | Checks whether the quest was finished with the fake | 가짜를 주고 퀘스트를 끝냈는지 확인
+Sprawdzenie przypadku wręczania i odbierania podróbek | Checks the case of handing over the fake | 가짜를 주고받은 경우 확인
+Sprawdzenie posiadania Orchidei Bogów | Checks whether you have the Orchid of the Gods | 신의 난초가 있는지 확인
+Wypada Orchidea Bogów | The Orchid of the Gods drops | 신의 난초가 떨어짐
+Sprawdź czy masz wszystkie klejnoty | Checks whether you have all the gems | 보석을 모두 가지고 있는지 확인
+Sprawdzenie morale | Checks morale | MORAL 확인
+Powodzenie | Success | 성공
+Sprawdzenie czy rzeczywiście został doniesiony | Checks whether it was really delivered | 실제로 전달되었는지 확인
+Aby ustalić, czy masz list | Checks whether you have the letter | 편지가 있는지 확인
+Zdarzenie w sprawie, otrzymane od żołnierzy | Quest event started by the soldiers | 병사에게서 받는 퀘스트 이벤트
+Sprawdzenie posiadania wilczego zęba | Checks whether you have the Wolf's Tooth | 늑대의 송곳니가 있는지 확인
+Zdarzenie na Wyspie Wodnej | Event on Water Island | 물의 섬 이벤트
+Sprawdzenie czy masz Rhoot | Checks whether you have the lute | 류트가 있는지 확인
+Sprawdzenie czy masz liść | Checks whether you have the leaf | 나뭇잎이 있는지 확인
+Sprawdzenie czy wnioskowano o więcej spraw | Checks whether you asked for more | 추가로 요구했는지 확인
+Spadnięcie liścia | The leaf falls | 나뭇잎이 떨어짐
+Wzrost wartości | Higher price | 가격 인상
+Dodatkowe zdarzenie | Extra event | 추가 이벤트
+Sprawdzenie czy masz piopioły | Checks whether you have the ashes | 유골이 있는지 확인
+Sprawdzenie podjęcia się misji | Checks whether the quest was taken | 퀘스트를 받았는지 확인
+Sprawdzenie podjęcia misji | Checks whether the quest was taken | 퀘스트를 받았는지 확인
+Misja po prochy z cmentarza | Quest for the ashes from the graveyard | 묘지의 유골을 찾는 퀘스트
+Odszkodowanie wyrównawcze | Compensation | 보상금
+Nagroda przy wnioskowaniu o misję | Reward if you asked for payment | 보수를 요구한 경우의 보상
+Nagroda domyślna | Default reward | 기본 보상
+Zdarzenie uniemożliwiające wejście | Event that blocks the entrance | 입장을 막는 이벤트
+Sprawdzenie eksterminacji | Checks whether all are killed | 전멸 여부 확인
+Za każdym razem gdy zginie potwór, sprawdź eksterminację | Checks whether all are killed each time a monster dies | 몬스터가 죽을 때마다 전멸 여부 확인
+Czy masz ramię ożywieńca | Whether you have the Undead Arm | 언데드의 팔이 있는지 여부
+Sprawdzenie czy masz Smoczą Łuskę | Checks whether you have the dragon scale | 드래곤 스케일이 있는지 확인
+Oddanie Smoczej Łuski | Handing over the dragon scale | 드래곤 스케일을 줌
+Jeśli nie została oddana | If it was not handed over | 주지 않은 경우
+Czy dziennik został wyniesiony | Whether the diary was taken out | 일지를 가지고 나왔는지 여부
+Czy pozbyć się Kuli Zła | Whether to destroy the Evil Orb | 악의 오브를 없앨지 여부
+Czy masz dziennik | Whether you have the diary | 일지가 있는지 여부
+Pozbycie się Kuli Zła | Getting rid of the Evil Orb | 악의 오브 제거
+Czy Kula Zła została usunięta | Whether the Evil Orb was destroyed | 악의 오브가 제거되었는지 여부
+Flaga usunięcia Kuli Zła | Flag: Evil Orb destroyed | 악의 오브 제거 플래그
+Jeśli masz Zamrożone Serce | If you have the Frozen Heart | 얼어버린 심장이 있는 경우
+Po rozbiciu Kuli Zła | After breaking the Evil Orb | 악의 오브를 부순 뒤
+Czy masz kartę światła | Whether you have the Light Tarot | 빛의 탈롯카드가 있는지 여부
+Czy masz kartę śmierci | Whether you have the Death Tarot | 죽음의 탈롯카드가 있는지 여부
+Sprawdzenie, czy oddano kartę światła | Checks whether the Light Tarot was handed over | 빛의 탈롯카드를 주었는지 확인
+Oddanie karty światła | Handing over the Light Tarot | 빛의 탈롯카드를 줌
+Oddanie karty śmierci | Handing over the Death Tarot | 죽음의 탈롯카드를 줌
+Kupno karty światła | Buying the Light Tarot | 빛의 탈롯카드 구입
+Kupno karty śmierci | Buying the Death Tarot | 죽음의 탈롯카드 구입
+Sprawdzenie, czy starczy pieniędzy na kartę światła | Checks whether you can afford the Light Tarot | 빛의 탈롯카드를 살 돈이 있는지 확인
+Sprawdzenie, czy starczy pieniędzy na kartę śmierci | Checks whether you can afford the Death Tarot | 죽음의 탈롯카드를 살 돈이 있는지 확인
+Posiadanie listu Orgela | Having Orgel's Letter | 오르겔의 편지 소지
+Otrzymanie togi plecionej | Getting the Web Robe | 웹 로브 획득
+Czy masz Smoczą Łuskę | Whether you have the dragon scale | 드래곤 스케일이 있는지 여부
+Czy masz łuskę Czerwonego Smoka | Whether you have the Red Dragon Scale | 레드 드래곤 스케일이 있는지 여부
+Zdobycie łuski w Smoczej Skale | Getting the scale at the dragon's rock | 드래곤의 바위에서 스케일 획득
+Nabycie pancerza z łuski Czerwonego Smoka | Getting the Red Dragon Armor | 레드 드래곤 아머 획득
+Czy masz list krawca | Whether you have the Tailor's Letter | 재봉장이의 편지가 있는지 여부
+Czy masz barwiącą pigułkę | Whether you have the Dyes | 염색약이 있는지 여부
+Otrzymanie magicznej barwionej pigułki | Getting the Magic Dyes | 마법의 염색약 획득
+Czy masz magiczną barwioną pigułkę | Whether you have the Magic Dyes | 마법의 염색약이 있는지 여부
+Czy masz buławę | Whether you have the Bulova | 블로바가 있는지 여부
+Otrzymanie buławy | Handing over the Bulova | 블로바를 전달
+Odmowa oddania buławy | Refusing to hand over the Bulova | 블로바를 주지 않음
+Czy spotkałeś Lether Mais | Whether you met Leather Mace | 레더 메이스를 만났는지 여부
+Czy masz eliksir wiedzy | Whether you have the Wisdom Potion | 지혜의 물약이 있는지 여부
+Czy został oddany, czy nie | Whether it was handed over or not | 주었는지 여부
+Otrzymanie | Received | 받음
+Wypicie | Drinking it | 마심
+Czy masz naszyjnik księżniczki | Whether you have the Prince's Necklace | 왕자의 목걸이가 있는지 여부
+Znalezienie naszyjnika księżniczki | Finding the Prince's Necklace | 왕자의 목걸이 발견
+Czy naszyjnik książęcy został przywieziony | Whether the Prince's Necklace was brought | 왕자의 목걸이를 가져왔는지 여부
+Czy zniszczono 4 kamienie księżycowe | Whether the 4 moonstones were destroyed | 월석 4개를 파괴했는지 여부
+Jeśli zniszczono kamienie księżycowe | If the moonstones were destroyed | 월석을 파괴한 경우
+Czy kupione za pieniądze | Whether it was bought with money | 돈으로 샀는지 여부
+Czy masz błoto | Whether you have the Mud | 고운 진흙이 있는지 여부
+Oddanie błota | Handing over the Mud | 고운 진흙을 줌
+Sprzedaż błota | Selling the Mud | 고운 진흙 판매
+Flaga spotkania ducha ognia | Flag: met the fire spirit | 불의 정령과 만난 플래그
+Czy otrzymałeś w prezencie Szatę Możliwości | Whether you were given the Robe of Possibility | 가능성의 로브를 선물받았는지 여부
+Sprawdzenie, czy masz Diabelską Kostkę | Checks whether you have the Devil's Cube | 악마의 큐브가 있는지 확인
+Czy masz Szatę Możliwości | Whether you have the Robe of Possibility | 가능성의 로브가 있는지 여부
+Otrzymanie szaty w prezencie | Getting the robe as a gift | 로브를 선물로 받음
+W przypadku kłamstwa | If you lie | 거짓말한 경우
+Oddanie bez targowania | Handing over without bargaining | 흥정 없이 줌
+Oddawanie bez targowania | Handing over without bargaining | 흥정 없이 줌
+Czy masz pióra kurczaka | Whether you have the Chicken Feather | 닭의 깃털이 있는지 여부
+Misja po kurze pióra | Quest for the Chicken Feather | 닭의 깃털 퀘스트
+Ocalenie duszy dziewczyny | Saving the girl's soul | 소녀의 영혼 구출
+Rozmowa z matką w przypadku wchłonięcia duszy dziewczynki | Talk with the mother if the girl's soul was absorbed | 소녀의 영혼을 흡수한 경우 어머니와 대화
+Czy dziewczynka została uratowana przed powierzeniem misji | Whether the girl was saved before the quest was given | 퀘스트를 받기 전에 소녀를 구했는지 여부
+Czy dziewczynka została wchłonięta przed podjęciem misji | Whether the girl was absorbed before the quest was taken | 퀘스트를 받기 전에 소녀를 흡수했는지 여부
+Czy dziewczynka została uratowana po podjęciu misji | Whether the girl was saved after the quest was taken | 퀘스트를 받은 뒤 소녀를 구했는지 여부
+Czy dziewczynka została wchłonięta po podjęciu misji | Whether the girl was absorbed after the quest was taken | 퀘스트를 받은 뒤 소녀를 흡수했는지 여부
+Czy masz herb | Whether you have the license | 증명패가 있는지 여부
+Przypadek sprzedaży | Case: sold | 판매한 경우
+Czy został sprzedany | Whether it was sold | 팔았는지 여부
+Czy Lich nie żyje | Whether the Lich is dead | 리치가 죽었는지 여부
+Czy Richie nie żyje | Whether the Lich is dead | 리치가 죽었는지 여부
+Jajko bazyliszka znalezione | Basilisk Egg found | 바실리스크의 알 발견
+Czy masz jajo bazyliszka | Whether you have the Basilisk Egg | 바실리스크의 알이 있는지 여부
+Czy masz kosę | Whether you have the scythe | 낫이 있는지 여부
+Oddaj kosę i sprawdź czy to już koniec | Hands over the scythe and checks whether this is the end | 낫을 주고 끝났는지 확인
+Przypadek oddania kosy | Case: scythe handed over | 낫을 준 경우
+Przypadek odmowy oddania kosy | Case: refusing to hand over the scythe | 낫을 주지 않은 경우
+Podczas rozmowy z Bercusem | When talking to Bercuss | 베르쿠스와 대화할 때
+Czy masz testament | Whether you have the will | 유언장이 있는지 여부
+W przypadku otrzymania zlecenia od Lether Mais | If Leather Mace gave you the task | 레더 메이스의 의뢰를 받은 경우
+Misja ekscentrycznego starca | Quest of the eccentric old man | 괴팍한 노인의 퀘스트
+Czy zakończenie misji wręczeniem laski | Whether the quest ended with handing over the staff | 지팡이를 주고 퀘스트를 끝냈는지 여부
+Czy masz laskę numer 8 | Whether you have the Abel Staff | 아벨스태프가 있는지 여부
+Daj laskę numer 8 | Handing over the Abel Staff | 아벨스태프를 줌
+Czy dałeś rybę | Whether you gave the fish | 물고기를 주었는지 여부
+Czy to ryba pirapi | Whether it is a Pirapi Fish | 피로피 물고기인지 여부
+Oddanie ryby | Handing over the fish | 물고기를 줌
+Czy za 100 złotych | Whether for 100 gold | 100골드에 했는지 여부
+Jeśli już wszystkiego wysłuchałeś | If you have listened to everything | 이야기를 모두 들은 경우
+Czy wysłuchałeś wszystkiego | Whether you listened to everything | 이야기를 모두 들었는지 여부
+Czy masz zwierciadło prawdy | Whether you have the Truth Mirror | 진실의 거울이 있는지 여부
+Podjęcie misji | Taking the quest | 퀘스트 수락
+Czy masz dokument od Zarządcy Połowów | Whether you have the Fishery Note | 어장 관리인의 문서가 있는지 여부
+Wydanie dokumentu | Handing over the document | 문서를 줌
+Ustawienie warunku Szlamowego Rumu | Sets the condition: Slime Rum | 슬라임 럼주 조건 설정
+Czy masz szlamowy rum | Whether you have Slime Rum | 슬라임 럼주가 있는지 여부
+Wymiana dokumentu za szlamowy rum | Trading Slime Rum for the document | 슬라임 럼주와 문서 교환
+Czy była prośba o Szlamowy Rum | Whether Slime Rum was asked for | 슬라임 럼주를 부탁받았는지 여부
+Czy masz pierścień królewski | Whether you have the Royal Family Ring | 왕족의 반지가 있는지 여부
+Czy masz podeszwę stopy niedźwiedzia | Whether you have the White Bear Paws | 백곰의 발바닥이 있는지 여부
+Zdarzenie, w którym rożec skłania do odszukania małego czwororożca | The Corn asks you to find the little Quadcorn | 콘이 어린 쿼드콘을 찾아 달라고 부탁하는 이벤트
+Czy wyszedł mały czwororożec | Whether the little Quadcorn came out | 어린 쿼드콘이 나왔는지 여부
+Spotkanie z duchem Króla Ziemi | Facing the King of the Earth | 대지의 왕과의 대면
+Spotkanie z duchem Królowej Wody | Facing the Queen of the Water | 물의 여왕과의 대면
+Spotkanie z duchem Króla Ognia | Facing the King of the Fire | 불의 정령왕과의 대면
+Spotkanie z duchem Króla Wiatru | Facing the King of the Wind | 바람의 정령왕과의 대면
+Dołączenie do drużyny | Joining the party | 파티 합류
+Sprawdź czy może dołączyć | Checks whether they can join | 합류할 수 있는지 확인
+Rozstanie | Parting | 이별
+Odchodzi | Leaves: | 떠남:
+Ołtarz Zmartwychwstania | Altar of rebirth | 부활의 제단
+Wskrzesza | Revives | 부활
+Zatrucie przy wchodzeniu na określony obszar | Poisoning when entering a certain area | 특정 지역에 들어갈 때 중독
+Uszkodzenia podczas nadepnięcia na ogień w lochu | Damage from stepping on fire in a dungeon | 던젼에서 불을 밟을 때의 피해
+Wezwanie straży | Calling the guards | 경비병 호출
+Wzywa straż | Calls the guards | 경비병을 부름
+Blokada pałacu papieskiego | Papal Court blocked | 교황청 봉쇄
+Drzwi otwierają się automatycznie po wyciągnięciu miecza | The door opens by itself after the sword is pulled out | 검을 뽑으면 문이 자동으로 열림
+Flaga gałki ocznej | Eye flag | 눈알 플래그
+Zniszczenie kamienia księżycowego | Destroying a moonstone | 월석 파괴
+Ciało księcia | Prince's corpse | 왕자의 시체
+Zwłoki poszukiwacza przygód | Adventurer's corpse | 모험가의 시체
+Blokada wejścia | Entrance blocked | 입구 봉쇄
+4 dźwignie | 4 levers | 레버 4개
+Ołtarz Krwi i Ciała | Altars of blood and flesh | 피와 살의 제단
+3 ściany bestii | 3 Beast walls | 눈알 벽 3개
+Po teleporcie, 2 poziom | After the teleport, level 2 | 텔레포트 후, 2층
+4 ołtarze | 4 altars | 제단 4개
+''')

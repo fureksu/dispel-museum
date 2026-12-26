@@ -56,7 +56,7 @@
     return s;
   }
   function catOf(f) { return window.FIX_CATEGORIES.filter(function (c) { return c.id === f.cat; })[0]; }
-  function fromHash() { var m = /^#fix-(\d+\.\d+(?:PL|KO)?|PRV|\d+|[A-Z])$/.exec(location.hash); if (m && m[1] === '0') return '1.45PL'; /* old address */ return m ? (/^\d+$/.test(m[1]) ? +m[1] : m[1]) : null; }
+  function fromHash() { var m = /^#fix-(\d+\.\d+(?:PL|KO|RU)?|PRV|\d+|[A-Z])$/.exec(location.hash); if (m && m[1] === '0') return '1.45PL'; /* old address */ return m ? (/^\d+$/.test(m[1]) ? +m[1] : m[1]) : null; }
   function find(id) { return window.FIXES.filter(function (f) { return f.id === id; })[0]; }
   function badge(f, L) { var b = el('span', 'fix-status st-' + f.status, window.FIX_STATUS[f.status][L]); return b; }
 

@@ -28,12 +28,14 @@
   function whole(text) {
     let at = 0; const out = ['', ''];
     while (at < text.length) {
-      let hit;
-      for (const [rule, make] of RULES) {
+      let hit, make;   // the rule that reads the most text wins
+      for (const [rule, result] of RULES) {
         rule.lastIndex = at;
-        if (hit = rule.exec(text)) { const [en, ko] = make(hit); out[0] += en; out[1] += ko; break; }
+        const m = rule.exec(text);
+        if (m && !(hit?.[0].length >= m[0].length)) [hit, make] = [m, result];
       }
       if (!hit) return;
+      const [en, ko] = make(hit); out[0] += en; out[1] += ko;
       at += hit[0].length;
     }
     return out;
@@ -48,7 +50,7 @@
 
   // Text -> pieces: a string stays as it is, [Polish, English, Korean] changes with the language.
   function pieces(text, onlyWhole) {
-    const all = noted(text) ?? whole(text);
+    const all = noted(text) ?? whole(text) ?? D.quests[text];
     if (all) return [[text, ...all]];
     if (onlyWhole) return [text];
     return text.split(/(?<=; )|(?<=[^.\s]{4,}\. )(?=\p{Lu})/u).flatMap(part => {
