@@ -365,6 +365,21 @@ window.FIXES = [
     credit: "Translation published by Zeta Multimedia. The game is not available for download here."
   },
   {
+    id: "1.42TW",
+    cat: "reference",
+    status: "reference",
+    title: "Taiwanese version 1.42 (September 2001)",
+    summary: "The final Korean game with Traditional Chinese texts. Graphics, voices, maps, chests and monsters are the same as in Korean 1.42; menus and maps keep their English words.",
+    problem: "Reference only. It documents how the Taiwanese version, 神鬼戰將, on two CDs, differs from Korean 1.42.",
+    fix: "Conversations, journal, items, places, monsters, signposts, program messages and spell names are in Chinese. So are the three text pages of the prologue. The narration, all voices and the films are the Korean version's.\nThe program was built again in August 2001. As in the Spanish version a year later, its messages are no longer inside Dispel.exe but in a text file, Message.trc.\nPapal Court (Ref/Event0095.scr) still has the swapped lines that the Spanish version corrected (see #1.42ES).\nThe five Light Stones lie in the same chests as in the Korean, Polish and Spanish versions.",
+    code: {"caption": "A conversation line in Pgpmap1.pgp that lost its voice (the last number is the recording)", "text": "-125|고맙네 .. 역시 자네를 믿은 보람이 있었군. ...|0|62     ; Korean: thank-you, NpcTks2M.snf\n+125|感謝你, 我們果然可以信任你. ...|0|0                ; Taiwanese: silent"},
+    files: ["Dispel.exe (675,843 bytes, 23 August 2001)", "Message.trc (new, 101 messages)", "AllMap.ini and Monster.ini", "CharacterInGame: six .db files (texts)", "NpcInGame: conversations and names", "ExtraInGame: Message.scr, Quest.scr and 30 .ref files (texts)", "Ref: PartyRef.ref and 15 event scripts (names of speakers)", "Prologue: Prolog2, 4, 6.bmp"],
+    table: [{"caption": "Mistakes in the Taiwanese version", "open": true, "cols": ["Where", "In the game", "Should be"], "rows": [["Pgpmap1.pgp, 39 lines, and Pgpmap2.pgp 1440", "No voice", "A short greeting, thanks or refusal is heard"], ["Pgpmap1.pgp 381 and 478", "Empty", "Way to the Farm of the Gods; good wishes"], ["Message.scr 10", "West gate of Jaken", "East gate"], ["Message.scr 24", "South - Kokaf", "North - Lawa, east - Kokaf"], ["AllMap.ini, dun06 and dun07", "Halom's Sactuary, left in English", "Halom's Sanctuary"], ["MiscItem.db 18, scroll of Heal Other", "亞瑟之丘 (Arthur's hill)", "Heal other"], ["EditItem.db, 14 upgrade items", "No numbers; item 5 raises \"total HP\"", "Bonus and resistance; item 5 raises the chance to hit"], ["Quest.scr 206, robbery lesson", "200 gold, Petor", "250 gold, Fetae"], ["Quest.scr 217, lock-picking teacher", "Youla", "Ayal"], ["Quest.scr 225 and 230, two teachers", "Kohale and Hala", "Nahashi"], ["Quest.scr 229, robbery teacher", "Lawa in Shereg", "Hala in Yam"], ["Quest.scr 233, 244, 250, 266 (prices)", "180, 250, 280, 250 gold", "150, 200, 220, 400 gold"], ["Quest.scr 247-250, four traders in Yale", "Shereg", "Yam"], ["Quest.scr 254", "Text of the trader in Yale", "Trader in Kohale"], ["Quest.scr 255, 256, 280", "Hala or Kohale", "Harl"], ["Quest.scr 281", "Eternal Snow, 120 gold", "Snow Crystal, 280 gold"]]}, {"caption": "Left on the CD by the developers", "open": false, "cols": ["File", "What it is"], "rows": [["NpcInGame/txtpgpmap1.pgp.txt", "Early Korean conversations of Aesh"], ["NpcInGame/PartyRef.ref", "Second copy of the companions' table"], ["Three Menu pictures with garbled names", "The Korean names of the knight, the Pope and the background"]]}],
+    verified: "Read from images of the two CDs. All files were compared byte by byte with Korean 1.42 (2,561 are the same), and the text files line by line. Prices, skills and towns were checked against the Korean texts. The game was started in Wine: character creation, the prologue and the first conversation are in Chinese, without errors.",
+    limits: "The game was not played through. Changes inside Dispel.exe were not examined. The installer on CD 1 is dated 4 September 2001. The publisher is not known here.",
+    credit: "The game is not available for download here."
+  },
+  {
     id: 1,
     cat: "audio",
     status: "untested",
