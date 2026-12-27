@@ -530,6 +530,7 @@ html.win-max[data-theme=xp] .main-window>.window-title{border-radius:0!important
 .fdet ul{margin:4px 0 0;padding-left:20px}
 .fdet dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 14px;margin:8px 0 0}.fdet dt{color:#666}.fdet dd{margin:0;overflow-wrap:anywhere}.fdet dd code{font-size:12px}
 .fdet dd a,.fdet p a{color:#000080}
+.fdet-ex{display:flex;flex-wrap:wrap;gap:12px 16px;margin:12px 0 0}.fdet-ex figure{margin:0;width:320px;max-width:100%}.files-page .fdet .fdet-ex img{display:block!important;width:auto;height:auto;margin:0;max-width:100%;max-height:220px}.fdet-ex figcaption{margin-top:4px;font-size:12px}
 .fdet-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:230px}.fdet-side img{max-width:100%;max-height:150px;object-fit:contain}
 .fget{padding:6px 16px;background:#c0c0c0;color:#111;border:2px solid;border-color:#fff #555 #555 #fff;outline:1px solid #111;font-weight:bold;text-align:center;text-decoration:none}
 .fget:active{border-color:#555 #fff #fff #555}.fget-have{font-weight:normal}

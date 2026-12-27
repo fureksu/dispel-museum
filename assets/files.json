@@ -709,6 +709,77 @@
    "sha256": "377b3f87079e9b600d6eb037457aef0f4228673e00974abc0d5690bfeca57c77"
   },
   {
+   "id": "stone-psd",
+   "cat": "extras",
+   "name": {
+    "pl": "Wzór kamienia z okien gry (Photoshop)",
+    "en": "Stone tile of the game windows (Photoshop)",
+    "ko": "게임 창의 돌무늬 타일 (포토샵)"
+   },
+   "desc": {
+    "pl": "Odtworzony wzór kamienia, na którym zbudowane są okna gry, powtórzony 2 × 2 (644 × 574 piksele), z ustawieniami jasności z gry. To rekonstrukcja, a nie oryginalny plik gry. Sam wzór:",
+    "en": "The rebuilt stone pattern behind the game windows, repeated 2 × 2 (644 × 574 pixels), with the brightness settings of the game. This is a reconstruction, not an original game file. The pattern itself:",
+    "ko": "게임 창의 바탕인 돌무늬를 복원하여 2 × 2로 반복한 파일(644 × 574픽셀)이며, 게임의 밝기 설정이 들어 있습니다. 원본 게임 파일이 아니라 복원한 것입니다. 무늬 보기:"
+   },
+   "link": {
+    "name": {
+     "pl": "Galeria, Stone tile",
+     "en": "Gallery, Stone tile",
+     "ko": "갤러리, Stone tile"
+    },
+    "url": "gallery.html?cat=reworked&group=Stone+tile"
+   },
+   "notes": {
+    "pl": [
+     "Cztery warstwy Poziomy (Levels) odpowiadają czterem jasnościom z gry; włączaj po jednej. Jeśli program nie obsługuje takich warstw, użyj ukrytych warstw \"Ready picture\".",
+     "Kontrast w tym pliku jest taki jak w grze: zmierzono go dla około 72% wzoru, dla reszty oszacowano. Obrazy w galerii mają kontrast wyrównany.",
+     "Około 97% rysunku kamienia pochodzi z gry, pozostałe 3% wypełniono sztucznie."
+    ],
+    "en": [
+     "Four Levels layers give the four brightness settings of the game; switch on one at a time. If your program does not support such layers, use the hidden \"Ready picture\" layers.",
+     "The contrast in this file is that of the game: measured for about 72% of the pattern, estimated for the rest. The pictures in the gallery have evened-out contrast.",
+     "About 97% of the stone detail comes from the game, the other 3% was filled in artificially."
+    ],
+    "ko": [
+     "레벨(Levels) 레이어 네 개가 게임의 네 가지 밝기에 해당합니다. 한 번에 하나만 켜세요. 이런 레이어를 지원하지 않는 프로그램에서는 숨겨진 \"Ready picture\" 레이어를 사용하세요.",
+     "이 파일의 명암 대비는 게임과 같습니다. 무늬의 약 72%는 측정한 값이고 나머지는 추정한 값입니다. 갤러리의 그림은 대비를 고르게 맞춘 것입니다.",
+     "돌의 세부 무늬 중 약 97%는 게임에서 가져왔고 나머지 3%는 인위적으로 채웠습니다."
+    ]
+   },
+   "examples": [
+    {
+     "image": "files/examples/stone-brightness.png",
+     "text": {
+      "pl": "Cztery jasności z gry, od lewej: okno atrybutów; komunikaty, złoto i menu gry; wgłębione pola; ciemne tło pełnych ekranów.",
+      "en": "The four brightness settings of the game, from the left: attributes window; messages, gold and game menu; sunken fields; dark background of full screens.",
+      "ko": "게임의 네 가지 밝기, 왼쪽부터: 능력치 창 / 메시지, 금화, 게임 메뉴 / 움푹한 입력란 / 전체 화면의 어두운 배경."
+     }
+    },
+    {
+     "image": "files/examples/stone-meshed-msgbox.png",
+     "text": {
+      "pl": "Kamień z okna komunikatu w grze (w ramce) położony na odtworzonym wzorze; po prawej to samo bez ramki.",
+      "en": "Stone from the game's message window (outlined) laid on the rebuilt pattern; on the right the same without the outline.",
+      "ko": "게임 메시지 창의 돌무늬(테두리 안)를 복원한 무늬 위에 놓은 모습. 오른쪽은 테두리가 없는 같은 그림입니다."
+     }
+    },
+    {
+     "image": "files/examples/stone-meshed-attr.png",
+     "text": {
+      "pl": "To samo z oknem atrybutów z koreańskiej wersji 1.42.",
+      "en": "The same with the attributes window of the Korean version 1.42.",
+      "ko": "한국어판 1.42의 능력치 창으로 만든 같은 예시."
+     }
+    }
+   ],
+   "path": "files/dispel-stone-tile.psd",
+   "date": "2026-12-27",
+   "lang": "",
+   "from": "Dispel Museum",
+   "size": 8505148,
+   "sha256": "a6bc2139b2437b4955aeecbf8a22322ec86a0eae9fe478c71df9e182fe11bc12"
+  },
+  {
    "id": "english-texts",
    "cat": "extras",
    "name": {

@@ -29,9 +29,9 @@ TEXT = {
 }
 TILE = 'Stone tile'
 TILE_TEXT = {
-    'pl': 'To nie jest plik z gry, lecz rekonstrukcja. Okna gry używają jednego powtarzającego się wzoru kamienia (ok. 322 × 287 pikseli). Odtworzono go, nakładając na siebie kamienne fragmenty wielu ekranów z wersji koreańskiej, polskiej i rosyjskiej. Odzyskano około 92% wzoru; gładkie szare miejsca to brakujące 8%, zasłonięte we wszystkich użytych oknach. Obraz pokazuje sam rysunek kamienia w szarości, bez kolorów i jasności z gry.',
-    'en': 'This is a reconstruction, not a file from the game. The game windows use one repeating stone pattern (about 322 × 287 pixels). It was rebuilt by overlaying the stone areas of many screens from the Korean, Polish and Russian versions. About 92% of the pattern was recovered; the flat grey spots are the missing 8%, covered in every window used. The picture shows only the stone detail in grey, without the colours and brightness of the game.',
-    'ko': '게임 파일이 아니라 복원한 그림입니다. 게임의 창은 반복되는 하나의 돌무늬(약 322 × 287픽셀)를 사용합니다. 한국어판, 폴란드어판, 러시아어판 여러 화면의 돌 부분을 겹쳐서 복원했습니다. 무늬의 약 92%를 되살렸으며, 평평한 회색 부분은 사용한 모든 창에서 가려져 있던 나머지 8%입니다. 게임의 색과 밝기 없이 돌의 세부 무늬만 회색으로 보여 줍니다.',
+    'pl': 'To nie są pliki z gry, lecz rekonstrukcje. Okna gry używają jednego powtarzającego się wzoru kamienia (ok. 322 × 287 pikseli). Pierwszy obraz powstał przez nałożenie na siebie kamiennych fragmentów wielu ekranów z wersji koreańskiej, polskiej i rosyjskiej. Odzyskano około 92% wzoru; gładkie szare miejsca to brakujące 8%, zasłonięte we wszystkich użytych oknach. Drugi obraz, pełniejszy, łączy lewą część wzoru z prawą, widoczną tylko na dużych ekranach; użyto też wersji hiszpańskiej. Około 97% pochodzi z gry, a pozostałe 3% wypełniono sztucznie pasującą fakturą, więc wzór powtarza się bez widocznych przerw. Obrazy pokazują sam rysunek kamienia w szarości, bez kolorów i jasności z gry.',
+    'en': 'These are reconstructions, not files from the game. The game windows use one repeating stone pattern (about 322 × 287 pixels). The first picture was made by overlaying the stone areas of many screens from the Korean, Polish and Russian versions. About 92% of the pattern was recovered; the flat grey spots are the missing 8%, covered in every window used. The second, more complete picture joins the left part of the pattern with the right part, which only the large screens show; the Spanish version was used as well. About 97% of it comes from the game and the other 3% was filled in artificially with matching texture, so the pattern repeats without visible gaps. The pictures show only the stone detail in grey, without the colours and brightness of the game.',
+    'ko': '게임 파일이 아니라 복원한 그림입니다. 게임의 창은 반복되는 하나의 돌무늬(약 322 × 287픽셀)를 사용합니다. 첫 번째 그림은 한국어판, 폴란드어판, 러시아어판 여러 화면의 돌 부분을 겹쳐서 만들었습니다. 무늬의 약 92%를 되살렸으며, 평평한 회색 부분은 사용한 모든 창에서 가려져 있던 나머지 8%입니다. 더 완전한 두 번째 그림은 무늬의 왼쪽 부분과 큰 화면에서만 보이는 오른쪽 부분을 이은 것이며, 스페인어판도 사용했습니다. 약 97%는 게임에서 가져온 것이고 나머지 3%는 어울리는 질감으로 인위적으로 채워서, 무늬가 눈에 띄는 빈틈 없이 반복됩니다. 게임의 색과 밝기 없이 돌의 세부 무늬만 회색으로 보여 줍니다.',
 }
 C, M, W, B, J = 'Character creation', 'Main menu and multiplayer', 'Game windows', 'Buttons', 'Maps and journal'
 Q = 'extraingame/quest.spr'
@@ -128,11 +128,13 @@ def main():
         items.append({'id': f'{CAT}-{slug}', 'category': CAT, 'group': group, 'title': {'pl': pl, 'en': en, 'ko': ko},
                       'image': f'gallery/reworked/{slug}.png', 'thumb': f'gallery/thumbs/{CAT}-{slug}.webp', 'pixelated': True, 'fit': True})
     t = np.load(SRC / 'stone.npz')['tile']          # stone detail around 0; 0 = never seen
-    im = Image.fromarray(np.clip(110 + t * 38, 0, 255).astype(np.uint8)); im.save(OUT / 'stone-tile.png', optimize=True)
-    im.thumbnail((280, 280)); im.save(THUMBS / f'{CAT}-stone-tile.webp', 'WEBP', quality=82)
-    items.append({'id': f'{CAT}-stone-tile', 'category': CAT, 'group': TILE,
-                  'title': {'pl': 'Wzór kamienia (rekonstrukcja)', 'en': 'Stone tile (reconstruction)', 'ko': '돌무늬 타일 (복원)'},
-                  'image': 'gallery/reworked/stone-tile.png', 'thumb': f'gallery/thumbs/{CAT}-stone-tile.webp', 'pixelated': True, 'fit': True})
+    for slug, px, pl, en, ko in (
+            ('stone-tile', np.clip(110 + t * 38, 0, 255).astype(np.uint8), 'Wzór kamienia (rekonstrukcja)', 'Stone tile (reconstruction)', '돌무늬 타일 (복원)'),
+            ('stone-tile-joined', np.load(SRC / 'stone-joined.npz')['tile'], 'Wzór kamienia 2 (pełniejszy)', 'Stone tile 2 (more complete)', '돌무늬 타일 2 (더 완전한 복원)')):
+        im = Image.fromarray(px); im.save(OUT / f'{slug}.png', optimize=True)
+        im.thumbnail((280, 280)); im.save(THUMBS / f'{CAT}-{slug}.webp', 'WEBP', quality=82)
+        items.append({'id': f'{CAT}-{slug}', 'category': CAT, 'group': TILE, 'title': {'pl': pl, 'en': en, 'ko': ko},
+                      'image': f'gallery/reworked/{slug}.png', 'thumb': f'gallery/thumbs/{CAT}-{slug}.webp', 'pixelated': True, 'fit': True})
     assert len({i['id'] for i in items}) == len(items)
     data = json.loads(JSON.read_text(encoding='utf-8'))
     data['categories'] = [c for c in data['categories'] if c['id'] != CAT] + [{'id': CAT, 'name': NAME, 'separator': True}]

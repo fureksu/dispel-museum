@@ -63,7 +63,7 @@ Text is English. Every line break (`\n`) starts a new paragraph.
 
 ## Current state
 
-- 29 public entries: 19 fixes and ten reference entries (1.42PL, 1.43PL, 1.44PL, PRV, 2.03, 1.45PL, 1.31KO, 1.40KO, 1.41KO, 1.42KO).
+- 31 public entries: 19 fixes and twelve reference entries (1.42PL, 1.43PL, 1.44PL, PRV, 2.03, 1.45PL, 1.31KO, 1.40KO, 1.41KO, 1.42KO, 1.01RU, 1.42ES).
 - No fix has been tested in PL 1.41 yet.
 - Changed files are prepared for 12, 19 and 20. The others are proposals.
 - Files shared by several fixes: `Dispel.exe` (2, 8, 10, 13, 21), `Map.ini` (1, 9), `MiscItem.db` (5, 14), `EventItem.db` (14, 23), `Extdun13.ref` (12, 18), `Extmap1.ref` (12, 17), `Extmap3.ref` (12, 19).

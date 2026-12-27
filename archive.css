@@ -102,6 +102,7 @@ html[lang=en] .lang-pl,html[lang=ko] .lang-pl,html[lang=pl] .lang-ko,html[lang=e
 .fdet dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 16px;margin:12px 0 0;font-size:14px}.fdet dt{color:var(--muted)}.fdet dd{margin:0;overflow-wrap:anywhere}
 .fdet-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:12px;max-width:230px}
 .fdet-side img{display:block!important;max-width:100%}
+.fdet-ex{display:flex;flex-wrap:wrap;gap:12px 16px;margin:12px 0 0}.fdet-ex figure{margin:0;width:320px;max-width:100%}.files-page .fdet .fdet-ex img{display:block!important;width:auto;height:auto;margin:0;max-width:100%;max-height:220px}.fdet-ex figcaption{margin-top:4px;font-size:13px;color:var(--muted)}
 .fget{padding:8px 18px;border:1px solid var(--red);color:var(--red);font-weight:600;text-align:center;text-decoration:none}
 .fget:hover{background:var(--tint)}
 @media(max-width:750px){
