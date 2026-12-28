@@ -1091,7 +1091,7 @@ window.FIXES = [
   {
     id: 36,
     cat: "content",
-    status: "untested",
+    status: "tested144",
     optional: true,
     title: "Łuk Ciemności cannot be found in the game",
     summary: "A strong unused bow gets a place in the game.",
@@ -1101,7 +1101,21 @@ window.FIXES = [
     spoiler: "Łuk Ciemności: Król Kościejów in Loch Kościejów, tile 221,99.",
     code: {"caption": "MonsterInGame/mondun15.ref, record 108: file offset, old bytes -> new bytes", "text": "0017c8  ff ff ff ff -> 46 00 00 00  first item: none -> 70\n0017d4  00 00 00 00 -> 01 00 00 00  always leaves it: no -> yes"},
     files: ["MonsterInGame/mondun15.ref"],
-    verified: "The two fields are the ones other bosses use for their loot. The file is the same in every version compared.",
-    limits: "What he leaves has not been confirmed in the game yet. A save that has already visited the level keeps the old state."
+    verified: "Played in version 1.44: the bow lies on the ground after the fight. The two fields are the ones other bosses use for their loot. The file is the same in every version compared.",
+    limits: "A save that has already visited the level keeps the old state. Not run with the 1.41 exe itself."
+  },
+  {
+    id: 37,
+    cat: "graphics",
+    status: "tested144",
+    title: "Button names run out of the bottom panel",
+    summary: "Names such as \"Parametry wyposażenia <E>\" are not in the middle, and long ones are cut at the edge.",
+    problem: "When you point at the buttons for the inventory, character, equipment, menu or spells, the bottom panel shows their names. They stand too far to the right, and the longest leaves the panel. The names of the four spell pages are shown the same way.",
+    cause: "The names are put in the middle with a fixed number of spaces in front. The width of a space and of the letters depends on the font and the language, so the result is rarely the middle.",
+    fix: "Leave out the spaces, measure the text and draw it in the middle of the panel. Only these names are moved: the first row of the panel is then empty. Names and values of things, people and monsters stay on the left. This needs new code in the exe.",
+    code: {"caption": "Outline (new code; the drawing routine takes the address of TextOutA at file offset 0x37c98 in Dispel.exe PL 1.41)", "text": "draw(row, text):\n    if row 1 holds only spaces, and this is row 2, and text begins with a space:\n        remove the spaces at both ends\n        x = 282 + (184 - width of text) / 2      ; inside of the panel: 282-465\n    else:\n        x = 283\n    TextOutA(x, text)"},
+    files: ["Dispel.exe PL 1.41"],
+    verified: "Seen in version 1.44: all nine names are in the middle and inside the panel, in Polish and in five other languages.",
+    limits: "The new code was not built into the 1.41 exe. How far a name runs out depends on the fonts of the computer."
   }
 ];

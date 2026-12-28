@@ -64,8 +64,8 @@ Text is English. Every line break (`\n`) starts a new paragraph.
 
 ## Current state
 
-- 45 public entries: 32 fixes and thirteen reference entries (1.42PL, 1.43PL, 1.44PL, PRV, 2.03, 1.45PL, 1.31KO, 1.40KO, 1.41KO, 1.42KO, 1.01RU, 1.42ES, 1.42TW).
-- No fix has been tested in PL 1.41 itself. Tested in 1.44: 1, 5, 8, 9, 10, 14, 16-20, 22-25, 27, 28, 30, 31, 34, 35. Partly: 21, 26, 32, 33 and part 1 of PRV.
+- 46 public entries: 33 fixes and thirteen reference entries (1.42PL, 1.43PL, 1.44PL, PRV, 2.03, 1.45PL, 1.31KO, 1.40KO, 1.41KO, 1.42KO, 1.01RU, 1.42ES, 1.42TW).
+- No fix has been tested in PL 1.41 itself. Tested in 1.44: 1, 5, 8, 9, 10, 14, 16-20, 22-25, 27, 28, 30, 31, 34-37. Partly: 21, 26, 32, 33 and part 1 of PRV.
 - Changed files are prepared for 12, 19 and 20. The others are proposals.
 - Files shared by several fixes: the page finds them itself, see Rules.
 
