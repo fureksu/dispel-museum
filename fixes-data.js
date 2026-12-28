@@ -549,8 +549,22 @@ window.FIXES = [
     fix: "Keep both levels in the game. The music key changes only the music, the effects key only the effects, and the mixer of Windows is left alone.\nEvery press shows the new level among the messages above the bottom panel, for example \"Music: 94%\". A key held down changes the same line. This needs new code in the exe.",
     code: {"caption":"Outline (new code; file offsets in Dispel.exe PL 1.44)","text":"1c430  music key      1c514  effects key\n2922c  loudness of an effect: (level - 100) * 30, in hundredths of a decibel\n6d969  shows a message\n\nkey pressed:\n    level = level + or - 2000, from 0 to 65535\n    show name + \": \" + level * 100 / 65535 + \"%\"\neffect played:\n    loudness = (its level - 100) * 30 + 2000 * log10(level / 65535)"},
     files: ["Dispel.exe PL 1.44"],
-    verified: "Measured in version 1.44: with the music at 0 and the effects at about 30%, the sound is 0.30 times as strong as at 100%; with the effects at 0 the music goes on as before. The messages were seen in six languages, and the levels stay after a new start.",
-    limits: "Films keep their own sound. Not tried in Windows 98 yet."
+    verified: "Measured in version 1.44: with the music at 0 and the effects at about 30%, the sound is 0.30 times as strong as at 100%; with the effects at 0 the music goes on as before. The messages were seen in six languages and in Windows 98, and the levels stay after a new start.",
+    limits: "Films keep their own sound."
+  },
+  {
+    id: 113,
+    cat: "program",
+    status: "untested",
+    title: "More than 127 unspent bonus points turn into a minus number",
+    summary: "A hero who saves up the points of 13 levels sees a number below zero and cannot spend any.",
+    problem: "Each level gives 10 bonus points. With 130 or more unspent, the character window shows a number below zero, such as -26 instead of 230, and the + buttons do nothing.\nIn a normal game this needs 13 levels without spending a point; it is easier to meet after the EXPERIENCE command. Spend the points as you go and it never happens.",
+    cause: "The points are kept in one byte. The program reads it as a number from -128 to 127, so 130 counts as -126. The points themselves are still there up to 255. Above that the byte starts again from 0, and 256 points are gone.",
+    fix: "Not repaired in our version; this entry only describes the fault.\nReading the byte without a sign, five bytes in all, should make up to 255 points show and work.",
+    code: {"caption":"Dispel.exe PL 1.41: file offset, old byte -> new byte (not tried)","text":"03773e  be -> b6  number in the character window\n00b114  8e -> 86  + button, strength\n00b182  8e -> 86  + button, agility\n00b1e4  8e -> 86  + button, wisdom\n00b245  8e -> 86  + button, constitution"},
+    files: ["Dispel.exe PL 1.41"],
+    verified: "The minus number was seen in version 1.44: a new hero raised by the EXPERIENCE command had -26 points. The rest was read from the program; the code is the same in 1.41 and 1.44.",
+    limits: "The change of the five bytes was not tried. It does not help above 255 points."
   },
   {
     id: 201,

@@ -134,7 +134,7 @@ html[data-theme=xp] .rocker[aria-checked=true]{background:#3c9a3c}
 html[data-theme=xp] .rocker-knob{border-radius:50%}
 html[data-wallpaper=on] body.desktop{background:repeating-conic-gradient(#8fa7a4 0 25%,#7d9794 0 50%) 0 0/24px 24px}
 html[data-wallpaper=on][data-theme=xp] body.desktop{background:#2f67a8 url(assets/wallpaper-xp.jpg) center/cover no-repeat fixed}
-html[data-wallpaper=on][data-theme=win98] body.desktop{background:#6fa3cf url(assets/wallpaper-win98.jpg) center/cover no-repeat fixed}
+html[data-wallpaper=on][data-theme=win98] body.desktop{background:#6fa3cf url(assets/wallpaper-win98.jpg?v=2) center/cover no-repeat fixed}
 .system-menu .wallpaper-row{display:flex;align-items:center;justify-content:space-between}
 .system-menu .wallpaper-row>span{display:inline;padding:0;color:#111}
 .system-menu .wallpaper-row>button.rocker{display:block;width:46px;height:22px;padding:0;flex:none;margin:0}
@@ -162,7 +162,7 @@ html[data-theme=xp] .taskbar{padding-left:0}
 html[data-theme=xp] #start-button{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
 /* Museum window title bar: same size and buttons as the sub-page window */
 .catalog-screen .window-title{height:29px;box-sizing:border-box;padding:3px 3px 3px 7px}
-/* Museum window: about 1 cm taller, so it covers the Windows 95 text on the wallpaper */
+/* Museum window: about 1 cm taller, chosen when the wallpaper still had the Windows 95 logo */
 .catalog-screen{height:calc(min(73vh,690px) + 38px);min-height:513px}
 /* Museum window title bar: larger temple icon */
 .window-title img.title-favicon[src*="museum-icon"]{width:22px;height:22px;vertical-align:middle}

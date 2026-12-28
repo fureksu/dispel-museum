@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Add "(poprawka #N)" links to blog.html, next to what a fix from fixes-data.js changes, and grey out the quest items known only from the fan patch 2.03.
+"""Add "(poprawka #N)" links to blog.html, next to what a fix from fixes-data.js changes, and grey out the quest items known only from the fan patch 2.03
+(they go to the end of their group).
 
 The Blog describes the original game, so a link says only that a fix exists; places of restored things stand behind the spoiler on the fix page.
 Run after any other build script that writes blog.html: python3 scripts/fix-links.py   A second run changes nothing.
@@ -43,6 +44,13 @@ def clean(s):
     return s.replace('<tr class="tried">', '<tr>').replace(link('2.03', 'łatka 2.03'), 'łatka 2.03')
 
 
+def last(m):
+    """The greyed-out rows stand at the end of their group."""
+    if 'class="tried"' not in m[2]: return m[0]
+    rows = [r.rstrip('\n') for r in re.findall(r'<tr[ >].*?</tr>\n?', m[2], re.S)]; end = m[2][len(m[2].rstrip('\n')):]
+    return m[1] + '\n'.join(sorted(rows, key=lambda r: r.startswith('<tr class="tried">'))) + end
+
+
 def main():
     s = clean(PAGE.read_text(encoding='utf-8'))
 
@@ -78,6 +86,7 @@ def main():
     words = 'Każda komenda daje jedną sztukę.'; assert s.count(words) == 1; s = s.replace(words, words + note(106))
     s, n = re.subn(r'<tr>((?:(?!</tr>).)*' + re.escape(TRIED) + r')łatka 2\.03\)', lambda m: f'<tr class="tried">{m[1]}{link("2.03", "łatka 2.03")})', s, flags=re.S)
     assert n == 3, n
+    s = re.sub(r'(<th class="group"[^>]*>(?:(?!</th>).)*</th></tr>\n?)((?:<tr[ >](?:(?!</tr>|class="group").)*</tr>\n?)+)', last, s, flags=re.S)
     PAGE.write_text(s, encoding='utf-8')
     print(s.count('class="fix-ref"'), 'links,', n, 'rows greyed out')
 
