@@ -12,22 +12,22 @@ END = None
 NONE = 'Niedostępne w grze'
 # heading id of the table, name of the row, the words the link follows (END: end of the last cell but files; a number: end of that cell), fix
 LINKS = [
-    ('zbrojownia-helmy', 'Święty hełm', NONE, 24), ('zbrojownia-dodatki', 'Emblemat Czerwonego Krzyża', NONE, 12), ('zbrojownia-dodatki', 'Emblemat Niebieskiego Orła', NONE, 12),
-    ('zbrojownia-dzidy', 'Nadziak', NONE, 33), ('zbrojownia-luki', 'Łowczy łuk Horusa', NONE, 34), ('zbrojownia-luki', 'Łuk ciemności', NONE, 36),
-    ('zbrojownia-luki', 'Łuk łowcy', 'Horus, za błoto z Tamu', 34), ('zbrojownia-zbroje', 'Czerwona smocza zbroja łuskowa', 'za Łuskę Czerwonego Smoka', 25),
-    ('zbrojownia-zbroje', 'Zbroja pierścieniowa', 'na płn.-zach. od Komae', 17), ('zbrojownia-buty', 'Wygodne buty', 'na płn.-zach. od Komae', 17),
-    ('zbrojownia-zadania', 'Klucz do domu seniora', NONE, 17), ('zbrojownia-zadania', 'Plecak Mhudina', END, 31), ('zbrojownia-zadania', 'Klejnot Światła 1', END, 24),
-    ('zbrojownia-zadania', 'Łuska Czerwonego Smoka', 'Czerwona smocza zbroja łuskowa', 25), ('zbrojownia-zadania', 'Lecznicze błoto', 'Łuk łowcy', 34),
-    ('zbrojownia-zadania', 'Karta Światła Tarota', 'i 1000 szt. złota', 23), ('zbrojownia-zadania', 'Karta Śmierci Tarota', '1000 szt. złota', 23),
+    ('zbrojownia-helmy', 'Święty hełm', NONE, 201), ('zbrojownia-dodatki', 'Emblemat Czerwonego Krzyża', NONE, 501), ('zbrojownia-dodatki', 'Emblemat Niebieskiego Orła', NONE, 501),
+    ('zbrojownia-dzidy', 'Nadziak', NONE, 502), ('zbrojownia-luki', 'Łowczy łuk Horusa', NONE, 504), ('zbrojownia-luki', 'Łuk ciemności', NONE, 505),
+    ('zbrojownia-luki', 'Łuk łowcy', 'Horus, za błoto z Tamu', 504), ('zbrojownia-zbroje', 'Czerwona smocza zbroja łuskowa', 'za Łuskę Czerwonego Smoka', 202),
+    ('zbrojownia-zbroje', 'Zbroja pierścieniowa', 'na płn.-zach. od Komae', 503), ('zbrojownia-buty', 'Wygodne buty', 'na płn.-zach. od Komae', 503),
+    ('zbrojownia-zadania', 'Klucz do domu seniora', NONE, 503), ('zbrojownia-zadania', 'Plecak Mhudina', END, 303), ('zbrojownia-zadania', 'Klejnot Światła 1', END, 201),
+    ('zbrojownia-zadania', 'Łuska Czerwonego Smoka', 'Czerwona smocza zbroja łuskowa', 202), ('zbrojownia-zadania', 'Lecznicze błoto', 'Łuk łowcy', 504),
+    ('zbrojownia-zadania', 'Karta Światła Tarota', 'i 1000 szt. złota', 403), ('zbrojownia-zadania', 'Karta Śmierci Tarota', '1000 szt. złota', 403),
     *(('zbrojownia-zadania', n, a, 'PRV') for n, a in (('Kamień Duchów Vary', 'na płn. od Jeya'), ('Kamień Duchów Numy', 'na wsch. od Lawy'), ('Kamień Ducha Harassa', 'na płn. od Tamu'))),
     ('zadania-glowne', 'Miejsce bogów', 'Ołtarz: Yam, na płn. od Tamu.', 'PRV'),
-    ('zadania-poboczne', 'Worek Mudina', 'Loch Nhomów</a>.', 31), ('zadania-poboczne', 'Bohater Światła', '1 poziom Lochu Pieczęci</a>.', 24),
-    ('zadania-poboczne', 'Wspaniałomyślność', 'Z góry: Łuk Łowcy', 34), ('zadania-poboczne', 'Smocza zbroja łuskowa', 'Łuska Czerwonego Smoka: Czerwona smocza zbroja łuskowa, 50 PD', 25),
-    ('handel-nauczyciele', 'Renach', 'złoto przepada', 22),
-    *(('handel-wyposazenie', n, 1, 27) for n in ('Kostka władzy', 'Skóra Trola', 'Jajo Robaka Leb', 'Kły Nietoperzy', 'Larwa Ognistego Robaka')),
+    ('zadania-poboczne', 'Worek Mudina', 'Loch Nhomów</a>.', 303), ('zadania-poboczne', 'Bohater Światła', '1 poziom Lochu Pieczęci</a>.', 201),
+    ('zadania-poboczne', 'Wspaniałomyślność', 'Z góry: Łuk Łowcy', 504), ('zadania-poboczne', 'Smocza zbroja łuskowa', 'Łuska Czerwonego Smoka: Czerwona smocza zbroja łuskowa, 50 PD', 202),
+    ('handel-nauczyciele', 'Renach', 'złoto przepada', 203),
+    *(('handel-wyposazenie', n, 1, 404) for n in ('Kostka władzy', 'Skóra Trola', 'Jajo Robaka Leb', 'Kły Nietoperzy', 'Larwa Ognistego Robaka')),
 ]
 # one more chest that gives the thing only after the repair
-CHESTS = [('zbrojownia-topory', 'Topór', 33), ('zbrojownia-zbroje', 'Koszula', 33), ('zbrojownia-helmy', 'Żelazny szyszak', 33)]
+CHESTS = [('zbrojownia-topory', 'Topór', 502), ('zbrojownia-zbroje', 'Koszula', 502), ('zbrojownia-helmy', 'Żelazny szyszak', 502)]
 SPELLS = ('Dryad|Chain Lightning|Continuous Orb|Great Dark Orb|Salamander|Spread Dark Orb|Efreet|Fire Wall|Hell Scream|Invisibility|Healing|Undine|Djinni|Electric Field|Judgment|Circle Orb|'
           'Gnome|Melow|Divine Grab|Lore Backdraft|Turn Undead|Pain Resurrection|Sylph').split('|')
 TRIED = 'Z próby przywrócenia ('
@@ -74,8 +74,8 @@ def main():
     for name in SPELLS:
         home = [h for h in schools if f'lang="en">{name}</span></th>' in s[s.index(f'<h3 id="{h}"'):re.compile(r'<h3 id=|</section>').search(s, s.index(f'<h3 id="{h}"') + 5).start()]]
         assert len(home) == 1, (name, home)
-        change(home[0], name, lambda r: re.sub(r'(<th scope="row">.*?</th><td class="n">[^<]*</td><td>.*?)(</td>)', lambda m: m[1] + note(21) + m[2], r, count=1, flags=re.S))
-    words = 'Każda komenda daje jedną sztukę.'; assert s.count(words) == 1; s = s.replace(words, words + note(30))
+        change(home[0], name, lambda r: re.sub(r'(<th scope="row">.*?</th><td class="n">[^<]*</td><td>.*?)(</td>)', lambda m: m[1] + note(102) + m[2], r, count=1, flags=re.S))
+    words = 'Każda komenda daje jedną sztukę.'; assert s.count(words) == 1; s = s.replace(words, words + note(106))
     s, n = re.subn(r'<tr>((?:(?!</tr>).)*' + re.escape(TRIED) + r')łatka 2\.03\)', lambda m: f'<tr class="tried">{m[1]}{link("2.03", "łatka 2.03")})', s, flags=re.S)
     assert n == 3, n
     PAGE.write_text(s, encoding='utf-8')

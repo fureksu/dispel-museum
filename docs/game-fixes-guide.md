@@ -26,11 +26,12 @@ Text is English. Every line break (`\n`) starts a new paragraph.
 
 | Field | Content |
 |---|---|
-| `id` | Number. Never reuse or renumber: `fixes.html#fix-8` is a permanent link. 4, 6, 7 and 11 are retired. Official patches use their version instead, such as `"1.42PL"`, and come first; `"PRV"` (the pentagram fix from RPG.PRV) `"2.03"` (the fan patch) `"1.45PL"` (the community exe, formerly 0; `#fix-0` still opens it) `"1.31KO"`, `"1.40KO"`, `"1.41KO"` and `"1.42KO"` (official Korean patches, each compared with the version before it) follow them |
+| `id` | Number: 100s program, 200s quests and events, 300s maps and places, 400s texts, 500s optional quest and loot changes; inside a hundred, fixes to the same file stand together. A new fix takes the next free number of its hundred. Never reuse or renumber: `fixes.html#fix-103` is a permanent link. The numbers used before 28 December 2026 (1-37) are in `FIX_OLD` in `fixes-data.js`; `#fix-8` still opens 103. Official patches use their version instead, such as `"1.42PL"`, and come first; `"PRV"` (the pentagram fix from RPG.PRV) `"2.03"` (the fan patch) `"1.45PL"` (the community exe, formerly 0; `#fix-0` still opens it) `"1.31KO"`, `"1.40KO"`, `"1.41KO"` and `"1.42KO"` (official Korean patches, each compared with the version before it) follow them |
 | `doc` | Optional. Path of a text file on this site, shown in its own box, such as `docs/documentation1.txt` (Korean 1.42 and Polish 1.44 compared; used by both entries) |
-| `cat` | A category id from `FIX_CATEGORIES`. Empty categories are hidden |
+| `cat` | A category id from `FIX_CATEGORIES`. Empty categories are hidden. Each category must stand together in the file and in number order, because the list draws a heading wherever it changes. `optional` holds changes to quests, loot and chests that are a matter of opinion; they get `optional: true` |
 | `status` | `tested`, `tested144` (seen working in PL 1.44), `partial`, `untested` or `reference` |
-| `optional` | `true` adds the "Optional" badge |
+| `optional` | `true` adds the "Optional" badge; only for category `optional` |
+| `improvement` | `true` adds the "Improvement" badge: a change that is not a repair of a fault |
 | `title`, `summary` | Shown at the top |
 | `warning` | Optional. One short text, or a list of texts, each in a red box above the problem. A text can also be `{ text, link }`: `link` is a button that scrolls to the code of the same entry |
 | `problem`, `cause` | What goes wrong and why; `cause` may be left out |
@@ -65,8 +66,8 @@ Text is English. Every line break (`\n`) starts a new paragraph.
 ## Current state
 
 - 46 public entries: 33 fixes and thirteen reference entries (1.42PL, 1.43PL, 1.44PL, PRV, 2.03, 1.45PL, 1.31KO, 1.40KO, 1.41KO, 1.42KO, 1.01RU, 1.42ES, 1.42TW).
-- No fix has been tested in PL 1.41 itself. Tested in 1.44: 1, 5, 8, 9, 10, 14, 16-20, 22-25, 27, 28, 30, 31, 34-37. Partly: 21, 26, 32, 33 and part 1 of PRV.
-- Changed files are prepared for 12, 19 and 20. The others are proposals.
+- No fix has been tested in PL 1.41 itself. Tested in 1.44: 101, 103, 104, 106, 108, 109, 201, 202, 203, 301, 302, 303, 304, 305, 401, 402, 403, 404, 406, 408, 503, 504, 505. Partly: 102, 407, 409, 502 and part 1 of PRV.
+- Changed files are prepared for 305, 408 and 501. The others are proposals.
 - Files shared by several fixes: the page finds them itself, see Rules.
 
 ## Links from the Blog
