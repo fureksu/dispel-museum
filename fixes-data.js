@@ -470,7 +470,7 @@ window.FIXES = [
   {
     id: 107,
     cat: "program",
-    status: "untested",
+    status: "tested144",
     title: "Turning the volume all the way down makes it the loudest",
     summary: "One step below the lowest value the volume jumps to the maximum.",
     problem: "The keys [ and ] change the music volume, and comma and period the effects. Pressing the \"quieter\" key once more below the last step gives the full volume instead of silence.",
@@ -478,8 +478,8 @@ window.FIXES = [
     fix: "Compare with a sign: ja becomes jg, one byte for the music and one for the effects.",
     code: {"caption": "Dispel.exe PL 1.41: file offset, old byte -> new byte", "text": "01c4a6  77 -> 7f  music\n01c58a  77 -> 7f  effects"},
     files: ["Dispel.exe PL 1.41"],
-    verified: "Read from the disassembly; the code is the same in 1.41 and 1.44.",
-    limits: "The last step was not listened to in the game."
+    verified: "Played in version 1.44: with the key held down the effects go to 0% and stay there. The music uses the same code; its last step was not tried.",
+    limits: "Not run with the 1.41 exe itself."
   },
   {
     id: 108,
@@ -515,13 +515,42 @@ window.FIXES = [
     status: "tested144",
     improvement: true,
     title: "Sextant shows the player's X,Y location",
-    summary: "An option that shows the hero's tile coordinates in the bottom panel.",
+    summary: "With the Sextant in the bag, the bottom panel shows the hero's tile coordinates.",
     problem: "The Sekstans (MiscItem.db record 6) was said to show the player's location, but nothing in the game uses it. It cannot be found either: no shop, chest, monster or script gives it.",
-    fix: "Show \"X: 217   Y: 424\" in the third row of the bottom panel whenever that row is empty. These are the same numbers the TELEPORT command takes. The item is not needed.\nIn our version it is a choice in Settings, off at first. This needs new code in the exe.",
-    code: {"caption":"Outline (new code; the drawing routine takes the address of TextOutA at file offset 0x37c98 in Dispel.exe PL 1.41, as in #109)","text":"draw(row, text):\n    if row 3 and the option is on and text is empty or only spaces:\n        text = \"X: \" + hero tile x + \"   Y: \" + hero tile y\n        x = 282 + (184 - width of text) / 2      ; inside of the panel: 282-465\n    TextOutA(x, text)\n\nhero: tile x and y are two 16-bit numbers, at +0x58 and +0x5a"},
+    fix: "While the Sextant is in the bag, show \"X: 217   Y: 424\" in the third row of the bottom panel whenever that row is empty. These are the same numbers the TELEPORT command takes. This needs new code in the exe.\nThe Sextant is not added to any shop or chest. The command GETITEM(3,6,0) gives one.",
+    code: {"caption":"Outline (new code; the drawing routine takes the address of TextOutA at file offset 0x37c98 in Dispel.exe PL 1.41, as in #109)","text":"draw(row, text):\n    if row 3 and the Sextant is in the bag and text is empty or only spaces:\n        text = \"X: \" + hero tile x + \"   Y: \" + hero tile y\n        x = 282 + (184 - width of text) / 2      ; inside of the panel: 282-465\n    TextOutA(x, text)\n\nhero: tile x and y are two 16-bit numbers, at +0x58 and +0x5a\nbag: 3 pages of 7 x 9 places; the Sextant is kind 3, number 6"},
     files: ["Dispel.exe PL 1.41"],
-    verified: "Seen in version 1.44, in Polish, Korean and Chinese: the numbers match TELEPORT, change as the hero walks, and stay in place under the button names and with the bag open. With the option off the panel is as before.",
+    verified: "Seen in version 1.44, in English and Russian: nothing is shown without the Sextant, and the position appears as soon as it is in the bag. The numbers match TELEPORT and change as the hero walks.",
     limits: "The new code was not built into the 1.41 exe. When something you point at uses the third row, its text is shown instead."
+  },
+  {
+    id: 111,
+    cat: "program",
+    status: "tested144",
+    title: "Class titles are the wrong way round",
+    summary: "At levels 30 and 50 a hero with good morale gets the evil title, and one with bad morale the good title.",
+    problem: "A hero with strong morale gets a new title at level 30 and another at level 50. A good Knight becomes a Dark Knight and then a Dark Lord; an evil one becomes a Paladin and then a Saviour. The other three classes have the same mix-up.\nOnly the title is wrong. Good morale rightly raises holy magic and bad morale dark magic.",
+    cause: "The program keeps good morale as a number above zero and bad morale as one below zero (the character window shows it without the sign, in blue or red). The code that chooses the title takes the good one for numbers below zero. The code for the magic skill, right after it, has the order right. Korean 1.42 has the same fault, so it does not come from the translation.",
+    fix: "Turn round the test in eight places, one byte each: \"jump if zero or more\" becomes \"jump if below zero\".\nA saved game keeps the title as words, so a hero who already has the wrong one keeps it. Our version also corrects it while loading, if morale is 75 or more either way.",
+    code: {"caption":"Dispel.exe PL 1.41: file offset, old byte -> new byte","text":"14c4a  7d -> 7c  level 30, Magician\n14c8f  7d -> 7c  level 30, Archer\n14cc3  7d -> 7c  level 30, Warrior\n14cf6  7d -> 7c  level 30, Knight\n14ea2  7d -> 7c  level 50, Magician\n14ee7  7d -> 7c  level 50, Archer\n14f1b  7d -> 7c  level 50, Warrior\n14f4e  7d -> 7c  level 50, Knight"},
+    files: ["Dispel.exe PL 1.41"],
+    table: [{"caption": "Titles after the fix, by level and morale (the original game has good and bad the other way round)", "open": true, "cols": ["Class", "30, good", "30, bad", "50, good", "50, bad"], "rows": [["Knight (Rycerz)", "Paladin (Paladyn)", "Dark Knight (Mroczny Rycerz)", "Saviour (Zbawca)", "Dark Lord (Mroczny Lord)"], ["Warrior (Wojownik)", "Champion (Czempion)", "Berserker (Furiat)", "Hero (Bohater)", "Slaughterer (Rzeźnik)"], ["Archer (Łucznik)", "Marksman (Strzelec Wyborowy)", "Sniper (Snajper)", "Divine Archer (Boski Łucznik)", "Luna Archer (Księżycowy Łucznik)"], ["Magician (Mag)", "Archmage (Arcymag)", "Necromancer (Nekromanta)", "Guardian (Strażnik)", "Dark Omen (Mroczny Omen)"]]}, {"caption": "What a new title gives", "open": true, "cols": ["Class", "Bonus, the same for good and bad"], "rows": [["Knight", "+20 defence"], ["Warrior", "+20 offence"], ["Archer", "+10 to hit, +10 to dodge"], ["Magician", "+20 magic power"], ["Every class", "Good morale: +1 holy magic. Bad morale: +1 dark magic. Up to 10"]]}, {"caption": "When a title is given", "open": true, "cols": ["", "First title", "Second title"], "rows": [["Level", "30 to 49", "50 to 60"], ["Morale, good or bad", "75 or more", "100"], ["Other condition", "none", "the hero has the first title"], ["Moment", "on gaining a level", "on gaining a level"], ["Bonus points for that level", "none", "none"], ["Afterwards", "given again at every level up to 49 while morale stays at 75 or more: the bonuses are added again, and there are no bonus points", "given once; later levels give 10 bonus points as usual"], ["Morale too low", "the class name stays, the level gives 10 bonus points", "the first title stays, the level gives 10 bonus points"]]}, {"caption": "Experience needed", "cols": ["Level", "Experience in total"], "rows": [["10", "5,454"], ["20", "599,592"], ["25", "6,287,174"], ["30", "65,925,790"], ["35", "691,282,009"], ["37", "1,769,681,942"]]}],
+    verified: "Played in version 1.44 with a Knight: good morale gave Paladin at level 32 and Saviour at level 50, bad morale gave Dark Knight, and an old saved game with the wrong title was corrected. The bonus of the Knight, the magic skills and the missing bonus points were seen as well.",
+    limits: "The other three classes and all bonuses except the Knight's were read from the program, not played. The new values of defence and the like do not show at once. The program adds the class bonus at every level from 30 to 49 with strong morale and keeps the sum in a single byte, so after many levels it could turn into a penalty; not seen. Each level needs 1.6 times the experience of the one before; after level 37 the number no longer fits, and the levels that follow come almost by themselves. These things are left as they were. Not run with the 1.41 exe itself."
+  },
+  {
+    id: 112,
+    cat: "program",
+    status: "tested144",
+    improvement: true,
+    title: "Music and effects have their own volume, and the level is shown",
+    summary: "The volume keys changed the mixer of Windows and said nothing about the level.",
+    problem: "The keys [ and ] are for the music, comma and period for the effects. The game shows no level, so it is hard to tell whether a key did anything.\nThe keys do not change the sound of the game but the CD and wave lines of the Windows mixer. The wave line belongs to every program, and newer Windows has no CD line at all. When the music plays from the hard disk, the effects key lowers it too.",
+    fix: "Keep both levels in the game. The music key changes only the music, the effects key only the effects, and the mixer of Windows is left alone.\nEvery press shows the new level among the messages above the bottom panel, for example \"Music: 94%\". A key held down changes the same line. This needs new code in the exe.",
+    code: {"caption":"Outline (new code; file offsets in Dispel.exe PL 1.44)","text":"1c430  music key      1c514  effects key\n2922c  loudness of an effect: (level - 100) * 30, in hundredths of a decibel\n6d969  shows a message\n\nkey pressed:\n    level = level + or - 2000, from 0 to 65535\n    show name + \": \" + level * 100 / 65535 + \"%\"\neffect played:\n    loudness = (its level - 100) * 30 + 2000 * log10(level / 65535)"},
+    files: ["Dispel.exe PL 1.44"],
+    verified: "Measured in version 1.44: with the music at 0 and the effects at about 30%, the sound is 0.30 times as strong as at 100%; with the effects at 0 the music goes on as before. The messages were seen in six languages, and the levels stay after a new start.",
+    limits: "Films keep their own sound. Not tried in Windows 98 yet."
   },
   {
     id: 201,
