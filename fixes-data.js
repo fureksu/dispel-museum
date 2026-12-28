@@ -512,16 +512,16 @@ window.FIXES = [
   {
     id: 110,
     cat: "program",
-    status: "untested",
+    status: "tested144",
     improvement: true,
     title: "Sextant shows the player's X,Y location",
-    summary: "The Sekstans item would display the hero's tile coordinates.",
-    problem: "The Sekstans (MiscItem.db record 6) was said to show the player's location, but nothing in the game data or code uses it, so carrying it does nothing.",
-    fix: "Proposed, not built yet.\nWhile the Sekstans is in the inventory, draw \"X: <tile>  Y: <tile>\" at the bottom of the text field, white with a one-pixel dark shadow. The text follows the hero and disappears when the item is not carried.\nThis needs new code in the exe: a check of the inventory and a text call, added next to the routine that draws floating texts (0x0046ebea).",
-    code: {"caption":"Outline of the new code (not written for the exe yet)","text":"each frame, after the floating texts are drawn (0x0046ebea):\n  if the hero carries MiscItem record 6 (Sekstans):\n      text = \"X: \" + hero tile x + \"  Y: \" + hero tile y\n      place the text in the middle of the text field, at the bottom\n      draw it one pixel right and down in the dark shadow colour\n      draw it again in white"},
+    summary: "An option that shows the hero's tile coordinates in the bottom panel.",
+    problem: "The Sekstans (MiscItem.db record 6) was said to show the player's location, but nothing in the game uses it. It cannot be found either: no shop, chest, monster or script gives it.",
+    fix: "Show \"X: 217   Y: 424\" in the third row of the bottom panel whenever that row is empty. These are the same numbers the TELEPORT command takes. The item is not needed.\nIn our version it is a choice in Settings, off at first. This needs new code in the exe.",
+    code: {"caption":"Outline (new code; the drawing routine takes the address of TextOutA at file offset 0x37c98 in Dispel.exe PL 1.41, as in #109)","text":"draw(row, text):\n    if row 3 and the option is on and text is empty or only spaces:\n        text = \"X: \" + hero tile x + \"   Y: \" + hero tile y\n        x = 282 + (184 - width of text) / 2      ; inside of the panel: 282-465\n    TextOutA(x, text)\n\nhero: tile x and y are two 16-bit numbers, at +0x58 and +0x5a"},
     files: ["Dispel.exe PL 1.41"],
-    verified: "The exe has about 2,000 unused bytes at the end of its code section (from 0x0047e825), enough for the added code.",
-    limits: "The code has not been written."
+    verified: "Seen in version 1.44, in Polish, Korean and Chinese: the numbers match TELEPORT, change as the hero walks, and stay in place under the button names and with the bag open. With the option off the panel is as before.",
+    limits: "The new code was not built into the 1.41 exe. When something you point at uses the third row, its text is shown instead."
   },
   {
     id: 201,

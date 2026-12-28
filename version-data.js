@@ -102,7 +102,8 @@ window.VERSION_PAGE = [
         { id: 106, pl: "Rzeczy z komendy GETITEM trafiają na wolne miejsca w plecaku, a gra się przy tym nie zamyka. Dotyczy tylko kodów.", en: "Things from the GETITEM command go to free places in the bag, and the game does not close. Cheat command only.", ko: "GETITEM 명령으로 얻은 물건이 가방의 빈칸에 들어가고 게임이 꺼지지 않습니다. 치트 명령에만 해당합니다." },
         { id: 107, pl: "Ściszanie poniżej ostatniego stopnia nie włącza już pełnej głośności.", en: "Turning the volume down below the last step no longer makes it the loudest.", ko: "음량을 가장 낮은 단계보다 더 줄여도 최대 음량으로 바뀌지 않습니다." },
         { id: 108, pl: "Długie powitania w sklepach i karczmach widać w całości: litery trochę się zmniejszają.", en: "Long greetings in shops and inns are shown whole: the letters become a little smaller.", ko: "상점과 여관의 긴 인사말이 끝까지 보입니다. 글자가 조금 작아집니다." },
-        { id: 109, pl: "Nazwy przycisków są na środku dolnego panelu i nie wychodzą poza jego krawędź.", en: "Button names stand in the middle of the bottom panel and stay inside it.", ko: "버튼 이름이 아래쪽 패널 가운데에 나오고 밖으로 넘치지 않습니다." }
+        { id: 109, pl: "Nazwy przycisków są na środku dolnego panelu i nie wychodzą poza jego krawędź.", en: "Button names stand in the middle of the bottom panel and stay inside it.", ko: "버튼 이름이 아래쪽 패널 가운데에 나오고 밖으로 넘치지 않습니다." },
+        { id: 110, pl: "Dolny panel może pokazywać położenie bohatera (X, Y). Do włączenia w Ustawieniach.", en: "The bottom panel can show the hero's position (X, Y). Switched on in Settings.", ko: "아래쪽 패널에 주인공의 위치(X, Y)를 표시할 수 있습니다. 설정에서 켭니다." }
       ] },
       { name: { cat: "events" }, items: [
         { id: "PRV", pl: "Kamień ducha położony na ołtarzu za wcześnie teraz się liczy, więc grę zawsze da się ukończyć. O zakończeniu decyduje trzecia rozmowa z Yassem.", en: "A spirit stone placed on an altar too early now counts, so the game can always be finished. The third talk with Yass decides the ending.", ko: "정령의 돌을 제단에 일찍 놓아도 인정되어 게임을 항상 끝낼 수 있습니다. 결말은 야스와의 세 번째 대화에서 정해집니다." },
@@ -137,7 +138,6 @@ window.VERSION_PAGE = [
       ] },
       { name: { pl: "Nie ma ich w naszej wersji", en: "Not in our version", ko: "우리 버전에 없음" }, items: [
         { id: 105, pl: "Łupy ze skrzyń padające zawsze przed skrzynię. Tylko pomysł; najgorsze miejsca naprawiają #303 i #304.", en: "Chest drops always landing in front of the chest. Only an idea; #303 and #304 repair the worst places.", ko: "상자에서 나온 물건이 항상 상자 앞에 떨어지게 하기. 제안일 뿐이며, 가장 심한 곳은 #303과 #304에서 고쳤습니다." },
-        { id: 110, pl: "Sekstans pokazujący współrzędne bohatera. Pomysł na nową funkcję, a nie naprawa błędu.", en: "A sextant that shows the hero's coordinates. An idea for a new feature, not a repair.", ko: "주인공의 좌표를 보여 주는 육분의. 오류 수정이 아니라 새 기능 제안입니다." },
         { id: 204, pl: "82 wpisy o nauczycielach i cenach, które są w plikach gry, ale nie trafiają do dziennika.", en: "82 entries about teachers and prices that are in the game files but never reach the journal.", ko: "게임 파일에는 있지만 일지에 나오지 않는 기술 교사와 가격 정보 82개." },
         { id: 501, pl: "Wypełnienie 107 pustych skrzyń i dodatkowe przedmioty w lochach. To zmienia grę, a nie ją naprawia; same naprawy skrzyń są w #502.", en: "Filling 107 empty chests and adding items in dungeons. This changes the game rather than repairs it; the repairs of chests are in #502.", ko: "빈 상자 107개를 채우고 던젼에 아이템을 추가하기. 수정이 아니라 게임을 바꾸는 일입니다. 상자 수정은 #502에 있습니다." }
       ] }
