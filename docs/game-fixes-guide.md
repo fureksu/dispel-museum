@@ -16,6 +16,7 @@ How `fixes.html` works and how to add or change an entry.
 | `fixes-data.js` | Categories, statuses and all public entries |
 | `fixes.js` | Draws the page; interface texts in PL, EN and KO |
 | `style.css` | Styles, all starting with `.fix-` or `.st-` |
+| `version-data.js` | Second tab, "Our version" (`fixes.html#version`): how our version was made, sources, included fixes. All texts in PL, EN and KO. List a fix there only when it is really in our version |
 | `fixes-local.js` | Entries on hold; git-ignored, may be missing |
 
 After a change, bump the matching `?v=N` in `fixes.html`.

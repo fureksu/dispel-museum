@@ -1,13 +1,16 @@
 (function () {
   var UI = {
-    pl: { shared: 'Uwaga: te same pliki zmieniają też inne poprawki. Połącz zmiany, nie podmieniaj całego pliku.', title: 'Poprawki gry', all: 'Wszystkie', library: 'BIBLIOTEKA POPRAWEK', problem: 'Problem', spoiler: 'Spojler: gdzie znaleźć', cause: 'Przyczyna', fix: 'Poprawka', install: 'Instalacja', code: 'Wyjaśnienie kodu', files: 'Pliki', verified: 'Weryfikacja', limits: 'Ograniczenia', credit: 'Autorzy', optional: 'Opcjonalna', improvement: 'Usprawnienie', none: 'Brak fragmentu kodu dla tej poprawki.', crumb: 'POPRAWKI', count: function (n) { return n + ' poprawek'; }, note: 'Dotyczy wersji Dispel.exe PL 1.41. Treść poprawek jest po angielsku. Pliki nie są tu udostępniane.', empty: 'Wybierz poprawkę z listy.' },
-    en: { shared: 'Warning: other fixes change the same files. Merge the changes, do not replace the whole file.', title: 'Game fixes', all: 'All', library: 'FIX LIBRARY', problem: 'The problem', spoiler: 'Spoiler: where to find it', cause: 'Cause', fix: 'The fix', install: 'Installation', code: 'Code explanation', files: 'Files', verified: 'Verification', limits: 'Limitations', credit: 'Credit', optional: 'Optional', improvement: 'Improvement', none: 'No code excerpt for this fix.', crumb: 'GAME FIXES', count: function (n) { return n + ' fixes'; }, note: 'Applies to Dispel.exe PL 1.41. Files are not hosted here.', empty: 'Select a fix from the list.' },
-    ko: { shared: '주의: 다른 수정도 같은 파일을 변경합니다. 파일 전체를 교체하지 말고 변경 내용을 합치세요.', title: '게임 수정', all: '전체', library: '수정 라이브러리', problem: '문제', spoiler: '스포일러: 찾는 곳', cause: '원인', fix: '수정', install: '설치', code: '코드 설명', files: '파일', verified: '검증', limits: '제한 사항', credit: '크레딧', optional: '선택 사항', improvement: '개선', none: '이 수정에는 코드 발췌가 없습니다.', crumb: '게임 수정', count: function (n) { return '수정 ' + n + '건'; }, note: 'Dispel.exe PL 1.41 기준입니다. 수정 내용은 영어로 제공되며, 파일은 여기에서 배포하지 않습니다.', empty: '목록에서 수정을 선택하세요.' }
+    pl: { shared: 'Uwaga: te same pliki zmieniają też inne poprawki. Połącz zmiany, nie podmieniaj całego pliku.', title: 'Poprawki gry', tabs: ['Poprawki', 'Nasza wersja'], all: 'Wszystkie', library: 'BIBLIOTEKA POPRAWEK', problem: 'Problem', spoiler: 'Spojler: gdzie znaleźć', cause: 'Przyczyna', fix: 'Poprawka', install: 'Instalacja', code: 'Wyjaśnienie kodu', files: 'Pliki', verified: 'Weryfikacja', limits: 'Ograniczenia', credit: 'Autorzy', optional: 'Opcjonalna', improvement: 'Usprawnienie', none: 'Brak fragmentu kodu dla tej poprawki.', crumb: 'POPRAWKI', count: function (n) { return n + ' poprawek'; }, note: 'Dotyczy wersji Dispel.exe PL 1.41. Treść poprawek jest po angielsku. Pliki nie są tu udostępniane.', empty: 'Wybierz poprawkę z listy.' },
+    en: { shared: 'Warning: other fixes change the same files. Merge the changes, do not replace the whole file.', title: 'Game fixes', tabs: ['Fixes', 'Our version'], all: 'All', library: 'FIX LIBRARY', problem: 'The problem', spoiler: 'Spoiler: where to find it', cause: 'Cause', fix: 'The fix', install: 'Installation', code: 'Code explanation', files: 'Files', verified: 'Verification', limits: 'Limitations', credit: 'Credit', optional: 'Optional', improvement: 'Improvement', none: 'No code excerpt for this fix.', crumb: 'GAME FIXES', count: function (n) { return n + ' fixes'; }, note: 'Applies to Dispel.exe PL 1.41. Files are not hosted here.', empty: 'Select a fix from the list.' },
+    ko: { shared: '주의: 다른 수정도 같은 파일을 변경합니다. 파일 전체를 교체하지 말고 변경 내용을 합치세요.', title: '게임 수정', tabs: ['수정 목록', '우리 버전'], all: '전체', library: '수정 라이브러리', problem: '문제', spoiler: '스포일러: 찾는 곳', cause: '원인', fix: '수정', install: '설치', code: '코드 설명', files: '파일', verified: '검증', limits: '제한 사항', credit: '크레딧', optional: '선택 사항', improvement: '개선', none: '이 수정에는 코드 발췌가 없습니다.', crumb: '게임 수정', count: function (n) { return '수정 ' + n + '건'; }, note: 'Dispel.exe PL 1.41 기준입니다. 수정 내용은 영어로 제공되며, 파일은 여기에서 배포하지 않습니다.', empty: '목록에서 수정을 선택하세요.' }
   };
   var root = document.getElementById('fixes-app');
   if (!root || !window.FIXES) return;
   var cat = 'all';
   var cur = null;
+  var view = location.hash === '#version' && window.VERSION_PAGE ? 'version' : 'fixes';
+  var tabs = el('div', 'fix-tabs');
+  if (window.VERSION_PAGE) root.parentNode.insertBefore(tabs, root);
 
   function lang() { var l = document.documentElement.lang; return UI[l] ? l : 'en'; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -60,9 +63,42 @@
   function find(id) { return window.FIXES.filter(function (f) { return f.id === id; })[0]; }
   function badge(f, L) { var b = el('span', 'fix-status st-' + f.status, window.FIX_STATUS[f.status][L]); return b; }
 
+  // The two tabs above the page; plain links, so each view has its own address
+  function drawTabs(t) {
+    tabs.textContent = '';
+    [['fixes', '#fix-' + cur], ['version', '#version']].forEach(function (x, i) { var a = el('a', 'fix-tab', t.tabs[i]); a.href = x[1]; if (view === x[0]) a.setAttribute('aria-current', 'page'); tabs.appendChild(a); });
+  }
+  // Text with links: #102, #PRV, #1.42PL and [text](address)
+  function rich(parent, text) {
+    text.split(/(\[[^\]]+\]\([^)]+\)|#(?:PRV|\d+\.\d+[A-Z]{0,2}|\d+))/).forEach(function (p) {
+      var m = /^\[(.+)\]\((.+)\)$/.exec(p), f = /^#(.+)$/.exec(p), a;
+      if (m) { a = el('a', null, m[1]); a.href = m[2]; }
+      else if (f && find(/^\d+$/.test(f[1]) ? +f[1] : f[1])) { a = el('a', null, p); a.href = '#fix-' + f[1]; a.title = find(/^\d+$/.test(f[1]) ? +f[1] : f[1]).title; }
+      parent.appendChild(a || document.createTextNode(p));
+    });
+    return parent;
+  }
+  function renderVersion(L, t) {
+    var main = el('div', 'fix-main fix-version'); main.tabIndex = 0;
+    function say(x) { return x.all || (x.cat ? window.FIX_CATEGORIES.filter(function (c) { return c.id === x.cat; })[0][L] : x[L]); }
+    window.VERSION_PAGE.forEach(function (b, i) {
+      if (b.title) main.appendChild(el(i ? 'h3' : 'h2', null, b.title[L]));
+      if (b.kind === 'text') b.text[L].split('\n').forEach(function (x) { main.appendChild(rich(el('p'), x)); });
+      if (b.kind === 'steps' || b.kind === 'list') { var l = el(b.kind === 'steps' ? 'ol' : 'ul'); (b.steps || b.items).forEach(function (x) { var li = el('li'), m = b.kind === 'steps' && /^([^.]+\.) (.*)$/.exec(x[L]); if (m) { li.appendChild(el('strong', null, m[1])); li.appendChild(document.createTextNode(' ')); } rich(li, m ? m[2] : x[L]); l.appendChild(li); }); main.appendChild(l); }
+      if (b.kind === 'image') { var fig = el('figure'), im = el('img'); im.src = b.src; im.width = b.width; im.height = b.height; im.alt = b.caption[L]; fig.appendChild(im); fig.appendChild(el('figcaption', null, b.caption[L])); main.appendChild(fig); }
+      if (b.kind === 'table') { var w = el('div', 'fix-table'), tb = el('table'), hr = el('tr'), hd = el('thead'), bd = el('tbody'); b.cols.forEach(function (c) { var th = el('th', null, c[L]); th.scope = 'col'; hr.appendChild(th); }); hd.appendChild(hr); tb.appendChild(hd); b.rows.forEach(function (r) { var tr = el('tr'), h = el('th', null, say(r[0])); h.scope = 'row'; tr.appendChild(h); tr.appendChild(rich(el('td'), say(r[1]))); bd.appendChild(tr); }); tb.appendChild(bd); w.appendChild(tb); main.appendChild(w); }
+    });
+    root.appendChild(main);
+    var sb = document.getElementById('fixes-status'); if (sb) sb.textContent = t.tabs[1];
+    document.title = t.tabs[1] + ' - Dispel Archive';
+  }
+
   function render() {
     var L = lang(), t = UI[L];
     root.textContent = '';
+    root.classList.toggle('fixes-one', view === 'version');
+    if (window.VERSION_PAGE) drawTabs(t);
+    if (view === 'version') { renderVersion(L, t); return; }
     var side = el('nav', 'fix-side'); side.setAttribute('aria-label', t.library);
     side.appendChild(el('strong', 'fix-side-title', t.library));
     var box = el('details', 'fix-catbox'), label = el('summary', 'fix-cat-current');
@@ -132,7 +168,7 @@
   }
   function visible() { return window.FIXES.filter(function (f) { return cat === 'all' || f.cat === cat; }); }
 
-  window.addEventListener('hashchange', function () { var id = fromHash(); if (id != null && find(id)) { cur = id; cat = 'all'; render(); var m = root.querySelector('.fix-main'); if (m) m.scrollTop = 0; } });
+  window.addEventListener('hashchange', function () { if (location.hash === '#version' && window.VERSION_PAGE) { view = 'version'; render(); return; } var id = fromHash(); if (id != null && find(id)) { view = 'fixes'; cur = id; cat = 'all'; render(); var m = root.querySelector('.fix-main'); if (m) m.scrollTop = 0; } });
   cur = fromHash(); if (cur == null || !find(cur)) cur = window.FIXES[0].id;
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   render();
