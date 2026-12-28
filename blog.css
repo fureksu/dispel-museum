@@ -208,3 +208,6 @@ html.blog-dark .look-grip:hover::after,html.blog-dark .look-grip:focus-visible::
 html.blog-dark.blog-page,html.blog-dark.blog-page body.desktop{background:#0b0c0e!important}
 html.blog-dark.blog-page .news-page .notepad{background:#14161a}
 html.blog-dark.blog-page .notepad-status,html.blog-dark.blog-page .notepad-status *{background:none;color:#b0ada5;border-color:#5a5e66}
+.fix-ref a{white-space:nowrap}
+.arm tr.tried th,.arm tr.tried td{color:#6b6b6b}.arm tr.tried .pic img{filter:grayscale(1);opacity:.55}
+html.blog-dark .arm tr.tried th,html.blog-dark .arm tr.tried td{color:#9a978f}

@@ -30,7 +30,7 @@ GOODS = [(19, 'Ryba Pirapi'), (20, 'Szlamowy Rum'), (54, 'Lecznicze błoto'), (6
 EVENTS = range(1251, 1594)
 STATS = ['PZ', 'PM', 'SIŁ', 'ZW', 'MM', 'TF', 'UN', 'TRF', 'ATK', 'OBR', 'PGM']   # EditItem.db bonuses from byte 240, labels as in Zbrojownia
 HEAL = {4: 'Leczy zatrucie', 5: 'Leczy paraliż', 6: 'Leczy polimorfię'}
-EDIT = {11: 'Broń odbiera PM', 12: 'Broń podpala', 14: 'Potrzebny do każdego ulepszenia'}
+EDIT = {11: 'Broń odbiera PZ', 12: 'Broń podpala', 14: 'Potrzebny do każdego ulepszenia'}
 SKIP = {(4, 0)}   # "monety" in the Varagel magic shop: a leftover item with no use
 
 
@@ -136,7 +136,7 @@ def main():
     for skill, name, _ in SKILLS:
         teachers += f'<tbody><tr><th class="group" colspan="5" scope="rowgroup">{name}</th></tr>\n'
         for region, who, at, price, gain, master in sorted(teach[skill], key=lambda t: (t[5], t[0], t[3])):
-            teachers += row(e(who) + (' (mistrz)' if master else ''), e(arm.outside(region, *at)), f'+{gain}' if gain else 'Nic: <a href="fixes.html#fix-22">błąd gry</a>, złoto przepada', price, f'{price / gain:.0f}' if gain else '-')
+            teachers += row(e(who) + (' (mistrz)' if master else ''), e(arm.outside(region, *at)), f'+{gain}' if gain else 'Nic: błąd gry, złoto przepada', price, f'{price / gain:.0f}' if gain else '-')
             if '-v' in sys.argv: print(name, who, arm.outside(region, *at), price, gain, master)
         teachers += '</tbody>\n'
     haggle = '<tbody>\n' + ''.join(row(a, f'{b}%') for a, b in HAGGLE) + '</tbody>\n'

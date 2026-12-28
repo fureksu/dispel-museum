@@ -8,6 +8,7 @@ Left out because nothing in the game gives them: młotek rzemieślnika, Hebanowy
 list Pelena, klucz Pelena, lina.
 """
 TRADE = 'Kupcy: '
+TRIED = 'Z próby przywrócenia (łatka 2.03)'   # nothing starts the conversation that gives it; the fan patch does. fix-links.py greys these rows out
 ITEMS = [
     ('Główny wątek', [
         ([2], 'List wuja', 'Lehem (Aesh), na początku gry', 'Wejście do zamku w Jaken'),
@@ -28,7 +29,7 @@ ITEMS = [
         ([17], 'Bransoleta kupca', 'Wojownik-bandyta, na zach. od Lehem', 'Hakam, na płd. od Jaken: 400 szt. złota|albo Mallatt, na płd. od Jaken: 800 szt. złota'),
         ([4], 'Klucz bandytów', 'Yachz, Komae', 'Drzwi - {2}'),
         ([18], 'Najlepsza podkowa', 'Skim, na płn.-zach. od Varagel, za rybę Pirapi', 'Raodin, na płd.-zach. od Komae: 400 szt. złota'),
-        ([21], 'Klucz do domu seniora', 'Sharatt, Komae, za Szlamowy Rum', 'Dom Starszego, na płn. od Komae'),
+        ([21], 'Klucz do domu seniora', 'Niedostępne w grze', 'Dom Starszego, na płn. od Komae'),
         ([6], 'Orchidea Bogów', 'Farma Bogów, na płn. od Jeya', 'Shuwel, na płn. od Jeya: 500 szt. złota|albo Dakan, na płn. od Jeya: 1000 szt. złota i fałszywa orchidea'),
         ([26], 'Fałszywa orchidea', 'Dakan, na płn. od Jeya, za Orchideę Bogów', 'Shuwel, na płn. od Jeya'),
         ([23], 'Ziemski medal', 'Skrzynia - {5}', 'Schody Ziemi, Yam, na płd.-zach. od Tamu: czary Stąpnięcie Gnoma i Smutek Dryada'),
@@ -38,7 +39,7 @@ ITEMS = [
         ([29], 'Klejnot Światła 3', 'Skrzynia - {10}', 'Stain, Watykan'),
         ([30], 'Klejnot Światła 4', 'Skrzynia - {2}', 'Stain, Watykan'),
         ([31], 'Klejnot Światła 5', 'Skrzynia - {19}', 'Stain, Watykan'),
-        ([35], 'List żołnierza', 'Żołnierz z południowej straży', 'Jego brat Olbunss, Sima (Yam)'),
+        ([35], 'List żołnierza', 'Niedostępne w grze. ' + TRIED, 'Jego brat Olbunss, Sima (Yam)'),
         ([36], 'Wilczy Kieł', 'Skrzynia - {11}', 'Nicolss, północny obóz straży: Kościana tarcza'),
         ([38], 'Maska Maim', 'Skrzynia - {12}', 'Mantis, Wodna Wyspa: czary Łza Melowa i Obietnica Undina'),
     ]),
@@ -60,8 +61,8 @@ ITEMS = [
         ([55], 'Pochodzenie duchów', 'Źródło ducha, przy wejściu do Lochu Wilka', 'Ożywiony ogień, na wsch. od Lawy: czary Szpon Salamandra i Wściekłość Efreeta'),
     ]),
     ('Zadania w Yam', [
-        ([49, 51], 'Barwiąca pigułka i list krawca', 'Dupan, Yale', 'Gagab, Shereg, na płd.-zach. od Kokav: magiczna barwiona pigułka'),
-        ([50], 'Magiczna barwiona pigułka', 'Gagab, Shereg, na płd.-zach. od Kokav', 'Dupan, Yale'),
+        ([49, 51], 'Barwiąca pigułka i list krawca', 'Niedostępne w grze. ' + TRIED, 'Gagab, Shereg, na płd.-zach. od Kokav: magiczna barwiona pigułka'),
+        ([50], 'Magiczna barwiona pigułka', 'Niedostępne w grze. ' + TRIED, 'Dupan, Yale'),
         ([57], 'Kostka Diabła', 'Skrzynia, na płn. od Kohale', 'Nupec, na płd.-wsch. od Yale: 600 szt. złota'),
         ([58], 'Kurze pióro', 'Kojec, na płn.-zach. od Yale', 'Kalito, na płd.-wsch. od Yale: 10 Mikstur Leb'),
         ([59], 'Herb rycerski', 'Skrzynia, na zach. od Harl', 'Persin, Kohale: 500 szt. złota'),

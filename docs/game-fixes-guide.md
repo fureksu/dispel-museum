@@ -35,6 +35,7 @@ Text is English. Every line break (`\n`) starts a new paragraph.
 | `warning` | Optional. One short text, or a list of texts, each in a red box above the problem. A text can also be `{ text, link }`: `link` is a button that scrolls to the code of the same entry |
 | `problem`, `cause` | What goes wrong and why; `cause` may be left out |
 | `fix` | What to change. Start with "Proposed, not built yet." until changed files exist |
+| `spoiler` | Optional. Where to find an item, one line each. Hidden until the reader opens it; keep places out of the other texts, and let the Blog link here |
 | `code` | `{ caption, text }`: excerpt, old and new lines, or byte changes. Every fix has one. For a table of many changes show one example. When exe code is not written yet, give a short outline and say so in the caption |
 | `files` | Game files to change, with their folder |
 | `table` | `{ caption, cols, rows, open }`, or a list of them: long lists under Files, collapsed unless `open` is true |
@@ -63,7 +64,12 @@ Text is English. Every line break (`\n`) starts a new paragraph.
 
 ## Current state
 
-- 41 public entries: 28 fixes and thirteen reference entries (1.42PL, 1.43PL, 1.44PL, PRV, 2.03, 1.45PL, 1.31KO, 1.40KO, 1.41KO, 1.42KO, 1.01RU, 1.42ES, 1.42TW).
-- No fix has been tested in PL 1.41 itself. Tested in 1.44: 1, 5, 8, 9, 10, 14, 16-20, 22-25, 27, 28, 30, 31. Partly: 21, 26, 32 and part 1 of PRV.
+- 45 public entries: 32 fixes and thirteen reference entries (1.42PL, 1.43PL, 1.44PL, PRV, 2.03, 1.45PL, 1.31KO, 1.40KO, 1.41KO, 1.42KO, 1.01RU, 1.42ES, 1.42TW).
+- No fix has been tested in PL 1.41 itself. Tested in 1.44: 1, 5, 8, 9, 10, 14, 16-20, 22-25, 27, 28, 30, 31, 34, 35. Partly: 21, 26, 32, 33 and part 1 of PRV.
 - Changed files are prepared for 12, 19 and 20. The others are proposals.
 - Files shared by several fixes: the page finds them itself, see Rules.
+
+## Links from the Blog
+
+- `scripts/fix-links.py` adds the "(poprawka #N)" links to `blog.html` and greys out the quest items known only from the fan patch 2.03. Run it after any other script that writes the Blog; the list of rows is at its top.
+- The Blog keeps describing the original game: a link never says where the restored thing is. That goes into `spoiler`.

@@ -547,3 +547,4 @@ html[data-theme=xp] .fget{background:linear-gradient(#fff,#ecebe5 80%,#d6d0c5);b
 }
 .fix-warning-link{display:inline;padding:0;border:0;background:none;box-shadow:none;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;min-height:0;min-width:0}
 .fix-steps{margin:4px 0 0;padding-left:24px;line-height:1.5}.fix-steps li{margin:4px 0;overflow-wrap:anywhere}
+.fix-spoiler{padding:4px 12px}.fix-spoiler[open]{padding-bottom:8px}

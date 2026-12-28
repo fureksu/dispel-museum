@@ -23,7 +23,7 @@
     [`we? (${place})${END}`, m => [`in ${D.places[m[1]][0]}`, D.places[m[1]][1]]],
     [`(?:${one([...Object.keys(D.words), ...Object.keys(D.dungeons)])})(?![\\p{L}])`, m => D.words[m[0]] ?? D.dungeons[m[0]]],
     [`(?:${names})${END}`, m => find(m[0])],
-    ['[\\w/*-]+\\.(?:ref|scr|db|DB|ini|dlg|pgp|exe|spr)(?!\\w)|\\d+|[\\s.,:;()+×%→↔·/–-]|[A-DXZαΩ](?![\\p{L}])', m => [m[0], m[0]]],
+    ['[\\w/*-]+\\.(?:ref|scr|db|DB|ini|dlg|pgp|exe|spr)(?!\\w)|\\d+|[\\s.,:;()#+×%→↔·/–-]|[A-DXZαΩ](?![\\p{L}])', m => [m[0], m[0]]],
   ].map(([source, make]) => [new RegExp(source, 'uy'), make]);
   function whole(text) {
     let at = 0; const out = ['', ''];
