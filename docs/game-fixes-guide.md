@@ -16,7 +16,7 @@ How `fixes.html` works and how to add or change an entry.
 | `fixes-data.js` | Categories, statuses and all public entries |
 | `fixes.js` | Draws the page; interface texts in PL, EN and KO |
 | `style.css` | Styles, all starting with `.fix-` or `.st-` |
-| `version-data.js` | Second tab, "Our version" (`fixes.html#version`): how our version was made, sources, included fixes. All texts in PL, EN and KO. List a fix there only when it is really in our version |
+| `version-data.js` | Second tab, "Our version" (`fixes.html#version`): how our version was made, sources, included fixes. All texts in PL, EN and KO. List a fix there only when it is really in our version. The block `kind: "fixes"` holds one closed box for each group; every number needs a one-line explanation in the three languages, without the place of a thing. A new fix goes there too, either in its group or in "Not in our version" |
 | `fixes-local.js` | Entries on hold; git-ignored, may be missing |
 
 After a change, bump the matching `?v=N` in `fixes.html`.
@@ -66,8 +66,8 @@ Text is English. Every line break (`\n`) starts a new paragraph.
 
 ## Current state
 
-- 46 public entries: 33 fixes and thirteen reference entries (1.42PL, 1.43PL, 1.44PL, PRV, 2.03, 1.45PL, 1.31KO, 1.40KO, 1.41KO, 1.42KO, 1.01RU, 1.42ES, 1.42TW).
-- No fix has been tested in PL 1.41 itself. Tested in 1.44: 101, 103, 104, 106, 108, 109, 201, 202, 203, 301, 302, 303, 304, 305, 401, 402, 403, 404, 406, 408, 503, 504, 505. Partly: 102, 407, 409, 502 and part 1 of PRV.
+- 47 public entries: 34 fixes and thirteen reference entries (1.42PL, 1.43PL, 1.44PL, PRV, 2.03, 1.45PL, 1.31KO, 1.40KO, 1.41KO, 1.42KO, 1.01RU, 1.42ES, 1.42TW).
+- No fix has been tested in PL 1.41 itself. Tested in 1.44: 101, 103, 104, 106, 108, 109, 201, 202, 203, 301, 302, 303, 304, 305, 306, 401, 402, 403, 404, 406, 408, 503, 504, 505. Partly: 102, 407, 409, 502 and part 1 of PRV.
 - Changed files are prepared for 305, 408 and 501. The others are proposals.
 - Files shared by several fixes: the page finds them itself, see Rules.
 

@@ -557,6 +557,9 @@ html[data-theme=xp] .fget{background:linear-gradient(#fff,#ecebe5 80%,#d6d0c5);b
 .fix-version h3{font-size:15px;margin:22px 0 6px}
 .fix-version li{margin:6px 0}.fix-version figure{margin:16px 0}
 .fix-version img{max-width:100%;height:auto;display:block}.fix-version figcaption{font-size:12px;color:#444;margin-top:4px}
+.fix-included{border:1px solid #aaa;margin:6px 0}.fix-version .fix-included summary{padding:8px 10px;background:#e5e5e5}
+.fix-included-numbers{font-weight:normal;color:#444;margin-left:10px}.fix-included[open] .fix-included-numbers{display:none}
+.fix-included ul{margin:6px 0;padding:0 12px 0 28px}
 .fix-version .fix-table{max-height:none}.fix-version tbody th{position:static;background:none;width:150px;white-space:normal}
 .fix-group{padding:10px 8px 4px;font-weight:bold;font-size:12px;border-top:1px solid #999;margin-top:8px}
 .fix-group:first-child{border-top:0;margin-top:0}

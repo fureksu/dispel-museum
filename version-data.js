@@ -86,16 +86,57 @@ window.VERSION_PAGE = [
       [{ pl: "rexus", en: "rexus", ko: "rexus" },
        { pl: "Znalazł błąd, przez który 23 czary działały tylko w jednym miejscu. Teraz działają we wszystkich językach (#102).", en: "Found the fault that made 23 spells hit only one spot. They now work in every language (#102).", ko: "마법 23개가 한 지점에만 적용되던 오류를 찾았습니다. 이제 모든 언어에서 제대로 작동합니다(#102)." }]
     ] },
-  { kind: "table",
+  { kind: "fixes",
     title: { pl: "Poprawki z listy, które są w naszej wersji", en: "Fixes from the list that are in our version", ko: "우리 버전에 들어 있는 수정" },
-    cols: [{ pl: "Grupa", en: "Group", ko: "분류" }, { pl: "Numery", en: "Numbers", ko: "번호" }],
-    rows: [
-      [{ cat: "program" }, { all: "#101, #102, #103, #104, #106, #107, #108, #109" }],
-      [{ cat: "events" }, { all: "#201, #202, #203, #PRV" }],
-      [{ cat: "maps" }, { all: "#301, #302, #303, #304, #305" }],
-      [{ cat: "texts" }, { all: "#401, #402, #403, #404, #405, #406, #407, #408, #409" }],
-      [{ cat: "optional" }, { all: "#502, #503, #504, #505" }],
-      [{ pl: "Nie ma ich w naszej wersji", en: "Not in our version", ko: "우리 버전에 없음" }, { all: "#105, #110, #204, #501" }]
+    text: { pl: "Rozwiń grupę, aby zobaczyć, co daje każda poprawka. Numer prowadzi do pełnego opisu.", en: "Open a group to see what each fix does. The number leads to the full description.", ko: "분류를 펼치면 각 수정의 내용이 나옵니다. 번호를 누르면 자세한 설명으로 이동합니다." },
+    groups: [
+      { name: { cat: "program" }, items: [
+        { id: 101, pl: "Gra nie zamyka się, gdy przy wejściu na inny poziom wskaźnik myszy stoi na skrzyni.", en: "The game no longer closes when you enter another level with the pointer on a chest.", ko: "마우스 포인터를 상자 위에 둔 채 다른 층으로 들어가도 게임이 꺼지지 않습니다." },
+        { id: 102, pl: "23 czary znów działają w pełni: obejmują cały obszar, wystrzeliwują wszystkie pociski albo przywołują stwora.", en: "23 spells work fully again: they cover their area, fire all their shots or call their creature.", ko: "마법 23개가 다시 제대로 작동합니다. 범위 전체에 적용되거나, 모든 탄을 쏘거나, 소환수를 부릅니다." },
+        { id: 103, pl: "Za sprzedany czar dostajesz pokazaną cenę. Wcześniej cena mogła pochodzić od innego przedmiotu.", en: "Selling a spell pays the price shown. Before, the price could come from another item.", ko: "마법을 팔면 표시된 가격을 받습니다. 전에는 다른 물건의 가격이 적용될 수 있었습니다." },
+        { id: 104, pl: "Skrzynia z monetami i przedmiotem daje jedno i drugie. Wcześniej przedmiot wypadał dwa razy, a monety znikały.", en: "A chest with coins and an item gives both. Before, the item dropped twice and the coins were lost.", ko: "동전과 물건이 함께 든 상자에서 둘 다 나옵니다. 전에는 물건이 두 번 나오고 동전은 사라졌습니다." },
+        { id: 106, pl: "Rzeczy z komendy GETITEM trafiają na wolne miejsca w plecaku, a gra się przy tym nie zamyka. Dotyczy tylko kodów.", en: "Things from the GETITEM command go to free places in the bag, and the game does not close. Cheat command only.", ko: "GETITEM 명령으로 얻은 물건이 가방의 빈칸에 들어가고 게임이 꺼지지 않습니다. 치트 명령에만 해당합니다." },
+        { id: 107, pl: "Ściszanie poniżej ostatniego stopnia nie włącza już pełnej głośności.", en: "Turning the volume down below the last step no longer makes it the loudest.", ko: "음량을 가장 낮은 단계보다 더 줄여도 최대 음량으로 바뀌지 않습니다." },
+        { id: 108, pl: "Długie powitania w sklepach i karczmach widać w całości: litery trochę się zmniejszają.", en: "Long greetings in shops and inns are shown whole: the letters become a little smaller.", ko: "상점과 여관의 긴 인사말이 끝까지 보입니다. 글자가 조금 작아집니다." },
+        { id: 109, pl: "Nazwy przycisków są na środku dolnego panelu i nie wychodzą poza jego krawędź.", en: "Button names stand in the middle of the bottom panel and stay inside it.", ko: "버튼 이름이 아래쪽 패널 가운데에 나오고 밖으로 넘치지 않습니다." }
+      ] },
+      { name: { cat: "events" }, items: [
+        { id: "PRV", pl: "Kamień ducha położony na ołtarzu za wcześnie teraz się liczy, więc grę zawsze da się ukończyć. O zakończeniu decyduje trzecia rozmowa z Yassem.", en: "A spirit stone placed on an altar too early now counts, so the game can always be finished. The third talk with Yass decides the ending.", ko: "정령의 돌을 제단에 일찍 놓아도 인정되어 게임을 항상 끝낼 수 있습니다. 결말은 야스와의 세 번째 대화에서 정해집니다." },
+        { id: 201, pl: "Bohater Światła: kapłan zabiera pięć klejnotów, a skrzynia z pierwszym otwiera się bez wytrycha. Od nas: do zbroi dodaje Święty hełm.", en: "Hero of Light: the priest takes the five gems, and the chest with the first one opens without a lockpick. Our addition: he gives the Holy Helmet with the armour.", ko: "빛의 보석 다섯 개: 사제가 보석을 가져가고, 첫 번째 보석이 든 상자는 자물쇠 도구 없이 열립니다. 추가한 점: 갑옷과 함께 신성한 투구도 줍니다." },
+        { id: 202, pl: "Bubun po białej zbroi prosi o czerwoną łuskę i robi czerwoną smoczą zbroję.", en: "After the white armour Bubun asks for the red scale and makes the red dragon armour.", ko: "버분이 흰 갑옷 다음에 붉은 비늘을 부탁하고 레드 드래곤 갑옷을 만들어 줍니다." },
+        { id: 203, pl: "Renach naprawdę uczy percepcji za swoje 250 sztuk złota.", en: "Renach really teaches Perception for his 250 gold.", ko: "레나츠가 250골드를 받고 실제로 퍼셉션 기술을 가르칩니다." }
+      ] },
+      { name: { cat: "maps" }, items: [
+        { id: 301, pl: "W Dworze Papieża gra właściwa muzyka, a nie muzyka z otwartego terenu.", en: "The right music plays in the Papal Court, not the overworld music.", ko: "교황청에서 야외 음악이 아닌 맞는 음악이 나옵니다." },
+        { id: 302, pl: "Po wyjściu z lochu do Yam gra muzyka Yam.", en: "The Yam music plays when you leave a dungeon into Yam.", ko: "던젼에서 얌으로 나오면 얌의 음악이 나옵니다." },
+        { id: 303, pl: "Skrzynia Mhudina stoi o jedno pole dalej, więc widać plecak, który z niej wypada.", en: "Mhudin's chest stands one tile away, so the backpack that drops from it can be seen.", ko: "뮤딘의 상자를 한 칸 옮겨 떨어지는 배낭이 보입니다." },
+        { id: 304, pl: "Skrzynia w Lochu Minotaura nie tkwi już w skale i można ją otworzyć.", en: "The chest in the Minotaur's Cave is no longer inside the rock and can be opened.", ko: "미노타우루스의 던젼에서 바위 속에 있던 상자를 이제 열 수 있습니다." },
+        { id: 305, pl: "Szyldy sklepu z bronią i sklepu z wyposażeniem w Yam stoją przy swoich sklepach.", en: "The signs of the weapon and equipment shops in Yam stand at their shops.", ko: "얌의 무기 상점과 장비 상점 간판이 제자리에 있습니다." },
+        { id: 306, pl: "W Pnewmie nie da się już wejść do domu przez ścianę pod oknem.", en: "In Pnewma you can no longer walk into a house through the wall under its window.", ko: "프뉴마에서 창문 아래 벽을 통과해 집으로 들어갈 수 없습니다." }
+      ] },
+      { name: { cat: "texts" }, items: [
+        { id: 401, pl: "Po nazwach i opisach przedmiotów nie ma już kwadracików.", en: "No more small squares after item names and descriptions.", ko: "아이템 이름과 설명 뒤에 네모 문자가 나오지 않습니다." },
+        { id: 402, pl: "W sklepie i plecaku widać samą nazwę czaru, bez słowa „zaklęcie”.", en: "Shops and the bag show only the name of a spell, without the word \"zaklęcie\" (spell).", ko: "상점과 가방에 \"zaklęcie\"(주문)라는 말 없이 마법 이름만 나옵니다." },
+        { id: 403, pl: "Karty Tarota Światła i Śmierci mają właściwe nazwy. Wcześniej były zamienione.", en: "The Light and Death Tarot cards have the right names. They were swapped.", ko: "빛과 죽음의 탈롯카드 이름이 맞게 나옵니다. 전에는 서로 바뀌어 있었습니다." },
+        { id: 404, pl: "Opisy przedmiotów do ulepszania mówią, co one naprawdę robią.", en: "The descriptions of upgrade items say what they really do.", ko: "강화 아이템 설명이 실제 효과와 맞습니다." },
+        { id: 405, pl: "Beritt w Shereg wita po polsku, a nie rzędem dziwnych znaków.", en: "Beritt in Shereg greets you in Polish instead of a row of odd characters.", ko: "쉐레그의 베리트가 깨진 글자 대신 폴란드어로 인사합니다." },
+        { id: 406, pl: "Cztery drogowskazy odzyskały brakujące linie; jeden z nich był całkiem pusty.", en: "Four road signs have their missing lines back; one of them was blank.", ko: "표지판 네 개의 빠진 줄을 되살렸습니다. 그중 하나는 완전히 비어 있었습니다." },
+        { id: 407, pl: "Na złej ścieżce dwa ostatnie wpisy w dzienniku mają treść.", en: "On the evil path the last two journal entries have their text.", ko: "악의 길에서 일지의 마지막 두 항목에 내용이 나옵니다." },
+        { id: 408, pl: "15 zwierząt w Yam ma właściwe nazwy. Uderzony pies czy kura nie krzyczy już i nie wzywa straży.", en: "15 animals in Yam have the right names. A dog or hen you hit no longer shouts and calls the guards.", ko: "얌의 동물 15마리 이름이 맞습니다. 개나 닭을 때려도 소리치며 경비병을 부르지 않습니다." },
+        { id: 409, pl: "Poprawione polskie nazwy, które znaczyły co innego albo były ucięte, na przykład lutnia zamiast „Rhoot”.", en: "Polish names that meant something else or were cut are corrected, for example a lute instead of \"Rhoot\".", ko: "뜻이 다르거나 잘린 폴란드어 이름을 고쳤습니다. 예: \"Rhoot\" 대신 류트." }
+      ] },
+      { name: { cat: "optional" }, items: [
+        { id: 502, pl: "Skrzynie, które powinny coś dawać, a były puste, teraz to dają. Dwie dają więcej złota, a do jednej wreszcie można dojść.", en: "Chests that should give something but came out empty now give it. Two hold more gold, and one can be reached at last.", ko: "내용물이 있어야 하는데 비어 있던 상자에서 물건이 나옵니다. 두 개는 골드가 늘었고, 하나는 이제 갈 수 있습니다." },
+        { id: 503, pl: "Zamknięty pokój w domu Starszego Elby ma widoczne drzwi.", en: "The locked room in Elder Elba's house has a door you can see.", ko: "엘바 장로의 집에 있는 잠긴 방에 문이 보입니다." },
+        { id: 504, pl: "Horus daje własny łuk zamiast zwykłego łuku ze sklepu.", en: "Horus gives his own bow instead of an ordinary one from the shops.", ko: "호러스가 상점의 평범한 활 대신 자신의 활을 줍니다." },
+        { id: 505, pl: "Łuk Ciemności, wcześniej nieużywany, można zdobyć w grze.", en: "Łuk Ciemności (Bow of Darkness), unused before, can be found in the game.", ko: "전에는 쓰이지 않던 어둠의 활(Łuk Ciemności)을 게임에서 얻을 수 있습니다." }
+      ] },
+      { name: { pl: "Nie ma ich w naszej wersji", en: "Not in our version", ko: "우리 버전에 없음" }, items: [
+        { id: 105, pl: "Łupy ze skrzyń padające zawsze przed skrzynię. Tylko pomysł; najgorsze miejsca naprawiają #303 i #304.", en: "Chest drops always landing in front of the chest. Only an idea; #303 and #304 repair the worst places.", ko: "상자에서 나온 물건이 항상 상자 앞에 떨어지게 하기. 제안일 뿐이며, 가장 심한 곳은 #303과 #304에서 고쳤습니다." },
+        { id: 110, pl: "Sekstans pokazujący współrzędne bohatera. Pomysł na nową funkcję, a nie naprawa błędu.", en: "A sextant that shows the hero's coordinates. An idea for a new feature, not a repair.", ko: "주인공의 좌표를 보여 주는 육분의. 오류 수정이 아니라 새 기능 제안입니다." },
+        { id: 204, pl: "82 wpisy o nauczycielach i cenach, które są w plikach gry, ale nie trafiają do dziennika.", en: "82 entries about teachers and prices that are in the game files but never reach the journal.", ko: "게임 파일에는 있지만 일지에 나오지 않는 기술 교사와 가격 정보 82개." },
+        { id: 501, pl: "Wypełnienie 107 pustych skrzyń i dodatkowe przedmioty w lochach. To zmienia grę, a nie ją naprawia; same naprawy skrzyń są w #502.", en: "Filling 107 empty chests and adding items in dungeons. This changes the game rather than repairs it; the repairs of chests are in #502.", ko: "빈 상자 107개를 채우고 던젼에 아이템을 추가하기. 수정이 아니라 게임을 바꾸는 일입니다. 상자 수정은 #502에 있습니다." }
+      ] }
     ] },
   { kind: "list",
     title: { pl: "Nowe w naszej wersji", en: "New in our version", ko: "우리 버전에 새로 추가된 것" },

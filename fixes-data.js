@@ -741,6 +741,20 @@ window.FIXES = [
     limits: "A save that has already visited Yam keeps the old places. Not run with the 1.41 exe itself."
   },
   {
+    id: 306,
+    cat: "maps",
+    status: "tested144",
+    title: "Pnewma: a hole in the wall of a house",
+    summary: "The hero can walk through the wall under a window, straight into the house.",
+    problem: "Coming to Pnewma by the road, the first house on the right has a window in its south-east wall. One tile of the wall under it lets the hero through; the real door is on another side.",
+    cause: "Every tile of a map has a mark that says whether it can be walked on. The wall of this house is marked as closed except for tile (203,355).",
+    fix: "Mark the tile as closed, one byte. The door stays as it was.",
+    code: {"caption":"Map/map2.map: file offset, old byte -> new byte","text":"6927b4  00 -> 01  tile 203,355: open -> closed"},
+    files: ["Map/map2.map"],
+    verified: "Played in version 1.44: before, the hero went through the wall; now the hero walks round the house and goes in by the door. The same hole is in every version of the game compared, Korean 1.42 included.",
+    limits: "Other houses were not checked one by one. Not run with the 1.41 exe itself."
+  },
+  {
     id: 401,
     cat: "texts",
     status: "tested144",
