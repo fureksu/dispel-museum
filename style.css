@@ -504,7 +504,7 @@ html.win-max:not(.blog-page) body:not(.theatre-mode) .main-window{position:fixed
 html.win-max[data-theme=xp] .main-window>.window-title{border-radius:0!important}
 :is(html.win-sized,html.win-max):not(.blog-page) body:not(.theatre-mode) .main-window{display:flex;flex-direction:column;max-width:none;min-width:0;min-height:0!important}
 :is(html.win-sized,html.win-max) body:not(.theatre-mode) .browser-screen>.screen-content.screen-content{flex:1 1 0;height:auto!important;min-height:0!important;overflow:auto}
-@media(max-width:750px){html.win-max .gallery-window{overflow:auto}html.win-max .fixes-app{flex:1;min-height:0;overflow:auto}}
+@media(max-width:750px){html.win-max .gallery-window .gbody{flex:1 1 0;overflow:auto}html.win-max .fixes-app{flex:1;min-height:0;overflow:auto}}
 /* While dragging, an archived page in the frame must not take the pointer */
 .win-dragging iframe{pointer-events:none}.win-dragging{user-select:none}
 /* Files page (files.js): the Gallery window with a sortable list and a description pane at the bottom */
@@ -566,3 +566,7 @@ html[data-theme=xp] .fget{background:linear-gradient(#fff,#ecebe5 80%,#d6d0c5);b
 .fix-version .fix-table{max-height:none}.fix-version tbody th{position:static;background:none;width:150px;white-space:normal}
 .fix-group{padding:10px 8px 4px;font-weight:bold;font-size:12px;border-top:1px solid #999;margin-top:8px}
 .fix-group:first-child{border-top:0;margin-top:0}
+/* Fixes: the content fills the window and scrolls inside it; on phones the window grows with the content and the page scrolls. */
+.fixes-window>:not(.fixes-app,.win-edge,.win-grip){flex:none}
+@media(min-width:751px){.fixes-window .fixes-app{flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr)}.fixes-window :is(.fix-side,.fix-main){max-height:none;min-height:0}}
+@media(max-width:750px){.news-page .fixes-window{height:auto;min-height:0}html:not(.win-max) .fixes-window .fixes-app{min-height:0}.statusbar.notepad-status>a{flex:1 0 auto;white-space:nowrap}}
