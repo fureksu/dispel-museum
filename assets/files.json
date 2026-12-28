@@ -292,8 +292,8 @@
    },
    "source": {
     "name": {
-     "pl": "Płyta Dispel Colosseum (zobacz Poprawki gry, #1.40KO)",
-     "en": "Dispel Colosseum CD (see Game fixes, #1.40KO)",
+     "pl": "Płyta Dispel Colosseum (zobacz Poprawki, #1.40KO)",
+     "en": "Dispel Colosseum CD (see Fixes, #1.40KO)",
      "ko": "디스펠 콜로세움 CD (게임 수정 #1.40KO 참고)"
     },
     "url": "fixes.html#fix-1.40KO"
@@ -631,8 +631,8 @@
     "ko": "게임 음악 (OGG)"
    },
    "desc": {
-    "pl": "12 utworów z płyty CD 2 polskiej wersji, zapisanych jako pliki OGG. Rozpakuj do folderu gry, aby powstał podfolder Music. Gra odtworzy je zamiast płyty tylko z nakładką ogg-winmm: zobacz instalację w Poprawkach gry, #1.45PL.",
-    "en": "The 12 audio tracks of CD 2 of the Polish version, saved as OGG files. Unpack it to the game folder, so that a Music subfolder is made. The game plays them instead of the CD only with the ogg-winmm wrapper: see the installation in Game fixes, #1.45PL.",
+    "pl": "12 utworów z płyty CD 2 polskiej wersji, zapisanych jako pliki OGG. Rozpakuj do folderu gry, aby powstał podfolder Music. Gra odtworzy je zamiast płyty tylko z nakładką ogg-winmm: zobacz instalację w Poprawkach, #1.45PL.",
+    "en": "The 12 audio tracks of CD 2 of the Polish version, saved as OGG files. Unpack it to the game folder, so that a Music subfolder is made. The game plays them instead of the CD only with the ogg-winmm wrapper: see the installation in Fixes, #1.45PL.",
     "ko": "폴란드어판 CD 2의 오디오 트랙 12곡을 OGG 파일로 저장한 것입니다. 게임 폴더에 압축을 풀면 Music 하위 폴더가 생깁니다. CD 대신 이 파일을 재생하려면 ogg-winmm 래퍼가 필요합니다. 게임 수정 #1.45PL의 설치 방법을 참고하세요."
    },
    "path": "files/dispel-music-ogg.zip",
@@ -648,8 +648,8 @@
    },
    "source": {
     "name": {
-     "pl": "Płyta CD 2 polskiej wersji (zobacz instalację w Poprawkach gry, #1.45PL)",
-     "en": "CD 2 of the Polish version (see the installation in Game fixes, #1.45PL)",
+     "pl": "Płyta CD 2 polskiej wersji (zobacz instalację w Poprawkach, #1.45PL)",
+     "en": "CD 2 of the Polish version (see the installation in Fixes, #1.45PL)",
      "ko": "폴란드어판 CD 2 (게임 수정 #1.45PL의 설치 방법 참고)"
     },
     "url": "fixes.html#fix-1.45PL"

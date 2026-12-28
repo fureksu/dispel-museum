@@ -2,7 +2,7 @@
 // Runs before app.js, which then translates them and wires the language and look buttons.
 (()=>{
   const page=location.pathname.split('/').pop()||'index.html';
-  const links=[['index.html','museum','Muzeum'],['blog.html','','Blog'],['news.html','shortcutNews','Aktualności'],['gallery.html','shortcutGallery','Galeria'],['fixes.html','shortcutFixes','Poprawki gry'],['files.html','shortcutDownloads','Pliki']];
+  const links=[['index.html','museum','Muzeum'],['blog.html','','Blog'],['news.html','shortcutNews','Aktualności'],['gallery.html','shortcutGallery','Galeria'],['fixes.html','shortcutFixes','Poprawki'],['files.html','shortcutDownloads','Pliki']];
   const here=page==='viewer.html'?'index.html':page;
   const icon=d=>`<svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const bar=document.createElement('header');bar.className='site-bar';

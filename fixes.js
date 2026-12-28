@@ -1,14 +1,18 @@
 (function () {
   var UI = {
-    pl: { shared: 'Uwaga: te same pliki zmieniają też inne poprawki. Połącz zmiany, nie podmieniaj całego pliku.', title: 'Poprawki gry', tabs: ['Poprawki', 'Nasza wersja'], all: 'Wszystkie', library: 'BIBLIOTEKA POPRAWEK', problem: 'Problem', spoiler: 'Spojler: gdzie znaleźć', cause: 'Przyczyna', fix: 'Poprawka', install: 'Instalacja', code: 'Wyjaśnienie kodu', files: 'Pliki', verified: 'Weryfikacja', limits: 'Ograniczenia', credit: 'Autorzy', optional: 'Opcjonalna', improvement: 'Usprawnienie', none: 'Brak fragmentu kodu dla tej poprawki.', crumb: 'POPRAWKI', count: function (n) { return n + ' poprawek'; }, note: 'Dotyczy wersji Dispel.exe PL 1.41. Treść poprawek jest po angielsku. Pliki nie są tu udostępniane.', empty: 'Wybierz poprawkę z listy.' },
-    en: { shared: 'Warning: other fixes change the same files. Merge the changes, do not replace the whole file.', title: 'Game fixes', tabs: ['Fixes', 'Our version'], all: 'All', library: 'FIX LIBRARY', problem: 'The problem', spoiler: 'Spoiler: where to find it', cause: 'Cause', fix: 'The fix', install: 'Installation', code: 'Code explanation', files: 'Files', verified: 'Verification', limits: 'Limitations', credit: 'Credit', optional: 'Optional', improvement: 'Improvement', none: 'No code excerpt for this fix.', crumb: 'GAME FIXES', count: function (n) { return n + ' fixes'; }, note: 'Applies to Dispel.exe PL 1.41. Files are not hosted here.', empty: 'Select a fix from the list.' },
+    pl: { shared: 'Uwaga: te same pliki zmieniają też inne poprawki. Połącz zmiany, nie podmieniaj całego pliku.', title: 'Poprawki', tabs: ['Poprawki', 'Nasza wersja'], all: 'Wszystkie', library: 'BIBLIOTEKA POPRAWEK', problem: 'Problem', spoiler: 'Spojler: gdzie znaleźć', cause: 'Przyczyna', fix: 'Poprawka', install: 'Instalacja', code: 'Wyjaśnienie kodu', files: 'Pliki', verified: 'Weryfikacja', limits: 'Ograniczenia', credit: 'Autorzy', optional: 'Opcjonalna', improvement: 'Usprawnienie', none: 'Brak fragmentu kodu dla tej poprawki.', crumb: 'POPRAWKI', count: function (n) { return n + ' poprawek'; }, note: 'Dotyczy wersji Dispel.exe PL 1.41. Treść poprawek jest po angielsku. Pliki nie są tu udostępniane.', empty: 'Wybierz poprawkę z listy.' },
+    en: { shared: 'Warning: other fixes change the same files. Merge the changes, do not replace the whole file.', title: 'Fixes', tabs: ['Fixes', 'Our version'], all: 'All', library: 'FIX LIBRARY', problem: 'The problem', spoiler: 'Spoiler: where to find it', cause: 'Cause', fix: 'The fix', install: 'Installation', code: 'Code explanation', files: 'Files', verified: 'Verification', limits: 'Limitations', credit: 'Credit', optional: 'Optional', improvement: 'Improvement', none: 'No code excerpt for this fix.', crumb: 'FIXES', count: function (n) { return n + ' fixes'; }, note: 'Applies to Dispel.exe PL 1.41. Files are not hosted here.', empty: 'Select a fix from the list.' },
     ko: { shared: '주의: 다른 수정도 같은 파일을 변경합니다. 파일 전체를 교체하지 말고 변경 내용을 합치세요.', title: '게임 수정', tabs: ['수정 목록', '우리 버전'], all: '전체', library: '수정 라이브러리', problem: '문제', spoiler: '스포일러: 찾는 곳', cause: '원인', fix: '수정', install: '설치', code: '코드 설명', files: '파일', verified: '검증', limits: '제한 사항', credit: '크레딧', optional: '선택 사항', improvement: '개선', none: '이 수정에는 코드 발췌가 없습니다.', crumb: '게임 수정', count: function (n) { return '수정 ' + n + '건'; }, note: 'Dispel.exe PL 1.41 기준입니다. 수정 내용은 영어로 제공되며, 파일은 여기에서 배포하지 않습니다.', empty: '목록에서 수정을 선택하세요.' }
   };
   var root = document.getElementById('fixes-app');
   if (!root || !window.FIXES) return;
   var cat = 'all';
   var cur = null;
-  var view = location.hash === '#version' && window.VERSION_PAGE ? 'version' : 'fixes';
+  // The version tab has its own languages, those of the game: #version-es; plain #version follows the site
+  var VLANGS = { pl: ['PL', 'Polski', 'Nasza wersja'], en: ['EN', 'English', 'Our version'], es: ['ES', 'Español', 'Nuestra versión'], ko: ['KO', '한국어', '우리 버전'], zh: ['ZH', '繁體中文', '我們的版本'], ru: ['RU', 'Русский', 'Наша версия'] };
+  function isVersion() { return !!window.VERSION_PAGE && /^#version(-(pl|en|es|ko|zh|ru))?$/.test(location.hash); }
+  function vlang() { var m = /^#version-(..)$/.exec(location.hash); return m && VLANGS[m[1]] ? m[1] : lang(); }
+  var view = isVersion() ? 'version' : 'fixes';
   var tabs = el('div', 'fix-tabs');
   if (window.VERSION_PAGE) root.parentNode.insertBefore(tabs, root);
 
@@ -79,28 +83,50 @@
     return parent;
   }
   function renderVersion(L, t) {
-    var main = el('div', 'fix-main fix-version'); main.tabIndex = 0;
+    var main = el('div', 'fix-main fix-version'); main.tabIndex = 0; main.lang = L === 'zh' ? 'zh-Hant' : L;
     function say(x) { return x.all || (x.cat ? window.FIX_CATEGORIES.filter(function (c) { return c.id === x.cat; })[0][L] : x[L]); }
     window.VERSION_PAGE.forEach(function (b, i) {
       if (b.title) main.appendChild(el(i ? 'h3' : 'h2', null, b.title[L]));
       if (b.kind === 'text') b.text[L].split('\n').forEach(function (x) { main.appendChild(rich(el('p'), x)); });
-      if (b.kind === 'steps' || b.kind === 'list') { var l = el(b.kind === 'steps' ? 'ol' : 'ul'); (b.steps || b.items).forEach(function (x) { var li = el('li'), m = b.kind === 'steps' && /^([^.]+\.) (.*)$/.exec(x[L]); if (m) { li.appendChild(el('strong', null, m[1])); li.appendChild(document.createTextNode(' ')); } rich(li, m ? m[2] : x[L]); l.appendChild(li); }); main.appendChild(l); }
+      if (b.kind === 'steps' || b.kind === 'list') { var l = el(b.kind === 'steps' ? 'ol' : 'ul'); (b.steps || b.items).forEach(function (x) { var li = el('li'), m = b.kind === 'steps' && /^([^.。]+[.。]) ?(.*)$/.exec(x[L]); if (m) { li.appendChild(el('strong', null, m[1])); li.appendChild(document.createTextNode(' ')); } rich(li, m ? m[2] : x[L]); l.appendChild(li); }); main.appendChild(l); }
       if (b.kind === 'image') { var fig = el('figure'), im = el('img'); im.src = b.src; im.width = b.width; im.height = b.height; im.alt = b.caption[L]; fig.appendChild(im); fig.appendChild(el('figcaption', null, b.caption[L])); main.appendChild(fig); }
       // One closed box for each group; its heading lists the numbers, inside each number is a link with an explanation
       if (b.kind === 'fixes') { main.appendChild(el('p', null, b.text[L])); b.groups.forEach(function (g) { var d = el('details', 'fix-details fix-included'), sm = el('summary', null, say(g.name)), dl = el('ul'); sm.appendChild(el('span', 'fix-included-numbers', g.items.map(function (x) { return '#' + x.id; }).join(', '))); d.appendChild(sm); g.items.forEach(function (x) { dl.appendChild(rich(el('li'), '#' + x.id + ' - ' + x[L])); }); d.appendChild(dl); main.appendChild(d); }); }
       if (b.kind === 'table') { var w = el('div', 'fix-table'), tb = el('table'), hr = el('tr'), hd = el('thead'), bd = el('tbody'); b.cols.forEach(function (c) { var th = el('th', null, c[L]); th.scope = 'col'; hr.appendChild(th); }); hd.appendChild(hr); tb.appendChild(hd); b.rows.forEach(function (r) { var tr = el('tr'), h = el('th', null, say(r[0])); h.scope = 'row'; tr.appendChild(h); tr.appendChild(rich(el('td'), say(r[1]))); bd.appendChild(tr); }); tb.appendChild(bd); w.appendChild(tb); main.appendChild(w); }
     });
     root.appendChild(main);
-    var sb = document.getElementById('fixes-status'); if (sb) sb.textContent = t.tabs[1];
-    document.title = t.tabs[1] + ' - Dispel Archive';
+    var sb = document.getElementById('fixes-status'); if (sb) sb.textContent = VLANGS[L][2];
+    document.title = VLANGS[L][2] + ' - Dispel Archive';
+  }
+
+  // Languages of the version tab, in the status bar next to its name; built once so the pressed link keeps the focus
+  var vbar = null;
+  function drawLangs() {
+    var sb = document.getElementById('fixes-status');
+    if (!sb || !window.VERSION_PAGE) return;
+    if (!vbar) {
+      vbar = el('nav', 'fix-langs'); vbar.setAttribute('aria-label', 'Language');
+      Object.keys(VLANGS).forEach(function (k) { var a = el('a', null, VLANGS[k][0]); a.href = '#version-' + k; a.title = VLANGS[k][1]; a.setAttribute('aria-label', VLANGS[k][1]); a.lang = k; vbar.appendChild(a); });
+      sb.parentNode.insertBefore(vbar, sb); sb.parentNode.classList.add('fix-statusbar');
+      // the PL / EN / KO buttons of the site take the tab back to the language of the site
+      document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-lang]') && view === 'version') { history.replaceState(null, '', '#version'); render(); } });
+    }
+    vbar.hidden = view !== 'version';
+    [].forEach.call(vbar.children, function (a) { if (a.lang === vlang()) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   }
 
   function render() {
     var L = lang(), t = UI[L];
+    var was = root.querySelector('.fix-version'), open = was ? [].map.call(was.querySelectorAll('details'), function (d) { return d.open; }) : [], at = was && was.scrollHeight ? was.scrollTop / was.scrollHeight : 0;
+    drawLangs();
     root.textContent = '';
     root.classList.toggle('fixes-one', view === 'version');
     if (window.VERSION_PAGE) drawTabs(t);
-    if (view === 'version') { renderVersion(L, t); return; }
+    if (view === 'version') {
+      renderVersion(vlang(), t);
+      if (was) { var now = root.querySelector('.fix-version'); [].forEach.call(now.querySelectorAll('details'), function (d, i) { d.open = !!open[i]; }); now.scrollTop = at * now.scrollHeight; }
+      return;
+    }
     var side = el('nav', 'fix-side'); side.setAttribute('aria-label', t.library);
     side.appendChild(el('strong', 'fix-side-title', t.library));
     var box = el('details', 'fix-catbox'), label = el('summary', 'fix-cat-current');
@@ -170,7 +196,7 @@
   }
   function visible() { return window.FIXES.filter(function (f) { return cat === 'all' || f.cat === cat; }); }
 
-  window.addEventListener('hashchange', function () { if (location.hash === '#version' && window.VERSION_PAGE) { view = 'version'; render(); return; } var id = fromHash(); if (id != null && find(id)) { view = 'fixes'; cur = id; cat = 'all'; render(); var m = root.querySelector('.fix-main'); if (m) m.scrollTop = 0; } });
+  window.addEventListener('hashchange', function () { if (isVersion()) { view = 'version'; render(); return; } var id = fromHash(); if (id != null && find(id)) { view = 'fixes'; cur = id; cat = 'all'; render(); var m = root.querySelector('.fix-main'); if (m) m.scrollTop = 0; } });
   cur = fromHash(); if (cur == null || !find(cur)) cur = window.FIXES[0].id;
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   render();

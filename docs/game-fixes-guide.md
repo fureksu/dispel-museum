@@ -16,7 +16,7 @@ How `fixes.html` works and how to add or change an entry.
 | `fixes-data.js` | Categories, statuses and all public entries |
 | `fixes.js` | Draws the page; interface texts in PL, EN and KO |
 | `style.css` | Styles, all starting with `.fix-` or `.st-` |
-| `version-data.js` | Second tab, "Our version" (`fixes.html#version`): how our version was made, sources, included fixes. All texts in PL, EN and KO. List a fix there only when it is really in our version. The block `kind: "fixes"` holds one closed box for each group; every number needs a one-line explanation in the three languages, without the place of a thing. A new fix goes there too, either in its group or in "Not in our version" |
+| `version-data.js` | Second tab, "Our version" (`fixes.html#version`): how our version was made, sources, included fixes. All texts in the six languages of the game (`pl`, `en`, `ko`, `es`, `zh`, `ru`), chosen in the status bar at the bottom of the window: `#version-es` opens Spanish, plain `#version` follows the site language. Group names for the new languages are in `FIX_CATEGORIES`. List a fix there only when it is really in our version. The block `kind: "fixes"` holds one closed box for each group; every number needs a one-line explanation in the six languages, without the place of a thing. A new fix goes there too, either in its group or in "Not in our version" |
 | `fixes-local.js` | Entries on hold; git-ignored, may be missing |
 
 After a change, bump the matching `?v=N` in `fixes.html`.

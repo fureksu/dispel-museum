@@ -1,12 +1,12 @@
 /* Game fixes records. Base version: Dispel.exe PL 1.41 and its data files.
    Text is English; the page chrome is localized. Do not state a fix as tested beyond the "verified" field. */
 window.FIX_CATEGORIES = [
-  { id: "reference", icon: "📖", en: "Patches and versions", pl: "Łatki i wersje", ko: "패치와 버전" },
-  { id: "program", icon: "⚙", en: "Program (100)", pl: "Program (100)", ko: "프로그램 (100)" },
-  { id: "events", icon: "🗝", en: "Quests and events (200)", pl: "Zadania i zdarzenia (200)", ko: "퀘스트와 이벤트 (200)" },
-  { id: "maps", icon: "▣", en: "Maps and places (300)", pl: "Mapy i miejsca (300)", ko: "지도와 장소 (300)" },
-  { id: "texts", icon: "✎", en: "Texts (400)", pl: "Teksty (400)", ko: "텍스트 (400)" },
-  { id: "optional", icon: "🎁", en: "Quests and loot - optional (500)", pl: "Zadania i łupy - opcjonalne (500)", ko: "퀘스트와 전리품 - 선택 (500)" }
+  { id: "reference", icon: "📖", en: "Patches and versions", pl: "Łatki i wersje", ko: "패치와 버전", es: "Parches y versiones", zh: "更新檔與版本", ru: "Заплатки и версии" },
+  { id: "program", icon: "⚙", en: "Program (100)", pl: "Program (100)", ko: "프로그램 (100)", es: "Programa (100)", zh: "程式 (100)", ru: "Программа (100)" },
+  { id: "events", icon: "🗝", en: "Quests and events (200)", pl: "Zadania i zdarzenia (200)", ko: "퀘스트와 이벤트 (200)", es: "Misiones y eventos (200)", zh: "任務與事件 (200)", ru: "Задания и события (200)" },
+  { id: "maps", icon: "▣", en: "Maps and places (300)", pl: "Mapy i miejsca (300)", ko: "지도와 장소 (300)", es: "Mapas y lugares (300)", zh: "地圖與地點 (300)", ru: "Карты и места (300)" },
+  { id: "texts", icon: "✎", en: "Texts (400)", pl: "Teksty (400)", ko: "텍스트 (400)", es: "Textos (400)", zh: "文字 (400)", ru: "Тексты (400)" },
+  { id: "optional", icon: "🎁", en: "Quests and loot - optional (500)", pl: "Zadania i łupy - opcjonalne (500)", ko: "퀘스트와 전리품 - 선택 (500)", es: "Misiones y botín: opcional (500)", zh: "任務與戰利品 - 可選 (500)", ru: "Задания и добыча - по желанию (500)" }
 ];
 // Numbers used before 28 December 2026; old addresses still open the right fix
 window.FIX_OLD = { 1: 301, 2: 110, 3: 204, 5: 402, 8: 103, 9: 302, 10: 104, 12: 501, 13: 105, 14: 401, 15: 405, 16: 406, 17: 503, 18: 304, 19: 305, 20: 408, 21: 102, 22: 203, 23: 403, 24: 201, 25: 202, 26: 407, 27: 404, 28: 108, 29: 107, 30: 106, 31: 303, 32: 409, 33: 502, 34: 504, 35: 101, 36: 505, 37: 109 };
