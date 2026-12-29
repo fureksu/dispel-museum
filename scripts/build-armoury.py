@@ -54,8 +54,8 @@ QUESTS = {
 UNCONFIRMED_CHESTS = {('dun', 5), ('dun', 19)}   # Extdun05.ref, Extdun19.ref: only the 2022 versions are known
 UNCONFIRMED_QUESTS = {31}   # Emblemat Czarnego Lwa from Dupan in Yale: event0614.scr is known only in its 2023 version
 # column: int16 offset from byte 232 of a weaponItem.db record; labels as in the game's own item descriptions
-STATS = {'ATK': 12, 'OBR': 13, 'PZ': 4, 'PM': 5, 'SIŁ': 6, 'ZW': 7, 'MM': 8, 'TF': 9, 'UNK': 10, 'TRF': 11, 'MAG': 14}
-NEEDS = {'SIŁ': 18, 'ZW': 20, 'MM': 22}
+STATS = {'ATK': 12, 'OBR': 13, 'PZ': 4, 'PM': 5, 'SIŁ': 6, 'ZW': 7, 'MĄD': 8, 'TF': 9, 'UNK': 10, 'TRF': 11, 'MAG': 14}
+NEEDS = {'SIŁ': 18, 'ZW': 20, 'MĄD': 22}
 STARTER = {2, 7, 12, 39}   # what a new character wears and holds
 BLOG = {1: 'goblinow', 2: 'bandytow', 3: 'grobowiec-1', 4: 'grobowiec-2', 5: 'nhomow', 6: 'halrom-1', 7: 'halrom-2', 8: 'bialy-smok', 9: 'yeti', 10: 'drakow', 11: 'wilka',
         12: 'mainamaia', 13: 'minotaura', 14: 'kasajacego-robaka', 15: 'kosciejow', 16: 'czerwony-smok', 17: 'balrok-1', 18: 'balrok-2', 19: 'rozcow', 20: 'pieczeci-1',

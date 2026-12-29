@@ -18,7 +18,14 @@
 
   function lang() { var l = document.documentElement.lang; return UI[l] ? l : 'en'; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function para(parent, text) { String(text).split('\n').forEach(function (t) { parent.appendChild(el('p', null, t)); }); }
+  // Paragraphs; [text](page) becomes a link
+  function para(parent, text) {
+    String(text).split('\n').forEach(function (t) {
+      var line = el('p');
+      t.split(/(\[[^\]]+\]\([^)]+\))/).forEach(function (p) { var m = /^\[(.+)\]\((.+)\)$/.exec(p), a; if (m) { a = el('a', null, m[1]); a.href = m[2]; } line.appendChild(a || document.createTextNode(p)); });
+      parent.appendChild(line);
+    });
+  }
   function section(parent, label, text) { if (!text) return; var s = el('section', 'fix-block'); s.appendChild(el('h3', null, label)); para(s, text); parent.appendChild(s); return s; }
   // Numbered steps; web addresses and [text](page) become links
   function steps(label, list) {

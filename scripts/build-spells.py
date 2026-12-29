@@ -60,7 +60,7 @@ def main():
             power, hit, mana, limit = r[2], r[3], r[4], r[8]
             heal = 10 * (power // 7)
             what = effect.format(p=power, h=f'{heal}-{heal + power - 1}')
-            chance = '-' if record in UNHITTABLE else f'{hit}%' + (f'<br>MM do {limit}' if limit != 999 else '')
+            chance = '-' if record in UNHITTABLE else f'{hit}%' + (f'<br>MAG do {limit}' if limit != 999 else '')
             place = arm.where(item, src, titles, STARTER, QUESTS, 'Sklepy z magią')
             if '-v' in sys.argv: print(item, name, mana, what, chance, html.unescape(arm.re.sub('<[^>]+>', ' ', place)), sep=' | ')
             body += f'<tr><td class="pic">{arm.picture(f"s{item}")}</td><th scope="row"><span class="name-pl">{e(name)}</span><span class="name-en" lang="en">{e(ENGLISH[record])}</span></th><td class="n">{mana}</td><td>{e(what)}</td><td class="n">{chance}</td><td class="where">{place}</td></tr>\n'
@@ -70,7 +70,7 @@ def main():
     toc = '<ul class="arm-toc">' + ''.join(f'<li><a href="#czary-{k}">{t}</a></li>' for k, t, _ in SCHOOLS) + '</ul>'
     out = f'''<section class="post armoury" id="czary"><h2>Czary</h2>
 <p class="post-meta">{arm.DATE}</p>
-<p>Współczynniki czarów odnoszą się tylko do poziomu podstawowego. Każdy poziom umiejętności magicznej obniża koszt o 2 PM (najmniej do 5), dodaje 3 do obrażeń lub leczenia i 5% do trafienia. Do obrażeń i leczenia dochodzi też 40% mocy magicznej (MM). Cel traci od 70% do 100% podanych obrażeń. „MM do 300” oznacza, że czar nie działa na cele z większą mocą magiczną.</p>
+<p>Współczynniki czarów odnoszą się tylko do poziomu podstawowego. Każdy poziom umiejętności magicznej obniża koszt o 2 PM (najmniej do 5), dodaje 3 do obrażeń lub leczenia i 5% do trafienia. Do obrażeń i leczenia dochodzi też 40% mocy magicznej (MAG). Cel traci od 70% do 100% podanych obrażeń. „MAG do 300” oznacza, że czar nie działa na cele z większą mocą magiczną.</p>
 <p class="en-only" lang="en">The English spell names come from the game itself: the name table in Dispel.exe of the 2001 patch (Patch565). We added spaces and corrected the spelling, e.g. DIJINI to Djinni. <a href="https://github.com/fureksu/dispel-museum/blob/master/docs/research/english-names.md#spells">Full list</a>.</p>
 {toc}
 {body}<p>Źródło: pliki gry (Magic.db, STORE.DB, Monster.ini, npcmap1-3.ref, extmap1-3.ref, extdun01-25.ref, monmap1-3.ref, mondun01-25.ref, Event*.scr, Dispel.exe; obrazki: subwindow/mg*.spr)</p>
