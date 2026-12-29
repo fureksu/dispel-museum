@@ -37,6 +37,7 @@ Text is English. Every line break (`\n`) starts a new paragraph.
 | `warning` | Optional. One short text, or a list of texts, each in a red box above the problem. A text can also be `{ text, link }`: `link` is a button that scrolls to the code of the same entry |
 | `problem`, `cause` | What goes wrong and why; `cause` may be left out |
 | `fix` | What to change. Start with "Proposed, not built yet." until changed files exist |
+| `image` | Optional. `{ src, width, height, caption }` or a list: pictures below the fix, kept in `assets/version/` |
 | `spoiler` | Optional. Where to find an item, one line each. Hidden until the reader opens it; keep places out of the other texts, and let the Blog link here |
 | `code` | `{ caption, text }`: excerpt, old and new lines, or byte changes. Every fix has one. For a table of many changes show one example. When exe code is not written yet, give a short outline and say so in the caption |
 | `files` | Game files to change, with their folder |

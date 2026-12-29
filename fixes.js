@@ -178,6 +178,7 @@
       section(body, t.problem, f.problem);
       section(body, t.cause, f.cause);
       section(body, t.fix, f.fix);
+      [].concat(f.image || []).forEach(function (x) { var fg = el('figure', 'fix-shot'), im = el('img'); im.src = x.src; im.width = x.width; im.height = x.height; im.alt = x.caption; fg.appendChild(im); fg.appendChild(el('figcaption', null, x.caption)); body.appendChild(fg); });
       if (f.spoiler) { var sp = el('details', 'fix-block fix-details fix-spoiler'); sp.appendChild(el('summary', null, t.spoiler)); para(sp, f.spoiler); body.appendChild(sp); }
       if (f.install) body.appendChild(steps(t.install, f.install));
       if (f.status !== 'parked') {
