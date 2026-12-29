@@ -54,7 +54,7 @@ QUESTS = {
 UNCONFIRMED_CHESTS = {('dun', 5), ('dun', 19)}   # Extdun05.ref, Extdun19.ref: only the 2022 versions are known
 UNCONFIRMED_QUESTS = {31}   # Emblemat Czarnego Lwa from Dupan in Yale: event0614.scr is known only in its 2023 version
 # column: int16 offset from byte 232 of a weaponItem.db record; labels as in the game's own item descriptions
-STATS = {'ATK': 12, 'OBR': 13, 'PZ': 4, 'PM': 5, 'SIŁ': 6, 'ZW': 7, 'MM': 8, 'TF': 9, 'UN': 10, 'TRF': 11, 'PGM': 14}
+STATS = {'ATK': 12, 'OBR': 13, 'PZ': 4, 'PM': 5, 'SIŁ': 6, 'ZW': 7, 'MM': 8, 'TF': 9, 'UNK': 10, 'TRF': 11, 'MAG': 14}
 NEEDS = {'SIŁ': 18, 'ZW': 20, 'MM': 22}
 STARTER = {2, 7, 12, 39}   # what a new character wears and holds
 BLOG = {1: 'goblinow', 2: 'bandytow', 3: 'grobowiec-1', 4: 'grobowiec-2', 5: 'nhomow', 6: 'halrom-1', 7: 'halrom-2', 8: 'bialy-smok', 9: 'yeti', 10: 'drakow', 11: 'wilka',
@@ -140,7 +140,7 @@ def sources(category=0, shop_kind=1):
 
 def stats(values):
     """All stats of one item, as shown in the table."""
-    out = {k: f'{values[i]:+d}{"%" if k in ("UN", "TRF") else ""}' for k, i in STATS.items() if values[i]}
+    out = {k: f'{values[i]:+d}{"%" if k in ("UNK", "TRF") else ""}' for k, i in STATS.items() if values[i]}
     return out | {'WYT': str(values[15]), 'REQ': ', '.join(f'{k} {values[i]}' for k, i in NEEDS.items() if values[i])}
 
 

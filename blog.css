@@ -178,6 +178,14 @@ tr.search-hit>.pic{background:#c0c0c0}
 .arm.trade ul{margin:0;padding:0 0 0 16px}
 .arm.trade.shops{min-width:640px}
 .arm.trade.shops th:first-child{width:24%}
+.arm.trade.shops.looks th:first-child{width:72px}
+.arm.trade.looks .pic{width:auto}
+.arm.trade.looks thead th:nth-child(2){width:20%}
+.arm.trade.upgrades{min-width:900px}
+.arm.trade.upgrades thead th:nth-child(2){width:14%}
+.arm.trade.upgrades thead th:nth-child(3){width:13%}
+.arm.trade.upgrades thead th:nth-child(4){width:52px}
+.arm.trade.upgrades thead th:last-child{width:25%}
 .arm.trade.teachers{min-width:560px}
 .arm.trade.teachers th:nth-child(4){width:70px}
 .arm.trade.teachers th:nth-child(5){width:112px}

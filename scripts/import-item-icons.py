@@ -4,7 +4,7 @@
 Usage: python3 scripts/import-item-icons.py /path/to/Dispel [/path/to/dispel-extractor]
 The extractor (Projects/dispel-extractor) turns .spr into .png. Which picture belongs to which item is read from Dispel.exe
 (Polish 1.41): weapons from a table of 45-byte names, quest items from the loader's file names, which run from item 87 down to 0.
-Writes w00.png-w86.png (weaponItem.db index), e00.png-e87.png (EventItem.db index)
+Writes w00.png-w86.png (weaponItem.db index), e00.png-e87.png (EventItem.db index), h00.png-h06.png (HealItem.db), u00.png-u14.png (EditItem.db)
 and s15.png-s55.png (scroll's MiscItem.db index; the spell book icons run in the same order). Safe to re-run.
 All these pictures are RGB565, but the extractor takes a dark one that never sets the top bit for RGB555 and tints it
 (grey boots came out green), so such pictures are converted back here.
@@ -42,6 +42,9 @@ def main():
     quest = [m[0].decode('ascii') for m in re.finditer(rb'inter\\item_consumption\\ev_[^\0]+', exe, re.I)]
     assert len(quest) == EVENTS and quest[-1].endswith('ev_book.spr'), len(quest)
     names |= {f'e{EVENTS - 1 - n:02d}': q for n, q in enumerate(quest)}
+    goods = [m[0].decode('ascii') for m in re.finditer(rb'inter\\item_consumption\\[^\0]+', exe, re.I)][::-1]   # from item 0 up: healing, upgrades
+    assert goods[0].lower().endswith('1_herb.spr') and goods[7].lower().endswith('1_moss.spr') and goods[21].lower().endswith('f_bond.spr')
+    names |= {f'h{n:02d}': g for n, g in enumerate(goods[:7])} | {f'u{n:02d}': g for n, g in enumerate(goods[7:22])}
     scroll = 15
     for school, count in enumerate((13, 10, 10, 8), 1):
         for n in range(1, count + 1):

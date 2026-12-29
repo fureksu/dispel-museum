@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Build the Handel i umiejętności section of blog.html: skills, teachers, haggling, travelling merchants, shops and inns.
+"""Build the Handel i umiejętności section of blog.html: skills, teachers, haggling, travelling merchants, shops and inns,
+and the sections Akcesoria (healing goods) and Ulepszenia (upgrade items), which stand before Czary.
 
 Everything is read from the game files: shops and inns from CharacterInGame/STORE.DB (its stock and prices are the same in the
 2000 copy), base prices from the item databases, teachers and merchants from the scripts of events 1251-1593 and the dialogs
 that start them. None of these scripts was changed by the fan patch; the build stops if one is.
 What a skill does and the haggling steps were read from Dispel.exe PL 1.41 (haggling: 0x44af4f). The game's own
 descriptions of some upgrades give a wrong "Oporność"; the values here are the ones it uses.
-Writes between trade:start / trade:end. Run after build-maps.py:
+Writes between goods:start / goods:end and trade:start / trade:end. Run after build-maps.py:
 python3 scripts/build-trade.py /path/to/Dispel /path/to/2001-patch-files /path/to/fan-patch/_Data /path/to/CD-version [-v]
 """
 import collections, html, importlib.util, math, re, struct, sys
@@ -28,9 +29,10 @@ SKILLS = [
 HAGGLE = [('0-29', 4), ('30-44', 7), ('45-54', 10), ('55-64', 13), ('65-74', 16), ('75-84', 19), ('85-100', 21)]
 GOODS = [(19, 'Ryba Pirapi'), (20, 'Szlamowy Rum'), (54, 'Lecznicze błoto'), (68, 'Śniegowy Kryształ'), (69, 'Przedmioty medyczne'), (37, 'Wieczny Śnieg')]   # names as in Przedmioty z zadań
 EVENTS = range(1251, 1594)
-STATS = ['PZ', 'PM', 'SIŁ', 'ZW', 'MM', 'TF', 'UN', 'TRF', 'ATK', 'OBR', 'PGM']   # EditItem.db bonuses from byte 240, labels as in Zbrojownia
+STATS = ['PZ', 'PM', 'SIŁ', 'ZW', 'MM', 'TF', 'UNK', 'TRF', 'ATK', 'OBR', 'MAG']   # EditItem.db bonuses from byte 240, labels as in the character window
 HEAL = {4: 'Leczy zatrucie', 5: 'Leczy paraliż', 6: 'Leczy polimorfię'}
 EDIT = {11: 'Broń odbiera PZ', 12: 'Broń podpala', 14: 'Potrzebny do każdego ulepszenia'}
+RARE = {4: [], 11: ['Tylko w sklepie'], 12: []}   # upgrade items whose places are listed
 SKIP = {(4, 0)}   # "monety" in the Varagel magic shop: a leftover item with no use
 
 
@@ -105,7 +107,7 @@ def shops():
 
 
 def effects():
-    out = {}
+    out, cost = {}, {}
     d = arm.read('CharacterInGame/HealItem.db')
     for i in range(struct.unpack_from('<i', d)[0]):
         r = 4 + 252 * i + 232; hp, mp = struct.unpack_from('<hh', d, r + 8)
@@ -113,10 +115,26 @@ def effects():
     d = arm.read('CharacterInGame/EditItem.db')
     for i in range(struct.unpack_from('<i', d)[0]):
         v = struct.unpack_from('<12h', d, 4 + 268 * i + 240)
-        parts = [f'{s} {n:+d}' + ('%' if s in ('UN', 'TRF') else '') for s, n in zip(STATS, v) if n]
+        parts = [f'{s} {n:+d}' for s, n in zip(STATS, v) if n]
         if i in EDIT: parts.append(EDIT[i])
-        if v[11]: parts.append(f'zużywa {v[11]} WYT' if v[11] > 0 else f'zmniejsza zużycie WYT o {-v[11]}')
-        out[3, i] = cmd.big(', '.join(parts))
+        if v[11] < 0: parts.append('Zmniejsza koszt')
+        out[3, i], cost[i] = ', '.join(parts), str(v[11] or '-')
+    return out, cost
+
+
+def places(titles):
+    """Monsters and chests that give the rare upgrade items, from the CD version."""
+    out, folder = {i: list(v) for i, v in RARE.items()}, lambda name: {f.name.lower(): f for f in (Path(sys.argv[4]) / name).iterdir()}
+    monsters, chests = folder('MonsterInGame'), folder('ExtraInGame')
+    for boss in (True, False):
+        for k, anchor in arm.BLOG.items():
+            at = f'<a href="#{anchor}">{e(titles[anchor])}</a>'
+            b = (monsters[f'mondun{k:02d}.ref'] if boss else chests[f'extdun{k:02d}.ref']).read_bytes()
+            for j in range(struct.unpack_from('<i', b)[0]):
+                if boss: r = struct.unpack_from('<14i', b, 4 + 56 * j); found = r[9:12]
+                else: r = b[4 + 184 * j:][:184]; found = [struct.unpack_from('<i', r, 84 + 8 * s)[0] for s in range(3) if struct.unpack_from('<i', r, 88 + 8 * s)[0] > 0]
+                for i in RARE:
+                    if 0x200 + i in found: out[i].append(f'{e(arm.MONSTERS[r[1]]) if boss else "Skrzynia"} - {at}')
     return out
 
 
@@ -126,7 +144,7 @@ def table(label, head, body, css):
 
 def main():
     page = arm.ROOT / 'blog.html'; s = page.read_text(encoding='utf-8')
-    teach, buy, sell, left = dealers(); stock, inns = shops(); what, item = effects(), cmd.items()
+    teach, buy, sell, left = dealers(); stock, inns = shops(); (what, cost), item, rare = effects(), cmd.items(), places(arm.map_titles(s))
     assert sum(map(len, teach.values())) == 30 and not left.keys() - {1263}, left   # 1263: Beff in Yale, his event has no script
     lines = lambda x: '<ul>' + ''.join(f'<li>{t}</li>' for t in x) + '</ul>'
     row = lambda name, *cells: f'<tr><th scope="row">{name}</th>' + ''.join(f'<td>{c}</td>' for c in cells) + '</tr>\n'
@@ -167,10 +185,10 @@ def main():
         if not here: continue
         weapons += f'<tbody><tr><th class="group" colspan="4" scope="rowgroup">{title}</th></tr>\n' + ''.join(f'<tr><th scope="row">{e(n)}</th>{where((1, i))}</tr>\n' for i, n in here) + '</tbody>\n'
         used |= {(1, i) for i, _ in here}
-    gear = ''
-    for kind, title in ((2, 'Lecznicze'), (3, 'Do ulepszania ekwipunku')):
-        here = sorted(k for k in stock if k[0] == kind); used |= set(here)
-        gear += f'<tbody><tr><th class="group" colspan="5" scope="rowgroup">{title}</th></tr>\n' + ''.join(f'<tr><th scope="row">{e(item[kind - 1, k[1]])}</th><td>{what[k]}</td>{where(k)}</tr>\n' for k in here) + '</tbody>\n'
+    look = lambda letter, i: f'<td class="pic">{arm.picture(f"{letter}{i:02d}")}</td>'
+    here = sorted(k for k in stock if k[0] == 2); used |= set(here) | {k for k in stock if k[0] == 3}
+    healing = '<tbody>\n' + ''.join(f'<tr>{look("h", k[1])}<th scope="row">{e(item[1, k[1]])}</th><td>{what[k]}</td>{where(k)}</tr>\n' for k in here) + '</tbody>\n'
+    upgrades = '<tbody>\n' + ''.join(f'<tr>{look("u", i)}<th scope="row">{e(item[2, i])}</th><td>{what[3, i]}</td><td class="n">{cost[i]}</td>{where((3, i)) if (3, i) in stock else "<td>-</td>" * 3}<td class="where">{lines(rare[i]) if i in rare else ""}</td></tr>\n' for i in sorted(cost)) + '</tbody>\n'
     spells, n = '', magic.FIRST
     for _, title, school in magic.SCHOOLS:
         body = ''
@@ -182,7 +200,7 @@ def main():
     assert used == set(stock), set(stock) - used
     beds = '<tbody>\n' + ''.join(row(e(arm.outside(r, *at)), p) for r, t, at, p in sorted(inns, key=lambda i: (i[0], i[3]))) + '</tbody>\n'
 
-    toc = [('nauczyciele', 'Nauczyciele'), ('targowanie', 'Targowanie się'), ('kupcy', 'Kupcy'), ('bron', 'Sklepy z bronią'), ('wyposazenie', 'Sklepy z akcesoriami'), ('czary', 'Sklepy z magią'), ('gospody', 'Gospody')]
+    toc = [('nauczyciele', 'Nauczyciele'), ('targowanie', 'Targowanie się'), ('kupcy', 'Kupcy'), ('bron', 'Sklepy z bronią'), ('czary', 'Sklepy z magią'), ('gospody', 'Gospody')]
     h3 = lambda i: f'<h3 id="handel-{toc[i][0]}">{toc[i][1]}</h3>\n'
     out = f'''<section class="post armoury" id="handel"><h2>Handel i umiejętności</h2>
 <p class="post-meta">{DATE}</p>
@@ -194,13 +212,29 @@ def main():
 {table('Nauczyciele', ['Nauczyciel', 'Gdzie znaleźć', 'Nauka', 'Cena', 'Cena za 1 pkt'], teachers, 'trade teachers')}{h3(1)}<p>Udane targowanie obniża cenę kupna i tak samo podnosi cenę sprzedaży. Nieudane nic nie kosztuje, a po ponownym wybraniu towaru można spróbować jeszcze raz.</p>
 {table('Targowanie się', ['Poziom', 'Zniżka lub dopłata'], haggle, 'cmds')}{h3(2)}<p>Ci kupcy stoją poza sklepami i handlują jednym towarem, po jednej sztuce. Z nimi nie można się targować.</p>
 {table('Kupcy', ['Wygląd', 'Towar', 'Kupno', 'Sprzedaż', 'Największy zysk'], goods, 'trade goods')}{h3(3)}<p>Każdy sklep odkupuje przedmioty za połowę swojej ceny.</p>
-{table('Sklepy z bronią', ['Nazwa', *regions], weapons, 'trade shops')}{h3(4)}<p>Ulepszenie udaje się zawsze, gdy przedmiot ma dość wytrzymałości (WYT w <a href="#zbrojownia">Zbrojowni</a>). Gdy jej zabraknie, przepadają i przedmiot, i składniki.</p>
-<p class="en-only" lang="en">The English names of these goods come from the names of their picture files. <a href="https://github.com/fureksu/dispel-museum/blob/master/docs/research/english-names.md#healing-items">Full list</a>.</p>
-{table('Sklepy z akcesoriami', ['Nazwa', 'Działanie', *regions], gear, 'trade shops')}{h3(5)}{table('Sklepy z magią', ['Nazwa', *regions], spells, 'trade shops')}{h3(6)}<p>Nocleg przywraca pełne PZ i PM całej drużynie.</p>
-{table('Gospody', ['Gdzie znaleźć', 'Cena'], beds, 'cmds inns')}<p>Źródło: pliki gry (STORE.DB, weaponItem.db, HealItem.db, EditItem.db, MiscItem.db, npcmap1-3.ref, Dlgmap1-3.dlg, Event1251-1593.scr, Dispel.exe; obrazki: item_consumption/*.spr)</p>
+{table('Sklepy z bronią', ['Nazwa', *regions], weapons, 'trade shops')}{h3(4)}{table('Sklepy z magią', ['Nazwa', *regions], spells, 'trade shops')}{h3(5)}<p>Nocleg przywraca pełne PZ i PM całej drużynie.</p>
+{table('Gospody', ['Gdzie znaleźć', 'Cena'], beds, 'cmds inns')}<p>Źródło: pliki gry (STORE.DB, weaponItem.db, MiscItem.db, npcmap1-3.ref, Dlgmap1-3.dlg, Event1251-1593.scr, Dispel.exe; obrazki: item_consumption/*.spr)</p>
 </section>'''
-    a, z = '<!-- trade:start -->', '<!-- trade:end -->'
-    page.write_text(s[:s.index(a) + len(a)] + '\n' + out + '\n' + s[s.index(z):], encoding='utf-8')
+    goods_page = f'''<section class="post armoury" id="akcesoria"><h2>Akcesoria</h2>
+<p class="post-meta">2026-12-29</p>
+<p>Wszystkie ceny są w sztukach złota, bez targowania się. Najkorzystniejsza cena jest pogrubiona.</p>
+<p class="en-only" lang="en">The English names of these goods come from the names of their picture files. <a href="https://github.com/fureksu/dispel-museum/blob/master/docs/research/english-names.md#healing-items">Full list</a>.</p>
+{table('Akcesoria', ['Wygląd', 'Nazwa', 'Działanie', *regions], healing, 'trade shops looks')}<p>Źródło: pliki gry (STORE.DB, HealItem.db, npcmap1-3.ref, Dispel.exe; obrazki: item_consumption/*.spr)</p>
+</section>
+<hr class="post-sep">
+<section class="post armoury" id="ulepszenia"><h2>Ulepszenia</h2>
+<p class="post-meta">2026-12-29</p>
+<p>Wszystkie ceny są w sztukach złota, bez targowania się. Najkorzystniejsza cena jest pogrubiona.</p>
+<p class="en-only" lang="en">The English names of these goods come from the names of their picture files. <a href="https://github.com/fureksu/dispel-museum/blob/master/docs/research/english-names.md#upgrade-items">Full list</a>.</p>
+<p>Ulepszenie udaje się zawsze, gdy przedmiot ma dość wytrzymałości (WYT w <a href="#zbrojownia">Zbrojowni</a>). Gdy jej zabraknie, przepadają i przedmiot, i składniki.</p>
+<p>Każdy składnik zmniejsza WYT ulepszanego przedmiotu, a koszty się sumują.</p>
+<p>TRF i UNK nie mogą przekroczyć 100.</p>
+{table('Ulepszenia', ['Wygląd', 'Nazwa', 'Działanie', 'Koszt WYT', *regions, 'Gdzie znaleźć'], upgrades, 'trade shops looks upgrades')}<p>Źródło: pliki gry (STORE.DB, EditItem.db, npcmap1-3.ref, extdun01-25.ref, mondun01-25.ref, Dispel.exe; obrazki: item_consumption/*.spr)</p>
+</section>'''
+    for mark, text in (('goods', goods_page), ('trade', out)):
+        a, z = f'<!-- {mark}:start -->', f'<!-- {mark}:end -->'
+        s = s[:s.index(a) + len(a)] + '\n' + text + '\n' + s[s.index(z):]
+    page.write_text(s, encoding='utf-8')
     print(sum(map(len, teach.values())), 'teachers,', sum(len(d) for t in (buy, sell) for d in t.values()), 'merchants,', len(stock), 'goods in shops,', len(inns), 'inns')
 
 

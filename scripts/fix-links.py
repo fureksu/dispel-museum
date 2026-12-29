@@ -25,7 +25,7 @@ LINKS = [
     ('zadania-poboczne', 'Worek Mudina', 'Loch Nhomów</a>.', 303), ('zadania-poboczne', 'Bohater Światła', '1 poziom Lochu Pieczęci</a>.', 201),
     ('zadania-poboczne', 'Wspaniałomyślność', 'Z góry: Łuk Łowcy', 504), ('zadania-poboczne', 'Smocza zbroja łuskowa', 'Łuska Czerwonego Smoka: Czerwona smocza zbroja łuskowa, 50 PD', 202),
     ('handel-nauczyciele', 'Renach', 'złoto przepada', 203),
-    *(('handel-wyposazenie', n, 1, 404) for n in ('Kostka władzy', 'Skóra Trola', 'Jajo Robaka Leb', 'Kły Nietoperzy', 'Larwa Ognistego Robaka')),
+    *(('ulepszenia', n, 2, 404) for n in ('Kostka władzy', 'Skóra Trola', 'Jajo Robaka Leb', 'Kły Nietoperzy', 'Larwa Ognistego Robaka')),
 ]
 # one more chest that gives the thing only after the repair
 CHESTS = [('zbrojownia-topory', 'Topór', 502), ('zbrojownia-zbroje', 'Koszula', 502), ('zbrojownia-helmy', 'Żelazny szyszak', 502)]
@@ -55,7 +55,7 @@ def main():
     s = clean(PAGE.read_text(encoding='utf-8'))
 
     def row(heading, name):
-        start = s.index(f'<h3 id="{heading}"'); stop = re.compile(r'<h3 id=|</section>').search(s, start + 5).start()
+        start = re.search(rf'<(?:h3|section)\b[^>]* id="{heading}"', s).start(); stop = re.compile(r'<h3 id=|</section>').search(s, start + 5).start()
         found = [m for m in re.finditer(r'<tr>(?:(?!</tr>).)*</tr>', s[start:stop], re.S) if name in re.sub('<[^>]+>', '|', re.search(r'<th scope="row">(.*?)</th>', m[0], re.S)[1] if '<th scope="row">' in m[0] else '').split('|')]
         assert len(found) == 1, (heading, name, len(found))
         return start + found[0].start(), start + found[0].end()
