@@ -66,8 +66,8 @@ Text is English. Every line break (`\n`) starts a new paragraph.
 
 ## Current state
 
-- 51 public entries: 38 fixes and thirteen reference entries (1.42PL, 1.43PL, 1.44PL, PRV, 2.03, 1.45PL, 1.31KO, 1.40KO, 1.41KO, 1.42KO, 1.01RU, 1.42ES, 1.42TW).
-- No fix has been tested in PL 1.41 itself. Tested in 1.44: 101, 103, 104, 106, 107, 108, 109, 110, 111, 112, 201, 202, 203, 301, 302, 303, 304, 305, 306, 401, 402, 403, 404, 406, 408, 410, 503, 504, 505. Partly: 102, 407, 409, 502 and part 1 of PRV.
+- 54 public entries: 41 fixes and thirteen reference entries (1.42PL, 1.43PL, 1.44PL, PRV, 2.03, 1.45PL, 1.31KO, 1.40KO, 1.41KO, 1.42KO, 1.01RU, 1.42ES, 1.42TW).
+- No fix has been tested in PL 1.41 itself. Tested in 1.44: 101, 103, 104, 106, 107, 108, 109, 110, 111, 112, 114, 115, 116, 201, 202, 203, 204, 301, 302, 303, 304, 305, 306, 401, 402, 403, 404, 406, 408, 410, 503, 504, 505. Partly: 102, 407, 409, 502 and part 1 of PRV.
 - Changed files are prepared for 305, 408 and 501. The others are proposals.
 - Files shared by several fixes: the page finds them itself, see Rules.
 

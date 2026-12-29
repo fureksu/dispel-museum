@@ -567,6 +567,49 @@ window.FIXES = [
     limits: "The change of the five bytes was not tried. It does not help above 255 points."
   },
   {
+    id: 114,
+    cat: "program",
+    status: "tested144",
+    title: "Main menu: the pointer is stuck when the window is wider than 640",
+    summary: "On some modern systems the full-screen window has the size of the desktop, and the menu pointer stays in the corner.",
+    problem: "In the main menu the pointer sits in the top left corner and nothing can be clicked. During play the pointer is fine.\nIt happens when Windows, or Wine on Linux, gives the game a window larger than 640 x 480 instead of changing the screen mode. Seen on Ubuntu (GNOME, Wine) with a screen of 1920 x 1200.",
+    cause: "The menu works out 640 divided by the width of the window first, in whole numbers, and multiplies the pointer's place by the result. Any window wider than 640 gives 0, so the place is always 0. During play the game multiplies first and divides afterwards, which is right.",
+    fix: "Give the menu the size it was made for. Our version answers 640 x 480 whenever the game asks for the size of its window, and converts the place of the pointer itself.\nIn the exe the same can be done by multiplying before dividing, for both directions.",
+    code: {"caption":"Dispel.exe PL 1.41, menu (file offset = address - 0x400000); the exe change is an outline, not tried","text":" 00473c0a  mov  eax, 0x280        ; 640\n 00473c10  idiv esi               ; / width of the window: 640 / 1920 = 0\n 00473c16  imul eax, edx          ; * place of the pointer = 0\n\nthe same for the height: 00473c2d (480), 00473c33, 00473c3b\n\nright order:\n    x = place * 640 / width\n    y = place * 480 / height"},
+    files: ["Dispel.exe PL 1.41"],
+    verified: "Seen and repaired in version 1.44 under GNOME and Wine, in full screen. The code in 1.41 is the same.",
+    limits: "Not run with the 1.41 exe itself. Not tried in Windows 10 or 11."
+  },
+  {
+    id: 115,
+    cat: "program",
+    status: "tested144",
+    title: "Loading a map can go on for ever",
+    summary: "On some modern systems the loading picture stays and the game never starts.",
+    problem: "After the prologue, or after loading a saved game, the loading picture stays on the screen. The program is still running, but the map never appears. Seen on Ubuntu (GNOME, Wine).",
+    cause: "The game draws only when no message from Windows is waiting. While a map is loading, its window ignores every message, also the one that asks it to paint itself again (WM_PAINT). Windows repeats that message until the window is painted, so there is always one waiting and the game never gets its turn.\nIn Windows of the time nothing asked for a repaint at that moment, so the fault did not show.",
+    fix: "After each WM_PAINT tell Windows that the window has been painted (ValidateRect). This needs new code in the exe.",
+    code: {"caption":"Dispel.exe PL 1.41, main loop and window (addresses), and the outline of the new code","text":" 00401618  call PeekMessageA\n 00401620  je   00401638          ; draw only when nothing waits\n 00401630  call DispatchMessageA\n 00401636  jmp  00401612          ; next message\n\n 0046d9bd  cmp  byte [ecx+0x300], bl\n 0046d9c3  jne  0046db0c          ; loading: ignore the message\n\nafter DispatchMessageA:\n    if message == WM_PAINT: ValidateRect(window, 0)"},
+    files: ["Dispel.exe PL 1.41"],
+    verified: "Seen and repaired in version 1.44 under GNOME and Wine: a new game with and without the prologue, and a saved game, in full screen and in a window. The code in 1.41 is the same.",
+    limits: "Not run with the 1.41 exe itself."
+  },
+  {
+    id: 116,
+    cat: "program",
+    status: "tested144",
+    improvement: true,
+    title: "Prologue: the pictures fade at the same speed on every computer",
+    summary: "The fades have no clock, so a fast computer shows them in a fraction of a second.",
+    problem: "Each page of the prologue fades in from a drawing to the page with text. On a computer of 2001 this took about one to two and a half seconds (estimated from the code). Today it is over in a moment and looks like a jump.",
+    cause: "A fade is 11 steps, drawn one after another as fast as the computer can. Nothing measures the time.",
+    fix: "Make each fade by the clock: 1.5 seconds, in 32 steps. The drawing stays alone for one second before its text appears. The length of the pages and the narration stay as they were; the first page begins about a second later. This needs new code in the exe.",
+    code: {"caption":"Dispel.exe PL 1.41: the routines (addresses), and the outline of the new code","text":"0045f646  first picture from black\n0045f450  fade from one picture to the next (steps = 10)\n0045f426  wait while the page stands\n\noriginal:\n    for i = 0 to steps:\n        mix(old, new, i * 100 / steps); show\n\nnew:\n    start = time\n    while time - start < 1500 ms:\n        mix(old, new, (time - start) * 32 / 1500); show"},
+    files: ["Dispel.exe PL 1.41"],
+    verified: "Seen in version 1.44 under GNOME and Wine, in full screen and in a window, and in Windows 98: all pages to the end, and leaving with Escape.",
+    limits: "The speed on a computer of 2001 is an estimate, not measured. Not run with the 1.41 exe itself."
+  },
+  {
     id: 201,
     cat: "events",
     status: "tested144",
@@ -614,13 +657,13 @@ window.FIXES = [
   {
     id: 204,
     cat: "events",
-    status: "untested",
+    status: "tested144",
     improvement: true,
     title: "Journal \"j\" tab: skill teachers and merchant prices",
-    summary: "82 information entries exist in Quest.scr but never reach the journal.",
+    summary: "The third tab of the journal is always empty, although 82 entries for it are in the game files.",
     problem: "Quest.scr holds 82 information entries (type 2, ids 201-283 except 274, which is empty: who teaches a skill, which merchant buys or sells an item and for how much), but nothing adds them to the journal's \"j\" tab.",
     cause: "No event script calls addquest for these ids. Ids above 255 also do not fit the journal's one-byte entry number.",
-    fix: "Proposed, not built yet.\nData files only: talking to a teacher or merchant runs an event with addquest and the id of the matching entry. Each entry has been matched to a conversation, listed below: 60 have no event yet and need one, 22 already run an event that can be extended. The 27 entries with ids above 255 move to unused ids below 256.\nExample: talking to Freder would add the entry about his lockpicking lessons in Jaken (200 gold).",
+    fix: "There are two ways.\nOur version (built): an option in Settings, off by default. The tab becomes a notebook that fills in by itself. The left page lists the five skills above a line and the six trade goods below it; the right page shows the teachers and the master of the skill, or where to buy and sell the goods. Everything stands in the order in which the hero found it, and the best known price is red.\nA person appears after the hero has talked to them. The price is a question mark until they name it: most buyers do so only when the hero has the goods. The notes are kept in the saved game. With the option off the tab is empty as before, but the people are still remembered.\nData files only (proposed, not built): talking to a teacher or merchant runs an event with addquest and the id of the matching entry. Each entry has been matched to a conversation, listed below: 60 have no event yet and need one, 22 already run an event that can be extended. The 27 entries with ids above 255 move to unused ids below 256.\nExample: talking to Freder would add the entry about his lockpicking lessons in Jaken (200 gold).",
     code: {"caption":"Example: Freder's entry (proposed, 2221 is an unused event number)","text":"NpcInGame/Dlgmap1.dlg (the last column is the event to run)\n-231,0,0,0,1,231,232,0,0,0\n+231,0,0,0,1,231,232,0,0,2221\n\nEvent.ini (type 0 = run once)\n-2221,0,0,null,0\n+2221,0,0,event2221.scr,0\n\nRef/Event2221.scr (new file)\n+[VAR]\n+\n+[MAP]\n+\n+[CHR]\n+\n+[NPC]\n+\n+[SPR]\n+\n+[WAV]\n+\n+[ACT]\n+addquest(202)\n+return(1)\n\nExtraInGame/Quest.scr (already there)\n 202|2|Zdolność włamywania|Freder z Jaken w Aesh uczy włamywania za 200 sztuk złota."},
     files: ["ExtraInGame/Quest.scr", "NpcInGame/Dlgmap1.dlg, Dlgmap2.dlg, Dlgmap3.dlg", "Event.ini", "Ref/ (event scripts)"],
     table: {
@@ -711,8 +754,8 @@ window.FIXES = [
         ["Dlgmap3.dlg / 1391", "Mcklerin", "extend 1323", "283 *", "Lek Nahashi"]
       ]
     },
-    verified: "Checked in the PL 1.41 files: no event script adds an id above 200, and there are enough unused quest and event numbers.",
-    limits: "The files have not been prepared. Row 51 of Dlgmap3.dlg is also used by Triboss, a weapon merchant, so talking to him would add Perkan's entry too. Some titles and texts spell a name differently than the character's own name."
+    verified: "Our version, seen in 1.44: a merchant without a price, the price after coming back with the goods, saving and loading, a new game, and all 83 people in six languages.\nData files: checked in PL 1.41 that no event script adds an id above 200, and that there are enough unused quest and event numbers.",
+    limits: "The notebook needs new code in the exe. The way with data files only has not been prepared: row 51 of Dlgmap3.dlg is also used by Triboss, a weapon merchant, so talking to him would add Perkan's entry too, and some titles and texts spell a name differently than the character's own name."
   },
   {
     id: 301,

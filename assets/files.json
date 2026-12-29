@@ -696,7 +696,7 @@
     ]
    },
    "path": "files/dispel-textless-spr.zip",
-   "date": "2026-12-26",
+   "date": "2026-12-29",
    "lang": "",
    "contents": [
     "ExtraInGame/",
@@ -705,8 +705,8 @@
     "Menu/"
    ],
    "from": "Dispel Museum",
-   "size": 13067355,
-   "sha256": "377b3f87079e9b600d6eb037457aef0f4228673e00974abc0d5690bfeca57c77"
+   "size": 13067392,
+   "sha256": "3435eed665c1b3d8967ea9c935031a065f1387120fff884e046e5a3fd052a4b5"
   },
   {
    "id": "stone-psd",
