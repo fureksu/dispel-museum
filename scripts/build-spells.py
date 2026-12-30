@@ -63,7 +63,7 @@ def main():
             chance = '-' if record in UNHITTABLE else f'{hit}%' + (f'<br>MAG do {limit}' if limit != 999 else '')
             place = arm.where(item, src, titles, STARTER, QUESTS, 'Sklepy z magią')
             if '-v' in sys.argv: print(item, name, mana, what, chance, html.unescape(arm.re.sub('<[^>]+>', ' ', place)), sep=' | ')
-            body += f'<tr><td class="pic">{arm.picture(f"s{item}")}</td><th scope="row"><span class="name-pl">{e(name)}</span><span class="name-en" lang="en">{e(ENGLISH[record])}</span></th><td class="n">{mana}</td><td>{e(what)}</td><td class="n">{chance}</td><td class="where">{place}</td></tr>\n'
+            body += f'<tr><td class="pic">{arm.picture(f"s{item}")}</td><th scope="row"><span class="name-pl">{e(name)}</span><span class="name-en" lang="en">{e(ENGLISH[record])}</span>{arm.sprite(f"s{item}")}</th><td class="n">{mana}</td><td>{e(what)}</td><td class="n">{chance}</td><td class="where">{place}</td></tr>\n'
             used.append(record); item += 1
         body += '</tbody></table></div>\n'
     assert sorted(used) == list(range(1, 42)), 'every spell exactly once'

@@ -15,7 +15,7 @@
   const wordsOf = (el, flip = false) => {
     const own = `.name-${document.documentElement.lang}`, hidden = flip ? own : ['.name-pl', '.name-en', '.name-ko'].filter(x => x !== own).join(', ');
     const parts = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    while (walk.nextNode()) if (!walk.currentNode.parentElement.closest(`svg, ${hidden}`)) parts.push(walk.currentNode.data);
+    while (walk.nextNode()) if (!walk.currentNode.parentElement.closest(`svg, .sprite, ${hidden}`)) parts.push(walk.currentNode.data);
     return clean(parts.join(' ')).replace(/ ([,.;:)])/g, '$1').replace(/\( /g, '(');
   };
   const make = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
@@ -39,7 +39,8 @@
         const head = row.querySelector('th[scope=row]');
         if (!head) return;
         const cells = [...row.querySelectorAll('td:not(.pic):not(.n):not(.files)')].flatMap(td => td.querySelector('li') ? [...td.querySelectorAll('li')] : [td]);
-        add(heading, row, wordsOf(head), cells.map(c => wordsOf(c)), wordsOf(head, true), row);
+        const files = head.querySelector('.sprite');
+        add(heading, row, wordsOf(head), [...cells.map(c => wordsOf(c)), ...files ? [files.innerText] : []], wordsOf(head, true), row);
       });
       post.querySelectorAll('.cmd-list li').forEach(li => {
         const code = li.querySelector('code').textContent;

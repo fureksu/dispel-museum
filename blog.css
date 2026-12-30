@@ -26,6 +26,12 @@
 .name-en,.name-ko,html:not([lang=pl]) .name-pl{display:none}
 html[lang=en] .name-en,html[lang=ko] .name-ko{display:inline}
 html:not([lang=en]) .en-only{display:none}
+/* name of the picture file, at the bottom of the name's cell */
+.arm th:has(>.sprite){position:relative;min-width:112px;padding-bottom:22px}
+.arm th:has(>.sprite br){padding-bottom:36px}
+.arm th:has(>.sprite br~br){padding-bottom:50px}
+.arm th:has(>.sprite br~br~br){padding-bottom:64px}
+.arm .sprite{position:absolute;left:7px;bottom:4px;font:11px/14px ui-monospace,Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap;color:#a0a0a0}
 .arm.spells{table-layout:fixed}
 .arm.spells th:nth-child(1){width:87px}
 .arm.spells th:nth-child(2){width:18%}
@@ -195,6 +201,7 @@ tr.search-hit>.pic{background:#c0c0c0}
 .arm.cmds.inns th:first-child{width:60%}
 
 /* Dark mode: only the Blog's own page or the inside of its window. Colours match .maps-dark. */
+html.blog-dark .arm .sprite{color:#7c8088}
 html.blog-dark .blog-text{background:#14161a;color:#eceae4;color-scheme:dark}
 html.blog-dark .blog-text:focus-visible{outline-color:#eceae4}
 html.blog-dark .blog-text a,html.blog-dark .blog-dark-btn,html.blog-dark .search-results .search-all{color:#82b4ff}

@@ -9,7 +9,7 @@ Original game only: sources that exist just in files changed by the 2022-23 fan 
 or 2001 walkthrough to confirm them, are left out (UNCONFIRMED_*).
 Writes between the armoury:start / armoury:end markers. Run: python3 scripts/build-armoury.py /path/to/Dispel
 """
-import collections, glob, html, math, os, re, struct, sys
+import collections, functools, glob, html, importlib.util, math, os, re, struct, sys
 from pathlib import Path
 
 from PIL import Image
@@ -177,6 +177,20 @@ def picture(key):
     return f'<img src="{file}" width="{w}" height="{h}" loading="lazy" alt="">'
 
 
+@functools.cache
+def sprite_names():
+    spec = importlib.util.spec_from_file_location('icons', Path(__file__).with_name('import-item-icons.py'))
+    icons = importlib.util.module_from_spec(spec); spec.loader.exec_module(icons)
+    return [icons.sprites(kind) for kind in range(3)]
+
+
+def sprite(*keys):
+    """File names of the pictures, in light grey at the bottom of the name's cell. On hover: with the folder, and for equipment also the interface and ground picture."""
+    kinds = sprite_names(); names = [kinds[1][k] for k in keys]
+    full = [kinds[n][k] for k in keys for n in ((1, 0, 2) if k[0] == 'w' else (1,))]
+    return f'<code class="sprite" title="{html.escape(", ".join(full))}">' + '<br>'.join(html.escape(n.split(chr(92))[-1]) for n in names) + '</code>'
+
+
 def quest_table(titles):
     def cell(text):
         lines = [re.sub(r'\{(\d+)\}', lambda m: f'<a href="#{BLOG[int(m[1])]}">{html.escape(titles[BLOG[int(m[1])]])}</a>', html.escape(t)) for t in text.split('|')]
@@ -184,7 +198,7 @@ def quest_table(titles):
     out = '<h3 id="zbrojownia-zadania">Przedmioty z zadań</h3>\n<p class="en-only" lang="en">The English names of quest items come from the names of their picture files, e.g. ev_ipendant.spr is Ice Pendant. Where a file name says too little, we completed it. <a href="https://github.com/fureksu/dispel-museum/blob/master/docs/research/english-names.md#quest-items">Full list</a>.</p>\n<div class="arm-frame" tabindex="0" role="region" aria-label="Przedmioty z zadań"><table class="arm quest"><thead><tr><th scope="col">Wygląd</th><th scope="col">Nazwa</th><th scope="col">Do czego służy</th><th scope="col">Gdzie znaleźć</th></tr></thead>\n'
     for group, items in QUEST_ITEMS:
         out += f'<tbody><tr><th class="group" colspan="4" scope="rowgroup">{group}</th></tr>\n'
-        out += ''.join(f'<tr><td class="pic">{"".join(picture(f"e{i:02d}") for i in ids)}</td><th scope="row">{html.escape(n)}</th><td>{cell(b)}</td><td>{cell(a)}</td></tr>\n' for ids, n, a, b in items) + '</tbody>\n'
+        out += ''.join(f'<tr><td class="pic">{"".join(picture(f"e{i:02d}") for i in ids)}</td><th scope="row">{html.escape(n)}{sprite(*(f"e{i:02d}" for i in ids))}</th><td>{cell(b)}</td><td>{cell(a)}</td></tr>\n' for ids, n, a, b in items) + '</tbody>\n'
     return out + '</table></div>\n'
 
 
@@ -211,7 +225,7 @@ def main():
                 old = {k: v for k, v in zip(head[2:], words[1:]) if v != 'X'}; new = {k: v for k, v in stat[item].items() if v}
                 diff = [f'{k} {old.get(k, "-")} -> {new.get(k, "-")}' for k in dict.fromkeys([*old, *new]) if old.get(k) != new.get(k)]
                 if diff: print('   STATS ' + label + ': ' + '; '.join(diff))
-            body += f'<tr><td class="pic">{picture(f"w{item:02d}")}</td><th scope="row">{html.escape(label)}</th>'
+            body += f'<tr><td class="pic">{picture(f"w{item:02d}")}</td><th scope="row">{html.escape(label)}{sprite(f"w{item:02d}")}</th>'
             body += ''.join(f'<td class="n">{stat[item].get(c) or "-"}</td>' for c in cols) + f'<td class="where">{where(item, src, titles)}</td></tr>\n'
         body += '</tbody></table></div>\n'
     assert sorted(used) == list(range(n)), 'every item exactly once'

@@ -187,8 +187,8 @@ def main():
         used |= {(1, i) for i, _ in here}
     look = lambda letter, i: f'<td class="pic">{arm.picture(f"{letter}{i:02d}")}</td>'
     here = sorted(k for k in stock if k[0] == 2); used |= set(here) | {k for k in stock if k[0] == 3}
-    healing = '<tbody>\n' + ''.join(f'<tr>{look("h", k[1])}<th scope="row">{e(item[1, k[1]])}</th><td>{what[k]}</td>{where(k)}</tr>\n' for k in here) + '</tbody>\n'
-    upgrades = '<tbody>\n' + ''.join(f'<tr>{look("u", i)}<th scope="row">{e(item[2, i])}</th><td>{what[3, i]}</td><td class="n">{cost[i]}</td>{where((3, i)) if (3, i) in stock else "<td>-</td>" * 3}<td class="where">{lines(rare[i]) if i in rare else ""}</td></tr>\n' for i in sorted(cost)) + '</tbody>\n'
+    healing = '<tbody>\n' + ''.join(f'<tr>{look("h", k[1])}<th scope="row">{e(item[1, k[1]])}{arm.sprite(f"h{k[1]:02d}")}</th><td>{what[k]}</td>{where(k)}</tr>\n' for k in here) + '</tbody>\n'
+    upgrades = '<tbody>\n' + ''.join(f'<tr>{look("u", i)}<th scope="row">{e(item[2, i])}{arm.sprite(f"u{i:02d}")}</th><td>{what[3, i]}</td><td class="n">{cost[i]}</td>{where((3, i)) if (3, i) in stock else "<td>-</td>" * 3}<td class="where">{lines(rare[i]) if i in rare else ""}</td></tr>\n' for i in sorted(cost)) + '</tbody>\n'
     spells, n = '', magic.FIRST
     for _, title, school in magic.SCHOOLS:
         body = ''

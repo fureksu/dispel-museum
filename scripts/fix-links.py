@@ -80,7 +80,7 @@ def main():
         change(heading, name, make)
     schools = re.findall(r'<h3 id="(czary-\w+)"', s)
     for name in SPELLS:
-        home = [h for h in schools if f'lang="en">{name}</span></th>' in s[s.index(f'<h3 id="{h}"'):re.compile(r'<h3 id=|</section>').search(s, s.index(f'<h3 id="{h}"') + 5).start()]]
+        home = [h for h in schools if f'lang="en">{name}</span><' in s[s.index(f'<h3 id="{h}"'):re.compile(r'<h3 id=|</section>').search(s, s.index(f'<h3 id="{h}"') + 5).start()]]
         assert len(home) == 1, (name, home)
         change(home[0], name, lambda r: re.sub(r'(<th scope="row">.*?</th><td class="n">[^<]*</td><td>.*?)(</td>)', lambda m: m[1] + note(102) + m[2], r, count=1, flags=re.S))
     words = 'Każda komenda daje jedną sztukę.'; assert s.count(words) == 1; s = s.replace(words, words + note(106))

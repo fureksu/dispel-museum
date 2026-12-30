@@ -33,11 +33,13 @@ def as_565(file):
     im.save(file)
 
 
-def main():
+def sprites(kind=1):
+    """Picture file of every item as the program names it: key of the PNG -> inter\\...spr (build-armoury.py shows it under the item's name).
+    kind, for equipment only: 0 interface, 1 inventory, 2 ground."""
     exe = (GAME / 'Dispel.exe').read_bytes()
     names = {}
     for i in range(WEAPONS):
-        at = WEAPON_TABLE + 45 * (3 * i + 1)
+        at = WEAPON_TABLE + 45 * (3 * i + kind)
         names[f'w{i:02d}'] = exe[at:at + 45].split(b'\0')[0].decode('ascii')
     quest = [m[0].decode('ascii') for m in re.finditer(rb'inter\\item_consumption\\ev_[^\0]+', exe, re.I)]
     assert len(quest) == EVENTS and quest[-1].endswith('ev_book.spr'), len(quest)
@@ -49,6 +51,11 @@ def main():
     for school, count in enumerate((13, 10, 10, 8), 1):
         for n in range(1, count + 1):
             names[f's{scroll}'] = f'subwindow\\mg{school}{n:02d}.spr'; scroll += 1
+    return names
+
+
+def main():
+    names = sprites()
     files = {str(f.relative_to(GAME / 'Inter')).lower(): f for d in ('item_clothes', 'item_consumption', 'subwindow') for f in (GAME / 'Inter' / d).iterdir()}
     fixed = []
     OUT.mkdir(parents=True, exist_ok=True)
@@ -64,4 +71,4 @@ def main():
     print(len(names), 'pictures; colours corrected:', *fixed)
 
 
-main()
+if __name__ == '__main__': main()
